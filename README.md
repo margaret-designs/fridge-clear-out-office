@@ -12,7 +12,7 @@
 
 1. 冰箱里有什么就点亮什么。找不到的搜一搜，回车放进冰箱。
 2. 右边门上的调料默认家里有，没有的话点一下划掉（手机上在冰箱最下面几层）。
-3. 去菜谱晾衣绳上挑菜，加进今日菜单，小票会算出还要买什么。
+3. 去菜谱晾衣绳上挑菜（可以按菜名或食材搜），加进今日菜单，小票会算出还要买什么。
 
 收录自己的菜谱时，可以把全文整段贴进去，菜名、食材、步骤会自动填好。识别只在你的浏览器里进行。
 
@@ -53,7 +53,7 @@ A recipe site that runs in your browser. Light up what you have, and it shows wh
 
 1. Light up what's in your fridge. Can't find something? Search for it and press Enter to add it.
 2. Condiments on the right door are assumed available; click one to cross it off if you're out. On phones they are the fridge's lowest shelves.
-3. Pick dishes from the clothesline and add them to today's menu. The receipt works out what you still need to buy.
+3. Pick dishes from the clothesline (search by dish or ingredient) and add them to today's menu. The receipt works out what you still need to buy.
 
 When adding your own recipe, paste the whole text and the name, ingredients and steps are filled in for you. This happens in your browser only.
 

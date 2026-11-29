@@ -492,6 +492,10 @@ form label.checks{flex-wrap:nowrap;align-items:flex-start}form label.checks inpu
 #dlg-add.editing .pastebox,#dlg-add.editing .pubtick{display:none}
 @media (max-width:760px){#q::-webkit-search-cancel-button,#q::-webkit-search-decoration{-webkit-appearance:none;display:none}}
 .dlg .dfoot{justify-content:flex-end}
+.rq{flex:0 1 250px}.rq input{flex:1;min-width:0;width:100%;border:0;outline:none;background:transparent;color:inherit;font:inherit;font-size:16px;padding:2px 10px;-webkit-appearance:none;appearance:none}
+.rq input::placeholder{color:var(--ink-2);opacity:.8;font-size:14px}.rq input::-webkit-search-cancel-button,.rq input::-webkit-search-decoration{-webkit-appearance:none;display:none}
+.rq:focus-within{outline:1.5px solid var(--ink);outline-offset:1px}.rq button{border:0;background:none;font-size:18px;line-height:1;padding:0 12px}.rq button[hidden]{display:none}
+@media (max-width:760px){.rq{flex:1 1 100%}}
 .pubtick{display:flex;gap:10px;align-items:flex-start;margin-top:18px;padding:12px 14px;border:1.5px dashed var(--ink-2);border-radius:12px;cursor:pointer}
 .pubtick.done{cursor:default;border-style:solid}div.pubtick{cursor:default}.pubtick .linkb{font-size:13px;cursor:pointer;margin-top:4px}
 .pubtick input{margin-top:4px;flex:none}.pubtick b{font-weight:400;display:block;font-size:15px}.pubtick small{display:block;margin-top:4px;font-size:12px;line-height:1.55;color:var(--ink-2)}
@@ -968,6 +972,7 @@ form label.checks{flex-wrap:nowrap;align-items:flex-start}form label.checks inpu
     <div class="sec-h"><h2 id="h-line"><i>02</i><span data-i18n="lineH">晾着的菜谱</span></h2><p class="sec-lede"><i class="sec-n">02</i><span data-i18n="lineP"></span></p></div>
     <div class="signs" id="signs" role="tablist" aria-label="分类"></div>
     <div class="filters">
+      <label class="fgroup rq"><span class="ft" data-i18n="rqT">搜菜</span><input type="search" id="rq" data-i18n-ph="rqPh" data-i18n-aria="rqAria" autocomplete="off" enterkeyhint="search"><button type="button" id="rq-x" data-i18n-aria="rqX" hidden>×</button></label>
       <label class="slide fgroup"><span class="ft" data-i18n="fTime">用时</span><input type="range" id="time" min="10" max="150" step="5" value="150" aria-describedby="time-out"><output id="time-out">不限</output></label>
       <span class="fgroup"><span class="ft" data-i18n="fKind">吃什么</span><span class="seg" id="seg-kind"></span></span>
       <span class="fgroup"><span class="ft" data-i18n="fSort">排序</span><span class="seg" id="seg-sort"></span></span>
@@ -1515,6 +1520,7 @@ zh:{
   pH:"有现成的菜谱？全文贴在这里",pPh:"从小红书、下厨房、备忘录复制整段文字，粘贴后自动填好下面的表",pBtn:"自动识别",
   pDone:(a,n,s)=>`认出了${[a?"菜名":"",n?`${n} 样食材`:"",s?`${s} 步`:""].filter(Boolean).join("、")}。`,pMiss:l=>`没认出${l.join("、")}，请手动补上。`,pCheck:"识别不一定全对，检查一下再收。",pNone:"没认出来，请在下面手动填写。",pEmpty:"先把菜谱全文贴进来。",pUndo:"撤销",pName:"菜名",pIng:"食材",pSteps:"步骤",
   edBtn:"修改",edH:"修改菜谱",edSave:"保存修改",nEdited:t=>`「${t}」改好了`,pubInEdited:"你改的是自己这份，官方那份不变。",
+  rqT:"搜菜",rqPh:"菜名或食材",rqAria:"搜索菜谱",rqX:"清除搜索",rqN:(q,n)=>`全部菜谱里找到 ${n} 道「${q}」`,rqNone:q=>`没有找到「${q}」，换个菜名或食材试试。`,rqHidden:q=>`有「${q}」的菜，但被用时或吃什么筛掉了。`,rqWiden:"去掉筛选",
   allYear:"四季皆宜",
   pubH:"递给所长",pubP:t=>`「${t}」已经晾在你自己的绳上了。再去 GitHub 点一下绿色的提交按钮，就递到所长手里了。内容和你的 GitHub 用户名会公开，转载的菜谱请写上出处。`,
   pubLong:"这道菜写得比较长：先复制，到 GitHub 粘贴进正文再提交。",pubGo:"去 GitHub 投稿",pubCopy:"复制投稿内容",pubCopied:"复制好了",pubCopyFail:"没能复制，请在框里手动全选复制。",pubNo:"先不投了",
@@ -1560,6 +1566,7 @@ en:{
   pH:"Already have the recipe? Paste it all here",pPh:"Copy the whole text from a site, note or message. Pasting fills in the form below.",pBtn:"Fill in the form",
   pDone:(a,n,s)=>`Found ${[a?"the name":"",n?`${n} ingredients`:"",s?`${s} steps`:""].filter(Boolean).join(", ")}.`,pMiss:l=>`Couldn't find the ${l.join(" or ")}, so please add it.`,pCheck:"It may not be perfect, so check before saving.",pNone:"Couldn't read that one. Please fill in the form below.",pEmpty:"Paste the recipe text first.",pUndo:"Undo",pName:"name",pIng:"ingredients",pSteps:"steps",
   edBtn:"Edit",edH:"Edit recipe",edSave:"Save changes",nEdited:t=>`“${t}” is updated`,pubInEdited:"You changed your own copy. The official one stays as it is.",
+  rqT:"Search",rqPh:"dish or ingredient",rqAria:"Search recipes",rqX:"Clear search",rqN:(q,n)=>`${n} ${n===1?"match":"matches"} for “${q}” in all recipes`,rqNone:q=>`Nothing found for “${q}”. Try another dish or ingredient.`,rqHidden:q=>`There are dishes for “${q}”, but the time or kind filter hides them.`,rqWiden:"Remove filters",
   allYear:"All year",
   pubH:"Hand it to the chief",pubP:t=>`“${t}” is on your own line. To send it in, press the green submit button on GitHub. The recipe and your GitHub username will be public. If it came from someone else, please credit the source.`,
   pubLong:"This one is long: copy it first, then paste it into the description on GitHub.",pubGo:"Submit on GitHub",pubCopy:"Copy the recipe",pubCopied:"Copied",pubCopyFail:"Couldn't copy. Please select the text in the box and copy it.",pubNo:"Not now",
@@ -2050,20 +2057,62 @@ function tabItems(tab){
 const PIN=`<svg class="pin" viewBox="0 0 40 80" aria-hidden="true"><use href="#s-clothespin"/></svg>`;
 const EMPTY_PLATE=`<svg viewBox="0 0 240 160" aria-hidden="true"><use href="#s-empty-plate"/></svg>`;
 const EMPTY_FRIDGE=`<svg viewBox="0 0 240 160" aria-hidden="true"><use href="#s-empty-fridge"/></svg>`;
+/* search every recipe by name, ingredient (both languages, nicknames too), cuisine, season or festival; several words must all match */
+S.rq="";
+/* phones: tapping any blank spot leaves both searches and empties them; a scroll or drag doesn't count
+   (pointer events, because iOS doesn't send clicks for plain areas) */
+(function(){
+  let p=null;const BUSY="button,a,input,textarea,select,label,summary,[role=button],[data-name],.chip,.card,dialog,.notice,.itip,#q-out";
+  document.addEventListener("pointerdown",e=>{p=e.isPrimary&&{x:e.clientX,y:e.clientY,sx:scrollX,sy:scrollY,t:e.timeStamp}});
+  document.addEventListener("pointercancel",()=>{p=null});
+  document.addEventListener("pointerup",e=>{
+    const d=p;p=null;if(!d||!matchMedia("(max-width:760px)").matches)return;
+    if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>10||Math.abs(scrollY-d.sy)>4||e.timeStamp-d.t>600)return;
+    if(!e.target.closest||e.target.closest(BUSY)||document.querySelector("dialog[open]"))return;
+    const q=$("#q");if(q.value){q.value="";q.dispatchEvent(new Event("input",{bubbles:true}))}
+    if(S.rq||$("#rq").value)clearRq();
+    if(document.activeElement===q||document.activeElement===$("#rq"))document.activeElement.blur();
+  });
+})();
+function recipeHits(){
+  const words=S.rq.toLowerCase().split(/[\s,，、]+/).filter(Boolean);
+  const found=S.recipes.map(r=>{
+    const title=[r.title,r.title_en].filter(Boolean).join(" ").toLowerCase();
+    const names=(r.ingredients||[]).map(i=>norm(i.name)),ings=names.flatMap(n=>[n,...aliasesOf(n)]).join(" ").toLowerCase();
+    const rest=[r.subtitle,r.subtitle_en,...(r.cuisine||[]).flatMap(k=>[k,cuisineName(k),(CUISINES.find(c=>c[0]===k)||[])[1]]),...(r.seasons||[]).map(seasonName),allYear(r)?t("allYear"):"",...(r.festivals||[]),...(r.festivals||[]).map(festName)].filter(Boolean).join(" ").toLowerCase();
+    let score=0;
+    for(const w of words){const n=normQ(w);
+      if(title.includes(w))score+=3;else if(names.includes(n))score+=2;else if(ings.includes(w))score+=1.5;else if(rest.includes(w))score+=1;else return null}
+    return {r,a:analyze(r),score};
+  }).filter(Boolean);
+  let items=found.filter(x=>!S.timeMax||total(x.r)<=S.timeMax);
+  if(S.kinds.size)items=items.filter(x=>{const k=kindsOf(x.r);return [...S.kinds].some(v=>k.has(v))});
+  if(S.sort==="total")items.sort((a,b)=>total(a.r)-total(b.r));
+  else if(S.sort==="recent")items.sort((a,b)=>(b.r.lastCooked||"").localeCompare(a.r.lastCooked||""));
+  else items.sort((a,b)=>b.score-a.score||recScore(b.r).score-recScore(a.r).score);
+  return {items,sub:t("rqN",S.rq,items.length),empty:items.length?null:found.length?"hidden":"nohit"};
+}
+function setRq(v){S.rq=v.trim();$("#rq-x").hidden=!S.rq;renderLine();$("#rope").scrollLeft=0}
+function clearRq(){$("#rq").value="";setRq("")}
+$("#rq").addEventListener("input",e=>setRq(e.target.value));
+$("#rq").addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();clearRq()}else if(e.key==="Enter"&&!e.isComposing)e.target.blur()});
+$("#rq-x").addEventListener("click",()=>{clearRq();$("#rq").focus()});
 function renderLine(){
   const signs=$("#signs");signs.textContent="";
-  TABS().forEach(([k,l])=>{const b=document.createElement("button");b.type="button";b.className="sign";b.setAttribute("role","tab");b.setAttribute("aria-current",String(S.tab===k));
+  TABS().forEach(([k,l])=>{const b=document.createElement("button");b.type="button";b.className="sign";b.setAttribute("role","tab");b.setAttribute("aria-current",String(!S.rq&&S.tab===k));
     const n=k==="plan"?[...S.plan].filter(id=>S.recipes.some(r=>r.id===id)).length:0;
-    b.innerHTML=`${esc(l)}${k==="plan"&&n?`<b>${n}</b>`:""}`;b.addEventListener("click",()=>{S.tab=k;lsSet("line.tab",k);renderLine();$("#rope").scrollTo({left:0,behavior:"smooth"})});signs.append(b)});
+    b.innerHTML=`${esc(l)}${k==="plan"&&n?`<b>${n}</b>`:""}`;b.addEventListener("click",()=>{S.tab=k;lsSet("line.tab",k);if(S.rq)clearRq();else renderLine();$("#rope").scrollTo({left:0,behavior:"smooth"})});signs.append(b)});
   multi($("#seg-kind"),[["veg",t("kVeg")],["meat",t("kMeat")],["staple",t("kStaple")]],S.kinds,()=>{lsSet("line.kinds",[...S.kinds]);renderLine()});
   seg($("#seg-sort"),[["rec",t("sRec")],["total",t("sTotal")],["recent",t("sRecent")]],S.sort,v=>{S.sort=v;renderLine()});
-  const {items,sub,empty}=tabItems(S.tab);
+  const {items,sub,empty}=S.rq?recipeHits():tabItems(S.tab);
   $("#line-sub").textContent=sub;
   const rope=$("#rope");rope.textContent="";
   if(empty){
     const e=document.createElement("div");e.className="empty";
     if(empty==="plan"){e.innerHTML=`${EMPTY_PLATE}<div>${t("emptyPlan")}<br><button class="linkb" type="button" data-go="today">${t("goToday")}</button></div>`}
     else if(empty==="fridge"){e.innerHTML=`${EMPTY_FRIDGE}<div>${t("emptyFridge")}<br><button class="linkb" type="button" data-go-up>${t("goFridge")}</button></div>`}
+    else if(empty==="nohit"||empty==="hidden"){e.innerHTML=`${EMPTY_PLATE}<div>${esc(t(empty==="nohit"?"rqNone":"rqHidden",S.rq))}<br><button class="linkb" type="button" data-rq-x>${t(empty==="nohit"?"rqX":"rqWiden")}</button></div>`;
+      e.querySelector("[data-rq-x]").addEventListener("click",()=>{if(empty==="nohit"){clearRq();return}S.kinds.clear();lsSet("line.kinds",[]);$("#time").value=$("#time").max;window.showTime();renderLine()})}
     else if(empty==="mine"){e.innerHTML=`${EMPTY_PLATE}<div>${t("emptyMine")}<br><button class="linkb" type="button" data-go-add>${t("goMine")}</button></div>`}
     else e.innerHTML=`${EMPTY_PLATE}<div>${t("emptyNone")}</div>`;
     rope.append(e);rope.scrollLeft=0;
