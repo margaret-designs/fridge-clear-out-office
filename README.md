@@ -1,4 +1,4 @@
-# 冰箱清库存事务所 · Fridge Clear-Out Office
+# 清空冰箱事务所 · Fridge Clear-Out Office
 
 [中文](#中文) · [English](#english) · **[打开网站 Open the site →](https://margaret-designs.github.io/fridge-clear-out-office/)**
 
