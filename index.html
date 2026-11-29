@@ -1597,6 +1597,7 @@ zh:{
   rqT:"搜菜",rqPh:"菜名或食材",rqAria:"搜索菜谱",rqX:"清除搜索",rqN:(q,n)=>`全部菜谱里找到 ${n} 道「${q}」`,rqNone:q=>`没有找到「${q}」，换个菜名或食材试试。`,rqHidden:q=>`有「${q}」的菜，但被用时或吃什么筛掉了。`,rqWiden:"去掉筛选",
   nWater:n=>`${n}家里都有，不用放进冰箱。`,nNotIng:n=>`「${n}」不是食材。`,
   estPh:"自动估",estN:n=>`约 ${n}`,pEst:(p,c)=>`时间按步骤估成动手 ${p}、烹饪 ${c} 分钟。`,
+  hideB:"隐藏",hideTap:"再点一下隐藏",nHide:"隐藏了，页面最下面可以恢复",nDelOwn:c=>c?`删掉了你那份，官方的在「${c}」里`:"删掉了你那份，官方的还在",
   allYear:"四季皆宜",
   pubH:"递给所长",pubP:t=>`「${t}」已经晾在你自己的绳上了。再去 GitHub 点一下绿色的提交按钮，就递到所长手里了。内容和你的 GitHub 用户名会公开，转载的菜谱请写上出处。`,
   pubLong:"这道菜写得比较长：先复制，到 GitHub 粘贴进正文再提交。",pubGo:"去 GitHub 投稿",pubCopy:"复制投稿内容",pubCopied:"复制好了",pubCopyFail:"没能复制，请在框里手动全选复制。",pubNo:"先不投了",
@@ -1645,6 +1646,7 @@ en:{
   rqT:"Search",rqPh:"dish or ingredient",rqAria:"Search recipes",rqX:"Clear search",rqN:(q,n)=>`${n} ${n===1?"match":"matches"} for “${q}” in all recipes`,rqNone:q=>`Nothing found for “${q}”. Try another dish or ingredient.`,rqHidden:q=>`There are dishes for “${q}”, but the time or kind filter hides them.`,rqWiden:"Remove filters",
   nWater:n=>`Everyone has water, so it isn't kept in the fridge.`,nNotIng:n=>`“${n}” isn't an ingredient.`,
   estPh:"auto",estN:n=>`~${n}`,pEst:(p,c)=>`Times estimated from the steps: prep ${p}, cook ${c} min.`,
+  hideB:"Hide",hideTap:"Tap again to hide",nHide:"Hidden. Restore it at the bottom of the page",nDelOwn:c=>c?`Your copy is deleted. The official one is under ${c}`:"Your copy is deleted. The official one is still here",
   allYear:"All year",
   pubH:"Hand it to the chief",pubP:t=>`“${t}” is on your own line. To send it in, press the green submit button on GitHub. The recipe and your GitHub username will be public. If it came from someone else, please credit the source.`,
   pubLong:"This one is long: copy it first, then paste it into the description on GitHub.",pubGo:"Submit on GitHub",pubCopy:"Copy the recipe",pubCopied:"Copied",pubCopyFail:"Couldn't copy. Please select the text in the box and copy it.",pubNo:"Not now",
@@ -2110,6 +2112,8 @@ $("#q").addEventListener("keydown",e=>{
 const TABS=()=>[["plan",t("tabPlan")],["cando",t("tabCando")],["mine",t("tabMine")],["today",t("tabToday")],...CUISINES.map(([k])=>[k,cuisineName(k)])];
 /* recipes this visitor added: flagged by the site build, or remembered by id in this browser */
 /* the public site fills these in: submission box in the detail, accepted stamp on the card */
+/* delete button: its label, the second-tap label, and [what to say afterwards, the tab to show] */
+let delText=()=>[t("del"),t("delTap"),[t("nDel")]];
 let pubBox=()=>"",pubMark=()=>"";
 const isMine=r=>!!r.mine||lsGet("line.mineIds",[]).includes(r.id);
 function tabItems(tab){
@@ -2290,7 +2294,7 @@ function drawRecipe(r){
     ${rSrc(r)}
     ${pubBox(r)}
     <div class="dfoot"><span class="grow">${a.missing.length&&S.fridge.size?esc(t("stillMiss",a.missing.map(ing).join(EN()?", ":"、"))):""}</span>
-      ${isMine(r)?`<button class="btn" type="button" data-edit>${t("edBtn")}</button>`:""}<button class="btn" type="button" data-del>${t("del")}</button><button class="btn" type="button" data-cooked>${t("cookedBtn")}</button>
+      ${isMine(r)?`<button class="btn" type="button" data-edit>${t("edBtn")}</button>`:""}<button class="btn" type="button" data-del>${delText(r)[0]}</button><button class="btn" type="button" data-cooked>${t("cookedBtn")}</button>
       <button class="btn solid" type="button" data-plan>${S.plan.has(r.id)?t("planIn"):t("planAdd")}</button></div>`;
 }
 $("#r-body").addEventListener("click",async e=>{
@@ -2301,7 +2305,7 @@ $("#r-body").addEventListener("click",async e=>{
   if(e.target.closest("[data-edit]")){$("#dlg-recipe").close();openEdit(r);return}
   if(e.target.closest("[data-plan]")){S.plan.has(r.id)?S.plan.delete(r.id):S.plan.add(r.id);savePlan();drawRecipe(r);changed();notice(S.plan.has(r.id)?t("nPlanAdd",rTitle(r)):t("nPlanRm",rTitle(r)));return}
   if(e.target.closest("[data-cooked]")){await savePatch(r.id,{cookedCount:(r.cookedCount||0)+1,lastCooked:new Date().toISOString()});notice(t("nCooked"));return}
-  if(e.target.closest("[data-del]")){if(!tapTwice(e.target.closest("[data-del]"),t("delTap")))return;await removeRecipe(r.id);S.plan.delete(r.id);savePlan();$("#dlg-recipe").close();notice(t("nDel"))}
+  if(e.target.closest("[data-del]")){if(!tapTwice(e.target.closest("[data-del]"),delText(r)[1]))return;const said=delText(r)[2];await removeRecipe(r.id);if(!S.recipes.some(x=>x.id===r.id))S.plan.delete(r.id);savePlan();$("#dlg-recipe").close();changed();if(said[1]){S.tab=said[1];lsSet("line.tab",S.tab);if(S.rq)clearRq();else renderLine()}notice(said[0])}
 });
 $$("dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d)d.close()}));
 
@@ -2688,6 +2692,11 @@ function pubText(r){
   if(r.notes)L.push("",`小贴士：${r.notes}`);
   return "~~~~text\n"+L.join("\n").replace(/~{3,}/g,"~")+"\n~~~~\n\n出处 / Source：";
 }
+delText=r=>{const o=OFFICIAL.find(x=>x.id===r.id);
+  if(!r.mine)return [t("hideB"),t("hideTap"),[t("nHide")]];
+  if(!o)return [t("del"),t("delTap"),[t("nDel")]];
+  const tab=(o.cuisine||[]).includes("dessert")?"dessert":(o.cuisine||[])[0];
+  return [t("del"),t("delTap"),[t("nDelOwn",tab?cuisineName(tab):""),tab]]};
 let pubNow=null;
 const mySub=()=>lsGet("my.sub",{}),isOfficial=id=>OFFICIAL.some(o=>o.id===id);
 pubMark=r=>r.mine&&isOfficial(r.id)?`<span class="stamp ok">${t("pubInS")}</span>`:"";
@@ -2710,7 +2719,7 @@ $("#dlg-pub").addEventListener("click",e=>{if(e.target.closest("[data-close]"))$
 async function savePatch(id,patch){const m=myList(),i=m.findIndex(x=>x.id===id);
   if(i>=0){m[i]={...m[i],...patch};lsSet(MY_KEY,m)}else{const p=myPatches();p[id]={...(p[id]||{}),...patch};lsSet(PATCH_KEY,p)}compose()}
 async function removeRecipe(id){const m=myList();
-  if(m.some(x=>x.id===id))lsSet(MY_KEY,m.filter(x=>x.id!==id));else{const h=myHidden();h.add(id);lsSet(HIDE_KEY,[...h])}compose()}
+  if(m.some(x=>x.id===id)){lsSet(MY_KEY,m.filter(x=>x.id!==id));const h=myHidden();if(h.delete(id))lsSet(HIDE_KEY,[...h])}else{const h=myHidden();h.add(id);lsSet(HIDE_KEY,[...h])}compose()}
 async function pullOfficial(){
   try{const res=await fetch("recipes.json?t="+Date.now(),{cache:"no-store"});if(!res.ok)return;
     const txt=await res.text();if(txt===offSig)return;const data=JSON.parse(txt);if(!Array.isArray(data))return;
@@ -2732,7 +2741,7 @@ function drawMyTools(){
   box.innerHTML=`<span>${EN()?`Your own recipes stay in this browser${n?` (${n})`:""}.`:`你收录的菜谱只存在这个浏览器里${n?`（${n} 道）`:""}。`}</span>
     <button type="button" class="linkb" data-my="export">${EN()?"Export":"导出备份"}</button>
     <label class="linkb">${EN()?"Import":"导入"}<input type="file" accept="application/json,.json" data-my="import" hidden></label>
-    ${h?`<button type="button" class="linkb" data-my="unhide">${EN()?`Restore ${h} hidden`:`恢复 ${h} 道删掉的菜谱`}</button>`:""}
+    ${h?`<button type="button" class="linkb" data-my="unhide">${EN()?`Restore ${h} hidden`:`恢复 ${h} 道隐藏的菜谱`}</button>`:""}
     ${isStandalone()?"":installEvt?`<button type="button" class="btn install" data-my="install">${EN()?"Install as an app":"安装到桌面"}</button>`
       :isIOS?`<span class="ioshint">${EN()?"Safer as an app: in Safari tap Share → Add to Home Screen.":"装成 App 更稳妥：在 Safari 点「分享」→「添加到主屏幕」。"}${n?(EN()?" The app keeps its own storage, so export here first and import in the app.":"App 和 Safari 分开存储，记得先在这里导出，再到 App 里导入。"):""}</span>`:""}`;
 }
