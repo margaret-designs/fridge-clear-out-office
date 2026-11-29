@@ -508,6 +508,9 @@ form label.checks{flex-wrap:nowrap;align-items:flex-start}form label.checks inpu
 .itip{position:fixed;z-index:60;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));width:min(360px,calc(100vw - 32px));box-sizing:border-box;display:flex;gap:12px;align-items:flex-start;padding:16px 14px 16px 16px;background:var(--paper);border:2px solid var(--ink);border-radius:18px 24px 20px 22px/22px 18px 24px 20px;box-shadow:0 8px 28px rgba(40,20,14,.18)}
 .itip[hidden],.itip [hidden]{display:none}.itip img{flex:none;border-radius:11px}.itip>div{flex:1;min-width:0}.itip b{font-weight:400;font-size:16px}.itip p{margin:6px 0 0;font-size:13px;line-height:1.6}.itip .btn{margin-top:10px;font-size:13px;padding:4px 14px}.itip .x{flex:none;min-width:40px;min-height:40px;margin:-10px -8px 0 0}
 @media (max-width:640px){.itip{right:16px}}
+/* the tools under the footer are the real end of the page: rest there, not on the footer above them */
+footer.end.end{scroll-snap-align:none}.mytools.mytools{scroll-snap-align:end;padding-bottom:calc(48px + env(safe-area-inset-bottom))}
+.mytools .linkb{padding:8px 4px}
 #dlg-pub p{margin:12px 0 0;line-height:1.65;font-size:14px}#dlg-pub #pub-ok{min-height:1.6em;margin-top:4px}
 #pub-text{width:100%;box-sizing:border-box;margin-top:12px;font:13px/1.6 var(--f-sans);background:none;color:inherit;border:1.5px solid var(--ink-2);border-radius:10px;padding:10px;resize:vertical}
 .pubfoot{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px}.pubfoot a{text-decoration:none}
@@ -2760,6 +2763,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-my]");if(!
   if(b.dataset.my==="install"&&installEvt){installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;drawMyTools()})}if(b.dataset.my==="unhide"){lsSet(HIDE_KEY,[]);compose()}});
 document.addEventListener("change",e=>{const i=e.target.closest('[data-my="import"]');if(i&&i.files[0]){importMine(i.files[0]);i.value=""}});
 $("#lang").addEventListener("click",()=>setTimeout(drawMyTools,0));
+/* while the tools at the very bottom are on screen nothing may snap the page away from them */
+if("IntersectionObserver" in window)new IntersectionObserver(es=>{document.documentElement.style.scrollSnapType=es[es.length-1].isIntersecting?"none":""},{threshold:.5}).observe($("#mytools"));
 /* app-like: installable, offline-capable, and ask the browser to keep this site's data */
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persisted().then(p=>{if(!p)navigator.storage.persist()}).catch(()=>{});
