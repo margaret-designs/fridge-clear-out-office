@@ -508,6 +508,11 @@ form label.checks{flex-wrap:nowrap;align-items:flex-start}form label.checks inpu
 .itip{position:fixed;z-index:60;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));width:min(360px,calc(100vw - 32px));box-sizing:border-box;display:flex;gap:12px;align-items:flex-start;padding:16px 14px 16px 16px;background:var(--paper);border:2px solid var(--ink);border-radius:18px 24px 20px 22px/22px 18px 24px 20px;box-shadow:0 8px 28px rgba(40,20,14,.18)}
 .itip[hidden],.itip [hidden]{display:none}.itip img{flex:none;border-radius:11px}.itip>div{flex:1;min-width:0}.itip b{font-weight:400;font-size:16px}.itip p{margin:6px 0 0;font-size:13px;line-height:1.6}.itip .btn{margin-top:10px;font-size:13px;padding:4px 14px}.itip .x{flex:none;min-width:40px;min-height:40px;margin:-10px -8px 0 0}
 @media (max-width:640px){.itip{right:16px}}
+dialog.small{width:min(440px,calc(100vw - 24px))}dialog.small h2{font-size:26px}dialog.small p{margin:12px 0 0;line-height:1.65;font-size:14px}
+.hd-no{display:inline-flex;gap:8px;align-items:center;margin-top:14px;padding:4px 0;font-size:14px;cursor:pointer}dialog.small .pubfoot{margin-top:18px}
+.rs-list{margin-top:10px;max-height:46svh;overflow-y:auto;border:1.5px solid var(--ink-3);border-radius:10px}
+.rs-list label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;cursor:pointer;font-size:15px}.rs-list label+label{border-top:1px dashed var(--ink-3)}
+.rs-list input{flex:none;margin-top:5px}.rs-list small{display:block;font-size:12px;color:var(--ink-2)}#rs-go:disabled{opacity:.5;cursor:default}
 /* the tools under the footer are the real end of the page: rest there, not on the footer above them */
 footer.end.end{scroll-snap-align:none}.mytools.mytools{scroll-snap-align:end;padding-bottom:calc(48px + env(safe-area-inset-bottom))}
 .mytools .linkb{padding:8px 4px}
@@ -1217,6 +1222,12 @@ footer.end.end{scroll-snap-align:none}.mytools.mytools{scroll-snap-align:end;pad
   <textarea id="pub-text" readonly rows="9" aria-labelledby="pub-h"></textarea><p id="pub-ok" role="status"></p>
   <div class="pubfoot"><button class="btn" type="button" data-close data-i18n="pubNo"></button><button class="btn" type="button" id="pub-copy" data-i18n="pubCopy"></button><a class="btn solid" id="pub-go" target="_blank" rel="noopener" data-i18n="pubGo"></a></div>
 </div></dialog>
+<dialog id="dlg-hide" class="small" aria-labelledby="hd-h"><div class="dlg"><div class="dlg-h"><h2 id="hd-h" data-i18n="hdH"></h2><button class="x" type="button" data-close data-i18n-aria="close">×</button></div>
+  <p id="hd-p"></p><label class="hd-no"><input type="checkbox" id="hd-no"> <span data-i18n="hdNo"></span></label>
+  <div class="pubfoot"><button class="btn" type="button" id="hd-undo" data-i18n="hdUndo"></button><button class="btn solid" type="button" data-close data-i18n="hdOk"></button></div></div></dialog>
+<dialog id="dlg-restore" class="small" aria-labelledby="rs-h"><div class="dlg"><div class="dlg-h"><h2 id="rs-h" data-i18n="rsH"></h2><button class="x" type="button" data-close data-i18n-aria="close">×</button></div>
+  <p data-i18n="rsP"></p><div class="rs-list" id="rs-list"></div>
+  <div class="pubfoot"><button class="btn" type="button" id="rs-all"></button><button class="btn solid" type="button" id="rs-go"></button></div></div></dialog>
 <aside class="itip" id="itip" aria-labelledby="itip-h" hidden><img src="icons/icon-192.png?v=2" alt="" width="48" height="48"><div><b id="itip-h"></b><p id="itip-p"></p><p id="itip-x2"></p><button class="btn solid" type="button" id="itip-go"></button></div><button class="x" type="button" id="itip-c">×</button></aside>
 <div class="notice" id="notice" role="status" hidden></div>
 
@@ -1611,6 +1622,8 @@ zh:{
   nWater:n=>`${n}家里都有，不用放进冰箱。`,nNotIng:n=>`「${n}」不是食材。`,
   estPh:"自动估",estN:n=>`约 ${n}`,pEst:(p,c)=>`时间按步骤估成动手 ${p}、烹饪 ${c} 分钟。`,
   hideB:"隐藏",hideTap:"再点一下隐藏",nHide:"隐藏了，页面最下面可以恢复",nDelOwn:c=>c?`删掉了你那份，官方的在「${c}」里`:"删掉了你那份，官方的还在",
+  hdH:"隐藏好了",hdP:t=>`「${t}」不会再出现在你的晾衣绳上，别人那里不受影响。想找回来，拉到页面最下面点「恢复隐藏的菜谱」。`,hdNo:"以后不再提醒",hdUndo:"撤销隐藏",hdOk:"知道了",
+  rsH:"恢复隐藏的菜谱",rsP:"勾选想恢复的菜。",rsAll:"全选",rsNone:"全不选",rsGo:n=>n?`恢复 ${n} 道`:"恢复",rsDone:n=>`恢复了 ${n} 道`,
   allYear:"四季皆宜",
   pubH:"递给所长",pubP:t=>`「${t}」已经晾在你自己的绳上了。再去 GitHub 点一下绿色的提交按钮，就递到所长手里了。内容和你的 GitHub 用户名会公开，转载的菜谱请写上出处。`,
   pubLong:"这道菜写得比较长：先复制，到 GitHub 粘贴进正文再提交。",pubGo:"去 GitHub 投稿",pubCopy:"复制投稿内容",pubCopied:"复制好了",pubCopyFail:"没能复制，请在框里手动全选复制。",pubNo:"先不投了",
@@ -1660,6 +1673,8 @@ en:{
   nWater:n=>`Everyone has water, so it isn't kept in the fridge.`,nNotIng:n=>`“${n}” isn't an ingredient.`,
   estPh:"auto",estN:n=>`~${n}`,pEst:(p,c)=>`Times estimated from the steps: prep ${p}, cook ${c} min.`,
   hideB:"Hide",hideTap:"Tap again to hide",nHide:"Hidden. Restore it at the bottom of the page",nDelOwn:c=>c?`Your copy is deleted. The official one is under ${c}`:"Your copy is deleted. The official one is still here",
+  hdH:"Hidden",hdP:t=>`“${t}” won't show on your line any more. Nobody else is affected. To bring it back, go to the bottom of the page and choose Restore hidden recipes.`,hdNo:"Don't remind me again",hdUndo:"Undo",hdOk:"Got it",
+  rsH:"Restore hidden recipes",rsP:"Tick the dishes to bring back.",rsAll:"Select all",rsNone:"Select none",rsGo:n=>n?`Restore ${n}`:"Restore",rsDone:n=>`${n} restored`,
   allYear:"All year",
   pubH:"Hand it to the chief",pubP:t=>`“${t}” is on your own line. To send it in, press the green submit button on GitHub. The recipe and your GitHub username will be public. If it came from someone else, please credit the source.`,
   pubLong:"This one is long: copy it first, then paste it into the description on GitHub.",pubGo:"Submit on GitHub",pubCopy:"Copy the recipe",pubCopied:"Copied",pubCopyFail:"Couldn't copy. Please select the text in the box and copy it.",pubNo:"Not now",
@@ -2129,6 +2144,7 @@ const TABS=()=>[["plan",t("tabPlan")],["cando",t("tabCando")],["mine",t("tabMine
 /* the public site fills these in: submission box in the detail, accepted stamp on the card */
 /* delete button: its label, the second-tap label, and [what to say afterwards, the tab to show] */
 let delText=()=>[t("del"),t("delTap"),[t("nDel")]];
+let afterDel=(r,msg)=>notice(msg);
 let pubBox=()=>"",pubMark=()=>"";
 const isMine=r=>!!r.mine||lsGet("line.mineIds",[]).includes(r.id);
 function tabItems(tab){
@@ -2320,7 +2336,7 @@ $("#r-body").addEventListener("click",async e=>{
   if(e.target.closest("[data-edit]")){$("#dlg-recipe").close();openEdit(r);return}
   if(e.target.closest("[data-plan]")){S.plan.has(r.id)?S.plan.delete(r.id):S.plan.add(r.id);savePlan();drawRecipe(r);changed();notice(S.plan.has(r.id)?t("nPlanAdd",rTitle(r)):t("nPlanRm",rTitle(r)));return}
   if(e.target.closest("[data-cooked]")){await savePatch(r.id,{cookedCount:(r.cookedCount||0)+1,lastCooked:new Date().toISOString()});notice(t("nCooked"));return}
-  if(e.target.closest("[data-del]")){if(!tapTwice(e.target.closest("[data-del]"),delText(r)[1]))return;const said=delText(r)[2];await removeRecipe(r.id);if(!S.recipes.some(x=>x.id===r.id))S.plan.delete(r.id);savePlan();$("#dlg-recipe").close();changed();if(said[1]){S.tab=said[1];lsSet("line.tab",S.tab);if(S.rq)clearRq();else renderLine()}notice(said[0])}
+  if(e.target.closest("[data-del]")){if(!tapTwice(e.target.closest("[data-del]"),delText(r)[1]))return;const said=delText(r)[2],inPlan=S.plan.has(r.id);await removeRecipe(r.id);if(!S.recipes.some(x=>x.id===r.id))S.plan.delete(r.id);savePlan();$("#dlg-recipe").close();changed();if(said[1]){S.tab=said[1];lsSet("line.tab",S.tab);if(S.rq)clearRq();else renderLine()}afterDel(r,said[0],inPlan)}
 });
 $$("dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d)d.close()}));
 
@@ -2712,6 +2728,27 @@ delText=r=>{const o=OFFICIAL.find(x=>x.id===r.id);
   if(!o)return [t("del"),t("delTap"),[t("nDel")]];
   const tab=(o.cuisine||[]).includes("dessert")?"dessert":(o.cuisine||[])[0];
   return [t("del"),t("delTap"),[t("nDelOwn",tab?cuisineName(tab):""),tab]]};
+/* hiding an official recipe: say where it went, unless the visitor asked not to be told again */
+const HTIP_KEY="line.hideTipOff";let hideNow=null;
+const hiddenList=()=>{const h=myHidden();return OFFICIAL.filter(r=>h.has(r.id))};
+function unhide(ids){const h=myHidden();ids.forEach(id=>h.delete(id));lsSet(HIDE_KEY,[...h]);compose()}
+afterDel=(r,msg,inPlan)=>{if(r.mine||lsGet(HTIP_KEY,false)){notice(msg);return}
+  hideNow={id:r.id,plan:inPlan};$("#hd-p").textContent=t("hdP",rTitle(r));$("#hd-no").checked=false;$("#dlg-hide").showModal()};
+$("#dlg-hide").addEventListener("click",e=>{const d=$("#dlg-hide");
+  if(e.target===d||e.target.closest("[data-close]")){d.close();return}
+  if(e.target.closest("#hd-undo")){const id=hideNow&&hideNow.id;d.close();if(id){if(hideNow.plan){S.plan.add(id);savePlan()}unhide([id]);notice(t("rsDone",1))}}});
+$("#hd-no").addEventListener("change",e=>lsSet(HTIP_KEY,e.target.checked));
+/* choose which hidden recipes come back */
+const rsBoxes=()=>$$("#rs-list input");
+function rsCount(){const b=rsBoxes(),n=b.filter(i=>i.checked).length;$("#rs-go").textContent=t("rsGo",n);$("#rs-go").disabled=!n;$("#rs-all").textContent=t(n===b.length?"rsNone":"rsAll")}
+function openRestore(){const l=hiddenList();if(!l.length)return;
+  $("#rs-list").innerHTML=l.map(r=>`<label><input type="checkbox" value="${esc(r.id)}"${l.length===1?" checked":""}><span>${esc(rTitle(r))}<small>${esc((r.cuisine||[]).map(cuisineName).join("·"))}</small></span></label>`).join("");
+  rsCount();$("#dlg-restore").showModal();$("#rs-list").scrollTop=0}
+$("#rs-list").addEventListener("change",rsCount);
+$("#dlg-restore").addEventListener("click",e=>{const d=$("#dlg-restore");
+  if(e.target===d||e.target.closest("[data-close]")){d.close();return}
+  if(e.target.closest("#rs-all")){const b=rsBoxes(),on=!b.every(i=>i.checked);b.forEach(i=>{i.checked=on});rsCount()}
+  if(e.target.closest("#rs-go")){const ids=rsBoxes().filter(i=>i.checked).map(i=>i.value);d.close();unhide(ids);notice(t("rsDone",ids.length))}});
 let pubNow=null;
 const mySub=()=>lsGet("my.sub",{}),isOfficial=id=>OFFICIAL.some(o=>o.id===id);
 pubMark=r=>r.mine&&isOfficial(r.id)?`<span class="stamp ok">${t("pubInS")}</span>`:"";
@@ -2752,17 +2789,17 @@ function importMine(file){
     compose();notice(EN()?`Imported ${add.length} recipes.`:`导入了 ${add.length} 道菜谱。`)}).catch(()=>notice(EN()?"That file couldn't be read.":"这个文件读不了。"));
 }
 function drawMyTools(){
-  const box=$("#mytools");if(!box)return;const n=myList().length,h=myHidden().size;
+  const box=$("#mytools");if(!box)return;const n=myList().length,h=hiddenList().length;
   box.innerHTML=`<span>${EN()?`Your own recipes stay in this browser${n?` (${n})`:""}.`:`你收录的菜谱只存在这个浏览器里${n?`（${n} 道）`:""}。`}</span>
     <button type="button" class="linkb" data-my="export">${EN()?"Export":"导出备份"}</button>
     <label class="linkb">${EN()?"Import":"导入"}<input type="file" accept="application/json,.json" data-my="import" hidden></label>
-    ${h?`<button type="button" class="linkb" data-my="unhide">${EN()?`Restore ${h} hidden`:`恢复 ${h} 道隐藏的菜谱`}</button>`:""}
+    ${h?`<button type="button" class="linkb" data-my="unhide">${EN()?`Restore hidden recipes (${h})`:`恢复隐藏的菜谱（${h} 道）`}</button>`:""}
     ${isStandalone()?"":installEvt?`<button type="button" class="btn install" data-my="install">${EN()?"Install as an app":"安装到桌面"}</button>`
       :isIOS?`<span class="ioshint">${EN()?"Safer as an app: in Safari tap Share → Add to Home Screen.":"装成 App 更稳妥：在 Safari 点「分享」→「添加到主屏幕」。"}${n?(EN()?" The app keeps its own storage, so export here first and import in the app.":"App 和 Safari 分开存储，记得先在这里导出，再到 App 里导入。"):""}</span>`:""}`;
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-my]");if(!b)return;
   if(b.dataset.my==="export")exportMine();
-  if(b.dataset.my==="install"&&installEvt){installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;drawMyTools()})}if(b.dataset.my==="unhide"){lsSet(HIDE_KEY,[]);compose()}});
+  if(b.dataset.my==="install"&&installEvt){installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;drawMyTools()})}if(b.dataset.my==="unhide")openRestore()});
 document.addEventListener("change",e=>{const i=e.target.closest('[data-my="import"]');if(i&&i.files[0]){importMine(i.files[0]);i.value=""}});
 $("#lang").addEventListener("click",()=>setTimeout(drawMyTools,0));
 /* while the tools at the very bottom are on screen nothing may snap the page away from them */
