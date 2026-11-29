@@ -2981,14 +2981,14 @@ function showTip(){
   if(isStandalone()||Date.now()-lsGet(TIP_KEY,0)<7*864e5)return;
   if(document.hidden||document.querySelector("dialog[open]")){setTimeout(showTip,3000);return}
   if(drawTip())$("#itip").hidden=false}
-setTimeout(showTip,20000);
+setTimeout(showTip,10000);
 const shutTip=()=>{lsSet(TIP_KEY,Date.now());hideTip()};
 $("#itip-c").addEventListener("click",shutTip);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#itip").hidden&&!document.querySelector("dialog[open]"))shutTip()});
 $("#itip-go").addEventListener("click",()=>{if(!installEvt)return;installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;drawMyTools();shutTip()})});
 $("#lang").addEventListener("click",()=>setTimeout(()=>{if(!$("#itip").hidden)drawTip()},0));
 /* a page left open (home-screen apps stay alive for days) moves to a new version by itself, but never while something is open or half-written */
-const BUILD="ae634531a7";
+const BUILD="713fb273e0";
 async function checkBuild(){
   if(document.hidden)return;
   try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.json()).build;
