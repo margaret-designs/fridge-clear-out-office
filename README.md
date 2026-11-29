@@ -21,14 +21,8 @@
 
 ## 你的数据在哪
 
-- **官方菜谱**（`recipes.json`）：所有人看到的都一样，维护者更新后会自动出现在每个人的页面上（打开时以及之后每隔几分钟检查一次）。
+- **官方菜谱**（`recipes.json`）：所有人看到的都一样，更新后会自动出现在每个人的页面上（打开时以及之后每隔几分钟检查一次）。
 - **你自己收录的菜谱、冰箱里点了什么、今日菜单**：只存在你自己的浏览器里，不会上传，别人看不到。可以在页面最下方「导出备份 / 导入」，用来换设备或备份。清除浏览器数据会把它们一起清掉。
-
-## 更新官方菜谱（维护者）
-
-编辑 `recipes.json` 并提交，GitHub Pages 大约一分钟后上线，所有打开着的页面会在几分钟内自动拿到新菜谱。每道菜的字段和现有条目一致（`title`、`ingredients`、`steps`、可选的 `title_en` / `steps_en` 等）。
-
-> 中文字体文件只包含网站现在用到的字。新菜谱里如果出现新的汉字，会先用系统宋体显示，需要重新生成字体子集。
 
 ## 致谢
 
@@ -37,4 +31,4 @@
 
 ---
 
-**Fridge Clear-Out Office** — tap what's in your fridge, see what you can cook, draw a random dinner, and get a shopping list grouped by supermarket aisle. Official recipes live in `recipes.json` and update for everyone automatically; anything you add stays in your own browser.
+**Fridge Clear-Out Office** — tap what's in your fridge, see what you can cook, draw a random dinner, and get a shopping list grouped by supermarket aisle. New official recipes show up for everyone automatically; anything you add stays in your own browser.
