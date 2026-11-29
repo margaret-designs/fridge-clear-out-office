@@ -2209,6 +2209,24 @@ let delText=()=>[t("del"),t("delTap"),[t("nDel")]];
 let afterDel=(r,msg)=>notice(msg);
 let pubBox=()=>"",pubMark=()=>"";
 const isMine=r=>!!r.mine||lsGet("line.mineIds",[]).includes(r.id);
+/* what a dish is really made of: the meat or fish its name mentions, noodles for a noodle dish, else the vegetable or
+   grain in its name, else its first meat. Plain cakes have none: flour or eggs alone don't make one */
+function mainsOf(r,a){
+  const T=String(r.title||"").replace(/鸡蛋|牛油果|牛奶|蛋黄|鱼露|鸡汤/g,m=>m==="牛油果"?m:" "),full=String(r.title||""),req=a.req,cat=n=>catFor(n),dessert=(r.cuisine||[]).includes("dessert");
+  const meat=n=>!/蛋|鸡胗|鹅肝|鸡汤|籽|鱼子/.test(n)&&(cat(n)==="海鲜"||cat(n)==="肉禽蛋"||/^(?:鸡翅|鸡腿|鸡胸|里脊|肥牛|牛排|羊)/.test(n));
+  const named=n=>T.includes(n)||/^[鸡鸭鱼虾牛猪羊腊]/.test(n)&&T.replace("牛油果","").includes(n[0])||/猪|五花|里脊|牛|羊/.test(n)&&/肉/.test(T)&&!/[鸡鸭鱼虾牛羊]肉/.test(T);
+  const raw=n=>full.includes(n)||Object.keys(ALIASES).some(k=>ALIASES[k]===n&&k.length>1&&full.includes(k));
+  const M=dessert?[]:req.filter(n=>meat(n)&&named(n)),noodle=/面(?![包粉团糊])/.test(full)||/noodle|pasta|spaghetti|ramen/i.test(full)?req.filter(n=>/面条|意面|乌冬|米粉|粉丝|河粉|挂面|拉面|年糕/.test(n)):[];
+  if(noodle.length)return [...noodle,...M];
+  if(M.length)return /炒肉/.test(full)?[...M,...req.filter(n=>cat(n)==="蔬果"&&raw(n))]:M;
+  const N=req.filter(n=>raw(n)&&!/柠檬|青柠|面粉|淀粉/.test(n)&&(cat(n)==="蔬果"||cat(n)==="主食·豆·干货"||n==="鸡蛋"&&!dessert));
+  if(/芝士|乳酪/.test(full)&&dessert&&req.includes("奶油奶酪"))N.push("奶油奶酪");
+  if(N.length)return N;
+  const grain=/[饭粥]|糕|圆子|粽/.test(full)?req.filter(n=>/^(?:大米|米饭|糯米|糯米粉)$/.test(n)).slice(0,1):[];
+  if(grain.length)return grain;
+  const f=dessert?req.filter(n=>cat(n)==="蔬果"&&!/柠檬|青柠/.test(n)):req.filter(meat);
+  return f.slice(0,1);
+}
 function tabItems(tab){
   let all=S.recipes.map(r=>({r,a:analyze(r)}));
   if(S.timeMax)all=all.filter(x=>total(x.r)<=S.timeMax);
@@ -2219,9 +2237,9 @@ function tabItems(tab){
   else if(tab==="cando"){
     if(!S.fridge.size){empty="fridge"}
     else{
-      /* complete, or at least half there and no more than three short; what empties the fridge most comes first */
+      /* complete; or one thing there and two short at most; or three there and three short; or its main ingredient is there. What empties the fridge most comes first */
       const h=x=>x.a.have.length,m=x=>x.a.missing.length;
-      items=all.filter(x=>!m(x)||h(x)>=m(x)&&m(x)<=3).sort((x,y)=>(!!m(x)-!!m(y))||h(y)-h(x)||m(x)-m(y)||total(x.r)-total(y.r));
+      items=all.filter(x=>!m(x)||h(x)>0&&m(x)<=2||h(x)>=3&&m(x)===3||mainsOf(x.r,x.a).some(n=>x.a.have.includes(n))).sort((x,y)=>(!!m(x)-!!m(y))||h(y)-h(x)||m(x)-m(y)||total(x.r)-total(y.r));
       sub=t("subCando",S.fridge.size,items.filter(x=>!x.a.missing.length).length);if(!items.length)empty="none"}
   }else if(tab==="today"){items=all.filter(x=>!allYear(x.r)).map(x=>({...x,rs:recScore(x.r)})).sort((a,b)=>b.rs.score-a.rs.score).slice(0,12);sub="";if(!items.length)empty="none"}
   else{items=all.filter(x=>{const cs=x.r.cuisine||[];return cs.includes(tab)&&(tab==="dessert"||!cs.includes("dessert"))});sub=t("subCount",items.length);if(!items.length)empty="none"}
@@ -2993,7 +3011,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#itip").hidden&
 $("#itip-go").addEventListener("click",()=>{if(!installEvt)return;installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;drawMyTools();shutTip()})});
 $("#lang").addEventListener("click",()=>setTimeout(()=>{if(!$("#itip").hidden)drawTip()},0));
 /* a page left open (home-screen apps stay alive for days) moves to a new version by itself, but never while something is open or half-written */
-const BUILD="989861230d";
+const BUILD="fadd272536";
 async function checkBuild(){
   if(document.hidden)return;
   try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.json()).build;
