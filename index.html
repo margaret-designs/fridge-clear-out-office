@@ -1303,10 +1303,24 @@ SUBS.forEach(g=>{g.forEach(n=>SUB_OF[n]=g);const c=g.map(n=>CAT_OF[n]).find(Bool
 function swapFor(n,i){const own=i&&(i.alt||[]).find(m=>m!==n&&(S.fridge.has(m)||isAssumed(m)));if(own)return own;const g=SUB_OF[n];return g?g.find(m=>m!==n&&S.fridge.has(m))||null:null}
 function variantTitle(r,a){let s=r.title;(a.swaps||[]).forEach(([f,to])=>{s=s.split(f).join(to)});return s}
 const swapNote=a=>(a.swaps||[]).map(([f,to])=>`用${to}代替${f}`).join("，");
-/* solar terms, month-day (approximate) */
-const TERMS = [["01-05","小寒"],["01-20","大寒"],["02-04","立春"],["02-19","雨水"],["03-05","惊蛰"],["03-20","春分"],["04-05","清明"],["04-20","谷雨"],["05-05","立夏"],["05-21","小满"],["06-06","芒种"],["06-21","夏至"],["07-07","小暑"],["07-22","大暑"],["08-07","立秋"],["08-23","处暑"],["09-07","白露"],["09-23","秋分"],["10-08","寒露"],["10-23","霜降"],["11-07","立冬"],["11-22","小雪"],["12-07","大雪"],["12-22","冬至"]];
-const TERM_HINT = {"小雪":"宜炖煮暖身","大雪":"宜温补","冬至":"吃饺子或汤圆","小寒":"宜热汤","大寒":"宜进补","立春":"宜尝春鲜","清明":"春笋正当时","立夏":"宜清淡","夏至":"宜消暑","立秋":"宜润燥","霜降":"宜暖胃","立冬":"宜炖肉"};
-const FESTS = [["2026-02-17","春节"],["2026-03-03","元宵"],["2026-04-05","清明"],["2026-06-19","端午"],["2026-08-19","七夕"],["2026-09-25","中秋"],["2026-10-18","重阳"],["2026-11-26","感恩节"],["2026-12-22","冬至"],["2026-12-25","圣诞节"],["2027-01-15","腊八"],["2027-02-06","春节"],["2027-02-20","元宵"],["2027-04-05","清明"],["2027-06-09","端午"],["2027-08-08","七夕"],["2027-09-15","中秋"],["2027-10-08","重阳"],["2027-11-25","感恩节"],["2027-12-22","冬至"],["2027-12-25","圣诞节"]];
+/* the 24 solar terms by calendar year, starting from 小寒, worked out from the sun's position (Beijing days) */
+const TERMS=["小寒","大寒","立春","雨水","惊蛰","春分","清明","谷雨","立夏","小满","芒种","夏至","小暑","大暑","立秋","处暑","白露","秋分","寒露","霜降","立冬","小雪","大雪","冬至"];
+function sunLon(ms){
+  const J=(ms/864e5+2440587.5+69/86400-2451545)/36525,R=Math.PI/180,M=(357.52911+35999.05029*J-.0001537*J*J)*R;
+  const l=280.46646+36000.76983*J+.0003032*J*J+(1.914602-.004817*J-.000014*J*J)*Math.sin(M)+(.019993-.000101*J)*Math.sin(2*M)+.000289*Math.sin(3*M)-.00569-.00478*Math.sin((125.04-1934.136*J)*R);
+  return (l%360+360)%360;
+}
+/* lunar dates of 2025-2100: one letter each for 春节 (days after Jan 21) 端午 七夕 中秋 重阳 腊八 (days after 春节) */
+const LUNAR="81uvuvr11101g2121152vwvvn22221d112112vvwvvl11211a0010ut00100i1110072vvuup21210e2222132wwwvm22222b112111uuuuuk00000911uuur11100g1121052vwvuo12221c122222uuvvvl10111b000tut00000i1110071vvuup22321e112113vvwvvm11212c101010vuvuvj11111822vvur22211f2232151vvvuo11211d112112uuuuul10100a111uut11110h2221162vwvvp12221f111113uuvvvm11111c101001vuvuuj11110821vvur11211g1222150uvvuo00111d111113uuutuk211119222vvs22221h2232261vwvvp11211f001014uuuuum10100b211100wvwvuj2222-",LUNAR_FEST=[["春节",0],["端午",121],["七夕",182],["中秋",219],["重阳",243],["腊八",331]];
+function festsOf(y){
+  const out=[],add=(n,m,d)=>out.push([ymd(new Date(y,m,d)),n]),k=(y-2025)*6,row=k<0?"":LUNAR.slice(k,k+6);
+  if(row){const c=21+parseInt(row[0],36);
+    LUNAR_FEST.forEach(([n,b],i)=>{if(row[i]!=="-")add(n,0,c+(i?b+parseInt(row[i],36):0))});add("元宵",0,c+14)}
+  const term=(n,m,a)=>{for(let d=a;d<a+5;d++)if(currentTerm(new Date(y,m,d))===n){add(n,m,d);break}};
+  term("清明",3,3);term("冬至",11,20);
+  add("感恩节",10,22+(11-new Date(y,10,1).getDay())%7);add("圣诞节",11,25);
+  return out;
+}
 
 /* ---------- state ---------- */
 const S = {
@@ -1344,13 +1358,15 @@ const $ = s=>document.querySelector(s);
 const esc = s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm = n=>{n=String(n).trim();return ALIASES[n]||n};
 const total = r=>(+r.prepMinutes||0)+(+r.cookMinutes||0);
-const today = new Date();
+let today = new Date();
 const pad = n=>String(n).padStart(2,"0");
 const ymd = d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const dayDiff = (a,b)=>Math.round((new Date(b+"T00:00:00")-new Date(a+"T00:00:00"))/864e5);
 function currentSeason(d=today){const m=d.getMonth()+1;return m>=3&&m<=5?"spring":m<=8&&m>=6?"summer":m>=9&&m<=11?"autumn":"winter"}
-function currentTerm(d=today){const md=`${pad(d.getMonth()+1)}-${pad(d.getDate())}`;let t=TERMS[TERMS.length-1][1];for(const [k,n] of TERMS){if(k<=md)t=n}return t}
-function upcomingFests(days=30){const t=ymd(today);return FESTS.map(([d,n])=>({name:n,date:d,days:dayDiff(t,d)})).filter(f=>f.days>=0&&f.days<=days)}
+/* six terms that fall within minutes of midnight: checked against the Hong Kong Observatory tables for 2025-2100 */
+const TERM_FIX={"2045-07-06":-1,"2047-03-05":-1,"2051-03-20":1,"2082-01-19":-1,"2084-06-04":-1,"2097-05-04":-1};
+function currentTerm(d=today){return TERMS[(Math.floor(sunLon(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),16))/15)+29+(TERM_FIX[ymd(d)]||0))%24]}
+function upcomingFests(days=30){const t=ymd(today),y=today.getFullYear();return [y-1,y,y+1].flatMap(festsOf).map(([d,n])=>({name:n,date:d,days:dayDiff(t,d)})).filter(f=>f.days>=0&&f.days<=days)}
 function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return (h>>>0)/4294967295}
 function daysSince(iso){if(!iso)return Infinity;return (Date.now()-new Date(iso).getTime())/864e5}
 function fmtMin(m){m=+m||0;return m>=60?`${Math.floor(m/60)}小时${m%60?m%60+"分":""}`:`${m}分钟`}
@@ -2859,6 +2875,10 @@ function changed(){updateFridgeClear();Thread.beads&&setTimeout(()=>Thread.updat
   $("#c-fridge").textContent=S.fridge.size;$("#c-plan").textContent=[...S.plan].filter(id=>S.recipes.some(r=>r.id===id)).length;
   renderLine();renderReceipt();
 }
+/* a page left open past midnight moves on to the new day, once no dialog is in the way */
+function rollDay(){const n=new Date();if(document.hidden||ymd(n)===ymd(today)||document.querySelector("dialog[open]"))return;
+  const r=$("#rope"),x=r.scrollLeft;today=n;Hero.build();changed();r.scrollLeft=x}
+setInterval(rollDay,30000);document.addEventListener("visibilitychange",rollDay);addEventListener("pageshow",rollDay);addEventListener("focus",rollDay);
 function renderAll(){applyStatic();Hero.build();Hero.start();renderFridge();changed()}
 const fmtM=m=>EN()?`${+m||0} min`:fmtMin(m);
 $("#lang").addEventListener("click",()=>{LANG=EN()?"zh":"en";lsSet("line.lang",LANG);if(S.mode_store==="offline"&&!$("#notice").hidden)$("#notice").textContent=t(store.db?"offline2":"offline");buildForm();Shake.redraw();window.showTime&&window.showTime();renderAll();if($("#dlg-recipe").open){const r=S.recipes.find(x=>x.id===detailId);r&&drawRecipe(r)}});
@@ -3011,7 +3031,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#itip").hidden&
 $("#itip-go").addEventListener("click",()=>{if(!installEvt)return;installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;drawMyTools();shutTip()})});
 $("#lang").addEventListener("click",()=>setTimeout(()=>{if(!$("#itip").hidden)drawTip()},0));
 /* a page left open (home-screen apps stay alive for days) moves to a new version by itself, but never while something is open or half-written */
-const BUILD="fadd272536";
+const BUILD="9ecde90d03";
 async function checkBuild(){
   if(document.hidden)return;
   try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.json()).build;
