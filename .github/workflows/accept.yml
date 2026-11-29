@@ -1,0 +1,39 @@
+# 给投稿 Issue 贴上「收录」标签，这道菜就会写进 recipes.json。
+# 只认仓库主人贴的标签；Issue 内容只当文字解析，不会被执行。
+name: 收录投稿
+on:
+  issues:
+    types: [labeled]
+permissions:
+  contents: write
+  issues: write
+  pages: write
+concurrency:
+  group: accept
+jobs:
+  accept:
+    if: github.event.label.name == '收录' && github.event.sender.login == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: add
+        run: python3 -I .github/accept.py
+      - if: steps.add.outputs.ok == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add recipes.json
+          git commit -m "Accept recipe from issue ${{ github.event.issue.number }}"
+          git pull --rebase
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - if: always()
+        run: |
+          if [ -f /tmp/reply.txt ]; then gh issue comment "$N" --body-file /tmp/reply.txt; fi
+          if [ "$OK" = "true" ]; then gh issue close "$N"; fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+          N: ${{ github.event.issue.number }}
+          OK: ${{ steps.add.outputs.ok }}
