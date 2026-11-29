@@ -1239,7 +1239,7 @@ const CUISINE_LABEL = Object.fromEntries(CUISINES);
 const SEASONS = [["spring","春"],["summer","夏"],["autumn","秋"],["winter","冬"]];
 const SEASON_LABEL = Object.fromEntries(SEASONS);
 const FEST_OPTIONS = ["春节","元宵","清明","端午","七夕","中秋","重阳","腊八","冬至","感恩节","圣诞节"];
-const STAPLES = new Set(["盐","糖","食用油","橄榄油","生抽","老抽","料酒","醋","黑胡椒","白胡椒","淀粉","香油"]);
+const STAPLES = new Set(["盐","糖","食用油","橄榄油","生抽","老抽","料酒","醋","黑胡椒","白胡椒","淀粉","香油","蚝油"]);
 const ALIASES = {"西红柿":"番茄","鸡子":"鸡蛋","芫荽":"香菜","马铃薯":"土豆","洋芋":"土豆","青葱":"葱","小葱":"葱","大葱":"葱","蒜":"大蒜","蒜头":"大蒜","生姜":"姜","酱油":"生抽","大料":"八角","大枣":"红枣","无糖可可粉":"可可粉","纯可可粉":"可可粉","白砂糖":"糖","白糖":"糖","砂糖":"糖","细砂糖":"糖","油":"食用油","芝士":"马苏里拉芝士","奶油":"淡奶油","巧克力":"黑巧克力","面粉":"低筋面粉"};
 const CATS = [
   ["蔬果",["番茄","白萝卜","西兰花","春笋","青椒","南瓜","洋葱","土豆","牛油果","柠檬","青柠","芒果","西柚","草菇","白菜","红枣","桂圆","香蕉","卷心菜","胡萝卜","红薯","芋头","玉米","豆角","芹菜","金针菇","木耳","草莓","樱桃萝卜","干巴菌","羊肚菌"]],
@@ -1770,6 +1770,8 @@ function kindsOf(r){
 }
 /* names that have since become nicknames of another ingredient move over to it */
 ["fridge","custom"].forEach(k=>[...S[k]].forEach(n=>{const m=norm(n);if(m!==n){S[k].delete(n);if(k==="fridge")S[k].add(m)}}));
+/* things that became door basics leave the fridge list, so crossing them off on the door works */
+[...S.fridge].forEach(n=>{if(isBasic(n)){S.fridge.delete(n);S.noStaple.delete(n)}});
 let checks=lsGet("line.checks",{});
 
 /* ---------- 0. hero: the cook changes what's in hand with the dish (Codex's stroke-morph controller) ---------- */
@@ -1930,7 +1932,7 @@ function renderFridge(){
   }
   const used=new Set();S.recipes.forEach(r=>(r.ingredients||[]).forEach(i=>{const n=norm(i.name);if(STAPLES.has(n))used.add(n)}));
   /* door order the way a kitchen shelf is used: oil, salt, sugar, soy sauces, vinegar, starch, pepper, chili… then dry spices, then fresh aromatics */
-  const DOOR_ORDER=["食用油","橄榄油","盐","糖","生抽","老抽","醋","淀粉","黑胡椒","白胡椒","辣椒粉","干辣椒","料酒","香油","芝麻","花椒","八角","桂皮","香叶","肉桂","草果","五香粉","十三香","干桂花","葱","姜","大蒜","红葱头","小米辣","南姜","香茅","罗勒","迷迭香","香菜","欧芹","莳萝","柠檬叶"];
+  const DOOR_ORDER=["食用油","橄榄油","盐","糖","生抽","老抽","蚝油","醋","淀粉","黑胡椒","白胡椒","辣椒粉","干辣椒","料酒","香油","芝麻","花椒","八角","桂皮","香叶","肉桂","草果","五香粉","十三香","干桂花","葱","姜","大蒜","红葱头","小米辣","南姜","香茅","罗勒","迷迭香","香菜","欧芹","莳萝","柠檬叶"];
   const rank=n=>{const i=DOOR_ORDER.indexOf(n);return i<0?999:i};
   S.doorItems=[...new Set([...used,...STAPLES,...spiceItems()])].sort((a,b)=>rank(a)-rank(b)||a.localeCompare(b,"zh")).map(n=>({n,kind:isBasic(n)?"staple":"spice"}));
   S.doorGroups=DOOR_GROUPS.map(([g])=>[g,S.doorItems.filter(x=>doorGroupOf(x.n)===g)]).filter(([,l])=>l.length);
@@ -1948,7 +1950,7 @@ function renderFridge(){
   layoutFridge();
 }
 /* door groups: sauces & oils, dried spices, powders, fresh aromatics */
-const DOOR_GROUPS=[["酱料",["食用油","橄榄油","生抽","老抽","醋","料酒","香油"]],["干料",["干辣椒","花椒","八角","桂皮","香叶","肉桂","草果","干桂花","芝麻"]],["粉末",["盐","糖","淀粉","黑胡椒","白胡椒","辣椒粉","五香粉","十三香"]],["香料",["葱","姜","大蒜","红葱头"]]];
+const DOOR_GROUPS=[["酱料",["食用油","橄榄油","生抽","老抽","蚝油","醋","料酒","香油"]],["干料",["干辣椒","花椒","八角","桂皮","香叶","肉桂","草果","干桂花","芝麻"]],["粉末",["盐","糖","淀粉","黑胡椒","白胡椒","辣椒粉","五香粉","十三香"]],["香料",["葱","姜","大蒜","红葱头"]]];
 const doorGroupOf=n=>{for(const [g,l] of DOOR_GROUPS)if(l.includes(n))return g;return /粉$/.test(n)?"粉末":/油$|酱|醋|汁$|露$/.test(n)?"酱料":KNOWN_OF[n]==="鲜香草"||/葱|姜|蒜|椒$/.test(n)?"香料":"干料"};
 const DG_EN={"酱料":"Sauces & oils","干料":"Dried spices","粉末":"Powders","香料":"Aromatics"};
 const dgName=g=>EN()?DG_EN[g]:g;
@@ -2880,7 +2882,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#itip").hidden&
 $("#itip-go").addEventListener("click",()=>{if(!installEvt)return;installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;drawMyTools();shutTip()})});
 $("#lang").addEventListener("click",()=>setTimeout(()=>{if(!$("#itip").hidden)drawTip()},0));
 /* a page left open (home-screen apps stay alive for days) moves to a new version by itself, but never while something is open or half-written */
-const BUILD="b01e89823f";
+const BUILD="7a59eb53d0";
 async function checkBuild(){
   if(document.hidden)return;
   try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.json()).build;
