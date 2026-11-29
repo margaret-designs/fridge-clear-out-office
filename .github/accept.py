@@ -35,13 +35,13 @@ if any(r['id'] == rid for r in recs): out(False, '这道菜已经在官方菜谱
 ings = []
 for l in block('食材')[:60]:
     l = re.sub(r'^- ', '', l); opt = l.endswith(' 可选'); l = l[:-3] if opt else l
-    p = l.split(' ', 1)
+    p = l.split(' | ', 1) if ' | ' in l else l.split(' ', 1)
     i = {'name': clip(p[0], 30), 'amount': clip(p[1], 30) if len(p) > 1 else '适量'}
     if opt: i['optional'] = True
     if i['name']: ings.append(i)
 title = clip(field('菜名'), 40)
 if not title or not ings: out(False, '没收成：缺菜名或食材。')
-notes = clip(field('小贴士'), 80)
+notes = clip(field('小贴士'), 300)
 src = clip(re.sub(r'^\s*出处 / Source：', '', tail), 120)
 if src: notes = (notes + ' ' if notes else '') + '出处：' + src
 r = dict(id=rid, title=title, subtitle=clip(field('一句话'), 60), cuisine=[c for c in items('菜系') if c in CUIS],
