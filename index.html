@@ -485,6 +485,7 @@ footer.end{padding:60px 0 120px;text-align:center;font-size:12px;color:var(--ink
 form .row3>.field{min-width:0}form .row3 input{width:100%;min-width:0;box-sizing:border-box}
 form label.checks{flex-wrap:nowrap;align-items:flex-start}form label.checks input{flex:none;margin-top:5px}
 .rope:has(.empty),#rope:has(.empty){scroll-snap-type:none}
+.stamps{flex-wrap:wrap;justify-content:flex-end}.stamp.year{border:2px solid var(--ink);font-size:13px;padding:2px 6px;transform:rotate(-4deg);white-space:nowrap}
 .pubtick{display:flex;gap:10px;align-items:flex-start;margin-top:18px;padding:12px 14px;border:1.5px dashed var(--ink-2);border-radius:12px;cursor:pointer}
 .pubtick.done{cursor:default;border-style:solid}div.pubtick{cursor:default}.pubtick .linkb{font-size:13px;cursor:pointer;margin-top:4px}
 .pubtick input{margin-top:4px;flex:none}.pubtick b{font-weight:400;display:block;font-size:15px}.pubtick small{display:block;margin-top:4px;font-size:12px;line-height:1.55;color:var(--ink-2)}
@@ -1316,10 +1317,11 @@ function allIngredients(){
   return [...set];
 }
 
+const allYear=r=>SEASONS.every(([k])=>(r.seasons||[]).includes(k));
 function recScore(r){
   const season=currentSeason(), term=currentTerm(), reasons=[];
   let score=hash(ymd(today)+r.id)*1.5;
-  if((r.seasons||[]).includes(season)){score+=3;reasons.push(`${SEASON_LABEL[season]}季当令`)}
+  if(!allYear(r)&&(r.seasons||[]).includes(season)){score+=3;reasons.push(`${SEASON_LABEL[season]}季当令`)}
   if((r.festivals||[]).includes(term)){score+=4;reasons.push(`${term}节气`)}
   for(const f of upcomingFests(30)){
     if((r.festivals||[]).includes(f.name)){score+=2+5*(1-f.days/30);reasons.push(f.days===0?`今天${f.name}`:`${f.name}将近`)}
@@ -1374,6 +1376,7 @@ zh:{
   aSteps:"步骤",aStepsPh:"一行一步",aSeason:"适合的季节（用来做每日推荐）",aFest:"适合的节日",aFestX:"其他节日或节气",aFestXPh:"用逗号隔开，比如：立冬，生日",aNotes:"小贴士",
   pubTick:"也推荐给所长，申请收进官方菜谱",pubTip:"不勾就只存在你的浏览器里。勾了要用 GitHub 账号公开投稿，所长试过觉得好，就会出现在每个人的晾衣绳上。",
   pubIn:"已被收纳进官方菜谱",pubInS:"官方收录",pubSent:"投稿单打开过了，等所长点头。没提交成的话可以再投一次。",pubAgain:"再投一次",pubTip2:"要用 GitHub 账号公开投稿。所长点头后，就会出现在每个人的晾衣绳上，也会一直留在你的私人菜谱里。",
+  allYear:"四季皆宜",
   pubH:"递给所长",pubP:t=>`「${t}」已经晾在你自己的绳上了。再去 GitHub 点一下绿色的提交按钮，就递到所长手里了。内容和你的 GitHub 用户名会公开，转载的菜谱请写上出处。`,
   pubLong:"这道菜写得比较长：先复制，到 GitHub 粘贴进正文再提交。",pubGo:"去 GitHub 投稿",pubCopy:"复制投稿内容",pubCopied:"复制好了",pubCopyFail:"没能复制，请在框里手动全选复制。",pubNo:"先不投了",
   aCancel:"取消",aSave:"收进来",eName:"请写上菜名",eIng:"至少写一样食材，一行一样",eSave:"没能保存，请稍后再试",nSaved:t=>`「${t}」晾上去了`,
@@ -1415,6 +1418,7 @@ en:{
   aSteps:"Steps",aStepsPh:"One step per line",aSeason:"Seasons (used for daily picks)",aFest:"Festivals",aFestX:"Other festivals or solar terms",aFestXPh:"Comma-separated, e.g. birthday",aNotes:"Tip",
   pubTick:"Also suggest it for the official recipes",pubTip:"Unticked, it stays in this browser. Ticked, you submit it publicly with a GitHub account, and if the chief likes it, it goes on everyone's line.",
   pubIn:"Accepted into the official recipes",pubInS:"Official",pubSent:"You opened the submission form. Waiting for the chief. If it wasn't posted, you can submit again.",pubAgain:"Submit again",pubTip2:"You submit it publicly with a GitHub account. If the chief says yes, it goes on everyone's line and stays in your own recipes too.",
+  allYear:"All year",
   pubH:"Hand it to the chief",pubP:t=>`“${t}” is on your own line. To send it in, press the green submit button on GitHub. The recipe and your GitHub username will be public. If it came from someone else, please credit the source.`,
   pubLong:"This one is long: copy it first, then paste it into the description on GitHub.",pubGo:"Submit on GitHub",pubCopy:"Copy the recipe",pubCopied:"Copied",pubCopyFail:"Couldn't copy. Please select the text in the box and copy it.",pubNo:"Not now",
   aCancel:"Cancel",aSave:"Save",eName:"Please add a name",eIng:"Add at least one ingredient, one per line",eSave:"Couldn't save — please try again",nSaved:t=>`“${t}” is on the line`,
@@ -1458,7 +1462,7 @@ function amt(s){
 function recScore(r){
   const season=currentSeason(), term=currentTerm(), reasons=[];
   let score=hash(ymd(today)+r.id)*1.5;
-  if((r.seasons||[]).includes(season)){score+=3;reasons.push(t("rSeason",EN()?SEASON_EN[season]:SEASON_LABEL[season]))}
+  if(!allYear(r)&&(r.seasons||[]).includes(season)){score+=3;reasons.push(t("rSeason",EN()?SEASON_EN[season]:SEASON_LABEL[season]))}
   if((r.festivals||[]).includes(term)){score+=4;reasons.push(t("rTerm",termName(term)))}
   for(const f of upcomingFests(30)){
     if((r.festivals||[]).includes(f.name)){score+=2+5*(1-f.days/30);reasons.push(f.days===0?t("rToday",festName(f.name)):t("rNear",festName(f.name)))}
@@ -1889,7 +1893,7 @@ function tabItems(tab){
     if(!S.fridge.size){empty="fridge"}
     else{items=all.filter(x=>x.a.missing.length===0||x.a.have.length>0&&x.a.missing.length<=2).sort((x,y)=>x.a.missing.length-y.a.missing.length||total(x.r)-total(y.r));
       sub=t("subCando",S.fridge.size,items.filter(x=>!x.a.missing.length).length);if(!items.length)empty="none"}
-  }else if(tab==="today"){items=all.map(x=>({...x,rs:recScore(x.r)})).sort((a,b)=>b.rs.score-a.rs.score).slice(0,12);sub=""}
+  }else if(tab==="today"){items=all.filter(x=>!allYear(x.r)).map(x=>({...x,rs:recScore(x.r)})).sort((a,b)=>b.rs.score-a.rs.score).slice(0,12);sub="";if(!items.length)empty="none"}
   else{items=all.filter(x=>{const cs=x.r.cuisine||[];return cs.includes(tab)&&(tab==="dessert"||!cs.includes("dessert"))});sub=t("subCount",items.length);if(!items.length)empty="none"}
   if(tab!=="today"&&tab!=="cando"){
     if(S.sort==="total")items.sort((a,b)=>total(a.r)-total(b.r));
@@ -1931,7 +1935,7 @@ function renderLine(){
       ${(rs=>rs.length?`<div class="season">${rs.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:"")(recScore(r).reasons.slice(0,2))}
       ${a.swaps.length?`<div class="sw"><b>${t("swapBadge")}</b>${esc(sNote(a))}</div>`:""}
       ${rSub(r)?`<div class="meta">${esc(rSub(r))}</div>`:""}
-      <div class="foot"><span class="plan-mark">${S.plan.has(r.id)?t("inPlan"):""}</span><span class="stamps">${pubMark(r)}${r.overnight?`<span class="stamp night" title="${t("nightTip")}">${t("night")}</span>`:""}${stamp}</span></div>`;
+      <div class="foot"><span class="plan-mark">${S.plan.has(r.id)?t("inPlan"):""}</span><span class="stamps">${allYear(r)?`<span class="stamp year">${t("allYear")}</span>`:""}${pubMark(r)}${r.overnight?`<span class="stamp night" title="${t("nightTip")}">${t("night")}</span>`:""}${stamp}</span></div>`;
     c.addEventListener("click",()=>{if(!dragMoved)openRecipe(r.id)});
     rope.append(c);
   });
@@ -2002,7 +2006,7 @@ function drawRecipe(r){
     else st=`<span class="st">${t("stMiss")}</span>`;
     const sa=scaleAmt(i.amount,f),cv=S.massU==="cup"&&useCups?cupAmt(n,sa):null;
     return `<li><span>${st}${name}</span><span>${esc(cv||amt(sa))}</span></li>`}).join("");
-  const tags=[...(r.cuisine||[]).map(cuisineName),...(r.seasons||[]).map(seasonName),...(r.festivals||[]).map(festName)].map(x=>`<span>${esc(x)}</span>`).join("");
+  const tags=[...(r.cuisine||[]).map(cuisineName),...(allYear(r)?[t("allYear")]:(r.seasons||[]).map(seasonName)),...(r.festivals||[]).map(festName)].map(x=>`<span>${esc(x)}</span>`).join("");
   $("#r-body").innerHTML=`
     <div class="dlg-h"><div><h2 id="r-title">${esc(vTitle(r,a))}</h2>${a.swaps.length?`<p class="swapline">${esc(t("swapLine",sNote(a),rTitle(r)))}</p>`:""}${rSub(r)?`<p class="swapline" style="color:var(--ink-2)">${esc(tempText(rSub(r)))}</p>`:""}</div><button class="x" type="button" data-close aria-label="${t("close")}">×</button></div>
     <div class="tags">${tags}</div>
