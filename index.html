@@ -1226,7 +1226,7 @@ const SEASONS = [["spring","春"],["summer","夏"],["autumn","秋"],["winter","�
 const SEASON_LABEL = Object.fromEntries(SEASONS);
 const FEST_OPTIONS = ["春节","元宵","清明","端午","七夕","中秋","重阳","腊八","冬至","感恩节","圣诞节"];
 const STAPLES = new Set(["盐","糖","食用油","橄榄油","生抽","老抽","料酒","醋","黑胡椒","白胡椒","淀粉","香油"]);
-const ALIASES = {"西红柿":"番茄","鸡子":"鸡蛋","芫荽":"香菜","马铃薯":"土豆","洋芋":"土豆","青葱":"葱","小葱":"葱","大葱":"葱","蒜":"大蒜","蒜头":"大蒜","生姜":"姜","酱油":"生抽","大料":"八角","大枣":"红枣","油":"食用油","芝士":"马苏里拉芝士","奶油":"淡奶油","巧克力":"黑巧克力","面粉":"低筋面粉"};
+const ALIASES = {"西红柿":"番茄","鸡子":"鸡蛋","芫荽":"香菜","马铃薯":"土豆","洋芋":"土豆","青葱":"葱","小葱":"葱","大葱":"葱","蒜":"大蒜","蒜头":"大蒜","生姜":"姜","酱油":"生抽","大料":"八角","大枣":"红枣","白砂糖":"糖","白糖":"糖","砂糖":"糖","细砂糖":"糖","油":"食用油","芝士":"马苏里拉芝士","奶油":"淡奶油","巧克力":"黑巧克力","面粉":"低筋面粉"};
 const CATS = [
   ["蔬果",["番茄","白萝卜","西兰花","春笋","青椒","南瓜","洋葱","土豆","牛油果","柠檬","青柠","芒果","西柚","草菇","白菜","红枣","桂圆","香蕉","卷心菜","胡萝卜","红薯","芋头","玉米","豆角","芹菜","金针菇","木耳","草莓","樱桃萝卜","干巴菌","羊肚菌"]],
   ["香料",["葱","姜","大蒜","辣椒粉","花椒","八角","干桂花","肉桂","草果","干辣椒","五香粉","十三香","桂皮","香叶","芝麻","红葱头"]],
@@ -1274,7 +1274,8 @@ const SUBS = [
 ];
 const SUB_OF = {};
 SUBS.forEach(g=>{g.forEach(n=>SUB_OF[n]=g);const c=g.map(n=>CAT_OF[n]).find(Boolean)||"蔬果";g.forEach(n=>{if(!CAT_OF[n])CAT_OF[n]=c})});
-function swapFor(n){const g=SUB_OF[n];return g?g.find(m=>m!==n&&S.fridge.has(m))||null:null}
+/* a recipe can name its own stand-ins (alt); those also count when they are assumed at home */
+function swapFor(n,i){const own=i&&(i.alt||[]).find(m=>m!==n&&(S.fridge.has(m)||isAssumed(m)));if(own)return own;const g=SUB_OF[n];return g?g.find(m=>m!==n&&S.fridge.has(m))||null:null}
 function variantTitle(r,a){let s=r.title;(a.swaps||[]).forEach(([f,to])=>{s=s.split(f).join(to)});return s}
 const swapNote=a=>(a.swaps||[]).map(([f,to])=>`用${to}代替${f}`).join("，");
 /* solar terms, month-day (approximate) */
@@ -1302,7 +1303,10 @@ S.cando = false;
 const isWater = n=>/^(?:清|冷|热|温|开|凉|沸|滚|冰|白|净|饮用|纯净|矿泉|自来|常温|温热|烧开的|适量)*水$|^(?:(?:hot|cold|warm|boiling|ice|iced|lukewarm|tap|filtered)[ -])*water$/i.test(String(n).trim());
 /* section titles that a pasted recipe can leave among the ingredients */
 const notIng = n=>/^(?:预处理|前处理|处理|准备|准备工作|提前准备|备料|备菜|烤箱|烤炉|空气炸锅|预热|上下火|上火|下火|温度|时间|烘烤|步骤|做法|方法|食材|材料|用料|配料|调料|叠层|组装|蒸煮|烘烤|保存|储存|避坑|注意|小贴士)[:：]?$/.test(String(n).trim());
-const cleanRec = r=>(r.ingredients||[]).some(i=>notIng(i.name))?{...r,ingredients:r.ingredients.filter(i=>!notIng(i.name))}:r;
+/* "糖粉/白砂糖" or "黄油或植物油" in an ingredient name means one with a stand-in */
+const splitAlt = i=>{const p=String(i.name||"").split(/\s*[\/／]\s*|或者|或/).map(s=>s.trim()).filter(Boolean);
+  return p.length>1&&p.every(s=>s.length<=12)?{...i,name:p[0],alt:[...new Set([...(i.alt||[]),...p.slice(1).map(norm)])]}:i};
+const cleanRec = r=>(r.ingredients||[]).some(i=>notIng(i.name)||/[\/／或]/.test(i.name))?{...r,ingredients:r.ingredients.filter(i=>!notIng(i.name)).map(splitAlt)}:r;
 const isAssumed = n=>isWater(n)||S.staples&&(STAPLES.has(n)||(typeof isSpice==="function"&&isSpice(n)))&&!S.noStaple.has(n)&&!S.fridge.has(n);
 const saveNoStaple=()=>lsSet("folio.nostaple",[...S.noStaple]);
 const savePlan=()=>lsSet("folio.plan",[...S.plan]);
@@ -1332,7 +1336,7 @@ function analyze(r){
     if(isAssumed(n)||(STAPLES.has(n)&&S.fridge.has(n)&&S.staples&&!S.noStaple.has(n))) continue;
     req.push(n);
     if(S.fridge.has(n)){have.push(n);continue}
-    const s=swapFor(n);
+    const s=swapFor(n,i);
     if(s){have.push(n);swaps.push([n,s])}else missing.push(n);
   }
   return {req,have,missing,swaps,ratio:req.length?have.length/req.length:1};
@@ -2283,7 +2287,7 @@ function drawRecipe(r){
   const ingHtml=(r.ingredients||[]).map(i=>{const n=norm(i.name);let st,name=esc(ing(n));
     if(isAssumed(n))st=`<span class="st off">${t("stDefault")}</span>`;
     else if(S.fridge.has(n))st=`<span class="st on">${t("stHave")}</span>`;
-    else if(!i.optional&&swapFor(n)){st=`<span class="st on">${t("stSwap")}</span>`;name=`${esc(ing(n))} → <span class="hi">${esc(ing(swapFor(n)))}</span>`}
+    else if(!i.optional&&swapFor(n,i)){st=`<span class="st on">${t("stSwap")}</span>`;name=`${esc(ing(n))} → <span class="hi">${esc(ing(swapFor(n,i)))}</span>`}
     else if(i.optional)st=`<span class="st off">${t("stOpt")}</span>`;
     else st=`<span class="st">${t("stMiss")}</span>`;
     const sa=scaleAmt(i.amount,f),cv=S.massU==="cup"&&useCups?cupAmt(n,sa):null;
@@ -2350,7 +2354,7 @@ function planNeeds(){
     const n=norm(i.name);
     if(isWater(n))return;
     if(S.fridge.has(n)){have.add(n);return}
-    const sw=!i.optional&&swapFor(n);if(sw){have.add(sw);return}
+    const sw=!i.optional&&swapFor(n,i);if(sw){have.add(sw);return}
     if(isAssumed(n)){add(assumed,n,rTitle(r));return}
     add(i.optional?opt:need,n,rTitle(r));
   }));
@@ -2424,7 +2428,7 @@ $("#p-undo").addEventListener("click",()=>{if(!pUndoState)return;P_FIELDS.forEac
 $("#add-form").addEventListener("reset",()=>{$("#p-out").textContent="";$("#p-undo").hidden=true});
 /* edit one of your own recipes in the same form; a half-written new recipe is put aside and comes back afterwards */
 let editing=null,addDraft=null;
-const ingLine=i=>[i.name,i.amount,i.optional?(EN()?"optional":"可选"):""].filter(Boolean).join(" ");
+const ingLine=i=>[[i.name,...(i.alt||[])].join("/"),i.amount,i.optional?(EN()?"optional":"可选"):""].filter(Boolean).join(" ");
 const formEls=()=>$$("#add-form input,#add-form textarea");
 function openEdit(r){
   addDraft=formEls().map(e=>[e.value,e.checked]);$("#add-form").reset();
@@ -2694,7 +2698,7 @@ function pubText(r){
   if(r.overnight)L.push("提前一晚：是");
   if((r.seasons||[]).length)L.push(`季节：${r.seasons.join("、")}`);
   if((r.festivals||[]).length)L.push(`节日：${r.festivals.join("、")}`);
-  L.push("","食材：",...(r.ingredients||[]).map(i=>`- ${i.name} | ${i.amount}${i.optional?" 可选":""}`),"","步骤：",...(r.steps||[]).map((s,i)=>`${i+1}. ${one(s)}`));
+  L.push("","食材：",...(r.ingredients||[]).map(i=>`- ${[i.name,...(i.alt||[])].join("/")} | ${i.amount}${i.optional?" 可选":""}`),"","步骤：",...(r.steps||[]).map((s,i)=>`${i+1}. ${one(s)}`));
   if(r.notes)L.push("",`小贴士：${r.notes}`);
   return "~~~~text\n"+L.join("\n").replace(/~{3,}/g,"~")+"\n~~~~\n\n出处 / Source：";
 }
