@@ -1,5 +1,5 @@
 /* network first, so updates always arrive; the cache only answers when offline */
-const C="fco-dc738d6d";
+const C="fco-5ef4ee23";
 const SHELL=["./","index.html","recipes.json","manifest.webmanifest","fonts/trypewriter.woff2","fonts/youyouyisong.woff2",
   "svg/door-bottom.svg","svg/door-shelf.svg","svg/door-top.svg","svg/fridge-bottom.svg","svg/fridge-shelf.svg","icons/icon-192.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
