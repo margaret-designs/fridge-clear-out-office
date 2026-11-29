@@ -2218,7 +2218,10 @@ function tabItems(tab){
   else if(tab==="mine"){items=all.filter(x=>isMine(x.r));sub=items.length?t("subCount",items.length):"";if(!items.length)empty=S.recipes.some(isMine)?"none":"mine"}
   else if(tab==="cando"){
     if(!S.fridge.size){empty="fridge"}
-    else{items=all.filter(x=>x.a.missing.length===0||x.a.have.length>0&&x.a.missing.length<=2).sort((x,y)=>x.a.missing.length-y.a.missing.length||total(x.r)-total(y.r));
+    else{
+      /* complete, or at least half there and no more than three short; what empties the fridge most comes first */
+      const h=x=>x.a.have.length,m=x=>x.a.missing.length;
+      items=all.filter(x=>!m(x)||h(x)>=m(x)&&m(x)<=3).sort((x,y)=>(!!m(x)-!!m(y))||h(y)-h(x)||m(x)-m(y)||total(x.r)-total(y.r));
       sub=t("subCando",S.fridge.size,items.filter(x=>!x.a.missing.length).length);if(!items.length)empty="none"}
   }else if(tab==="today"){items=all.filter(x=>!allYear(x.r)).map(x=>({...x,rs:recScore(x.r)})).sort((a,b)=>b.rs.score-a.rs.score).slice(0,12);sub="";if(!items.length)empty="none"}
   else{items=all.filter(x=>{const cs=x.r.cuisine||[];return cs.includes(tab)&&(tab==="dessert"||!cs.includes("dessert"))});sub=t("subCount",items.length);if(!items.length)empty="none"}
@@ -2990,7 +2993,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#itip").hidden&
 $("#itip-go").addEventListener("click",()=>{if(!installEvt)return;installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;drawMyTools();shutTip()})});
 $("#lang").addEventListener("click",()=>setTimeout(()=>{if(!$("#itip").hidden)drawTip()},0));
 /* a page left open (home-screen apps stay alive for days) moves to a new version by itself, but never while something is open or half-written */
-const BUILD="b1d17d77bc";
+const BUILD="14c53b39a5";
 async function checkBuild(){
   if(document.hidden)return;
   try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.json()).build;
