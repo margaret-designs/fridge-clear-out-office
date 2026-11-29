@@ -482,6 +482,15 @@ footer.end{padding:60px 0 120px;text-align:center;font-size:12px;color:var(--ink
 .card .season{display:flex;flex-wrap:wrap;gap:4px 6px}
 .card .season span{font-size:11.5px;line-height:1.4;padding:0 6px;border:1px solid var(--ink);border-radius:3px;color:var(--ink);transform:rotate(-1.2deg)}
 @media (max-width:760px){.till .socket{left:2px!important}}
+form .row3>.field{min-width:0}form .row3 input{width:100%;min-width:0;box-sizing:border-box}
+form label.checks{flex-wrap:nowrap;align-items:flex-start}form label.checks input{flex:none;margin-top:5px}
+.rope:has(.empty),#rope:has(.empty){scroll-snap-type:none}
+.pubtick{display:flex;gap:10px;align-items:flex-start;margin-top:18px;padding:12px 14px;border:1.5px dashed var(--ink-2);border-radius:12px;cursor:pointer}
+.pubtick.done{cursor:default;border-style:solid}div.pubtick{cursor:default}.pubtick .linkb{font-size:13px;cursor:pointer;margin-top:4px}
+.pubtick input{margin-top:4px;flex:none}.pubtick b{font-weight:400;display:block;font-size:15px}.pubtick small{display:block;margin-top:4px;font-size:12px;line-height:1.55;color:var(--ink-2)}
+#dlg-pub p{margin:12px 0 0;line-height:1.65;font-size:14px}#dlg-pub #pub-ok{min-height:1.6em;margin-top:4px}
+#pub-text{width:100%;box-sizing:border-box;margin-top:12px;font:13px/1.6 var(--f-sans);background:none;color:inherit;border:1.5px solid var(--ink-2);border-radius:10px;padding:10px;resize:vertical}
+.pubfoot{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px}.pubfoot a{text-decoration:none}
 </style>
 
 <svg id="thread" aria-hidden="true"><path id="thread-path" d=""/><g id="beads"></g></svg>
@@ -1172,9 +1181,16 @@ footer.end{padding:60px 0 120px;text-align:center;font-size:12px;color:var(--ink
   <div class="field"><span data-i18n="aFest"></span><div class="checks" id="f-fest"></div></div>
   <label class="field"><span data-i18n="aFestX"></span><input type="text" id="f-fest-extra" data-i18n-ph="aFestXPh"></label>
   <label class="field"><span data-i18n="aNotes">小贴士</span><input type="text" id="f-notes" maxlength="80"></label>
+  <label class="pubtick"><input type="checkbox" id="f-pub"><span><b data-i18n="pubTick"></b><small data-i18n="pubTip"></small></span></label>
   <p class="err" id="f-err" role="alert"></p>
   <div class="dfoot"><span class="grow"></span><button class="btn" type="button" data-close data-i18n="aCancel">取消</button><button class="btn solid" type="submit" data-i18n="aSave">收进来</button></div>
 </form></dialog>
+<dialog id="dlg-pub" aria-labelledby="pub-h"><div class="dlg">
+  <div class="dlg-h"><h2 id="pub-h" data-i18n="pubH"></h2><button class="x" type="button" data-close data-i18n-aria="close">×</button></div>
+  <p id="pub-p"></p><p id="pub-long" data-i18n="pubLong" hidden></p>
+  <textarea id="pub-text" readonly rows="9" aria-labelledby="pub-h"></textarea><p id="pub-ok" role="status"></p>
+  <div class="pubfoot"><button class="btn" type="button" data-close data-i18n="pubNo"></button><button class="btn" type="button" id="pub-copy" data-i18n="pubCopy"></button><a class="btn solid" id="pub-go" target="_blank" rel="noopener" data-i18n="pubGo"></a></div>
+</div></dialog>
 <div class="notice" id="notice" role="status" hidden></div>
 
 <script>
@@ -1335,7 +1351,7 @@ zh:{
   lineH:"晾着的菜谱",lineP:"左右拖动看更多。点卡片看做法，「齐全」是冰箱里都够，「待补」写着还差几样，「过夜」要提前一晚准备。",
   fTime:"用时",fKind:"吃什么",fSort:"排序",noLimit:"不限",upTo:v=>`≤ ${v} 分钟`,
   kVeg:"蔬菜",kMeat:"肉",kStaple:"主食",sRec:"推荐",sTotal:"总时间",sRecent:"最近做过",
-  tabPlan:"今日菜单",tabCando:"清冰箱",tabToday:"应季",
+  tabPlan:"今日菜单",tabCando:"清冰箱",tabMine:"私人菜谱",emptyMine:"这里还没有你自己的菜谱。<br>收录一道，就会晾在这里。",goMine:"收录一道 →",tabToday:"应季",
   subPlan:n=>`选了 ${n} 道，往下拉到小票看还要买什么`,subCando:(f,c)=>`冰箱里 ${f} 样，现在就能做 ${c} 道`,subToday:"按季节和节日挑的",subCount:n=>`${n} 道`,
   emptyPlan:"还没选今天要做的菜。<br>点开任意一张卡片，按「加入今日菜单」。",goToday:"去看应季 →",
   emptyFridge:"冰箱还空着。<br>先在上面点几样家里有的。",goFridge:"回到冰箱 ↑",emptyNone:"这一栏没有符合条件的菜，放宽用时试试。",
@@ -1356,6 +1372,10 @@ zh:{
   aH:"收录一道菜",aName:"菜名",aSub:"一句话",aSubPh:"比如：下饭神器",aCuisine:"菜系",aPrep:"动手（分钟）",aCook:"烹饪（分钟）",aServ:"几人份",
   aNight:"需要提前一晚准备（泡豆、腌肉、冷藏定型）",aIng:"食材",aIngPh:"一行一样：名称 用量\n五花肉 500 g\n冰糖 30 g\n八角 2 颗 可选",aIngTip:"行末写「可选」表示没有也能做。",
   aSteps:"步骤",aStepsPh:"一行一步",aSeason:"适合的季节（用来做每日推荐）",aFest:"适合的节日",aFestX:"其他节日或节气",aFestXPh:"用逗号隔开，比如：立冬，生日",aNotes:"小贴士",
+  pubTick:"也推荐给所长，申请收进官方菜谱",pubTip:"不勾就只存在你的浏览器里。勾了要用 GitHub 账号公开投稿，所长试过觉得好，就会出现在每个人的晾衣绳上。",
+  pubIn:"已被收纳进官方菜谱",pubInS:"官方收录",pubSent:"投稿单打开过了，等所长点头。没提交成的话可以再投一次。",pubAgain:"再投一次",pubTip2:"要用 GitHub 账号公开投稿。所长点头后，就会出现在每个人的晾衣绳上，也会一直留在你的私人菜谱里。",
+  pubH:"递给所长",pubP:t=>`「${t}」已经晾在你自己的绳上了。再去 GitHub 点一下绿色的提交按钮，就递到所长手里了。内容和你的 GitHub 用户名会公开，转载的菜谱请写上出处。`,
+  pubLong:"这道菜写得比较长：先复制，到 GitHub 粘贴进正文再提交。",pubGo:"去 GitHub 投稿",pubCopy:"复制投稿内容",pubCopied:"复制好了",pubCopyFail:"没能复制，请在框里手动全选复制。",pubNo:"先不投了",
   aCancel:"取消",aSave:"收进来",eName:"请写上菜名",eIng:"至少写一样食材，一行一样",eSave:"没能保存，请稍后再试",nSaved:t=>`「${t}」晾上去了`,
   offline:"现在是预览模式：显示的是示例菜谱，改动不会保存。",offline2:"暂时连不上存储，先显示示例菜谱，改动不会保存。",eSaveLater:"没能保存，请稍后再试",eDelLater:"没能删除，请稍后再试",
   close:"关闭",less:"减少份量",more:"增加份量",
@@ -1372,7 +1392,7 @@ en:{
   lineH:"Recipes on the line",lineP:"Drag sideways for more. Tap a card for the recipe. “Ready” means you have everything, “Need” shows what's missing, “Overnight” needs prep the night before.",
   fTime:"Time",fKind:"Kind",fSort:"Sort",noLimit:"Any",upTo:v=>`≤ ${v} min`,
   kVeg:"Veg",kMeat:"Meat",kStaple:"Staples",sRec:"Picks",sTotal:"Total time",sRecent:"Recently cooked",
-  tabPlan:"Today's menu",tabCando:"Use the fridge",tabToday:"In season",
+  tabPlan:"Today's menu",tabCando:"Use the fridge",tabMine:"My recipes",emptyMine:"None of your own recipes here yet.<br>Add one and it hangs here.",goMine:"Add a recipe →",tabToday:"In season",
   subPlan:n=>`${n} picked — scroll down to the receipt for what to buy`,subCando:(f,c)=>`${f} in the fridge, ${c} you can make right now`,subToday:"Picked by season and festival",subCount:n=>`${n} recipes`,
   emptyPlan:"Nothing on today's menu yet.<br>Open any card and tap “Add to today's menu”.",goToday:"See what's in season →",
   emptyFridge:"The fridge is empty.<br>Tap a few things you have above.",goFridge:"Back to the fridge ↑",emptyNone:"Nothing fits in this row — try a longer time.",
@@ -1393,6 +1413,10 @@ en:{
   aH:"Add a recipe",aName:"Name",aSub:"One line about it",aSubPh:"e.g. great with rice",aCuisine:"Cuisine",aPrep:"Prep (min)",aCook:"Cook (min)",aServ:"Serves",
   aNight:"Needs prep the night before (soaking, marinating, chilling)",aIng:"Ingredients",aIngPh:"One per line: name amount\npork belly 500 g\nrock sugar 30 g\nstar anise 2 optional",aIngTip:"End a line with “optional” (or 可选) if the dish works without it.",
   aSteps:"Steps",aStepsPh:"One step per line",aSeason:"Seasons (used for daily picks)",aFest:"Festivals",aFestX:"Other festivals or solar terms",aFestXPh:"Comma-separated, e.g. birthday",aNotes:"Tip",
+  pubTick:"Also suggest it for the official recipes",pubTip:"Unticked, it stays in this browser. Ticked, you submit it publicly with a GitHub account, and if the chief likes it, it goes on everyone's line.",
+  pubIn:"Accepted into the official recipes",pubInS:"Official",pubSent:"You opened the submission form. Waiting for the chief. If it wasn't posted, you can submit again.",pubAgain:"Submit again",pubTip2:"You submit it publicly with a GitHub account. If the chief says yes, it goes on everyone's line and stays in your own recipes too.",
+  pubH:"Hand it to the chief",pubP:t=>`“${t}” is on your own line. To send it in, press the green submit button on GitHub. The recipe and your GitHub username will be public. If it came from someone else, please credit the source.`,
+  pubLong:"This one is long: copy it first, then paste it into the description on GitHub.",pubGo:"Submit on GitHub",pubCopy:"Copy the recipe",pubCopied:"Copied",pubCopyFail:"Couldn't copy. Please select the text in the box and copy it.",pubNo:"Not now",
   aCancel:"Cancel",aSave:"Save",eName:"Please add a name",eIng:"Add at least one ingredient, one per line",eSave:"Couldn't save — please try again",nSaved:t=>`“${t}” is on the line`,
   offline:"Preview mode: showing example recipes; changes won't be saved.",offline2:"Can't reach storage right now — showing example recipes; changes won't be saved.",eSaveLater:"Couldn't save — please try again",eDelLater:"Couldn't delete — please try again",
   close:"Close",less:"Fewer servings",more:"More servings",
@@ -1849,13 +1873,18 @@ $("#q").addEventListener("keydown",e=>{
 });
 
 /* ---------- 2. clothesline ---------- */
-const TABS=()=>[["plan",t("tabPlan")],["cando",t("tabCando")],["today",t("tabToday")],...CUISINES.map(([k])=>[k,cuisineName(k)])];
+const TABS=()=>[["plan",t("tabPlan")],["cando",t("tabCando")],["mine",t("tabMine")],["today",t("tabToday")],...CUISINES.map(([k])=>[k,cuisineName(k)])];
+/* recipes this visitor added: flagged by the site build, or remembered by id in this browser */
+/* the public site fills these in: submission box in the detail, accepted stamp on the card */
+let pubBox=()=>"",pubMark=()=>"";
+const isMine=r=>!!r.mine||lsGet("line.mineIds",[]).includes(r.id);
 function tabItems(tab){
   let all=S.recipes.map(r=>({r,a:analyze(r)}));
   if(S.timeMax)all=all.filter(x=>total(x.r)<=S.timeMax);
   if(S.kinds.size)all=all.filter(x=>{const k=kindsOf(x.r);return [...S.kinds].some(v=>k.has(v))});
   let sub="",items=[],empty=null;
   if(tab==="plan"){items=all.filter(x=>S.plan.has(x.r.id));sub=items.length?t("subPlan",items.length):"";if(!items.length)empty="plan"}
+  else if(tab==="mine"){items=all.filter(x=>isMine(x.r));sub=items.length?t("subCount",items.length):"";if(!items.length)empty=S.recipes.some(isMine)?"none":"mine"}
   else if(tab==="cando"){
     if(!S.fridge.size){empty="fridge"}
     else{items=all.filter(x=>x.a.missing.length===0||x.a.have.length>0&&x.a.missing.length<=2).sort((x,y)=>x.a.missing.length-y.a.missing.length||total(x.r)-total(y.r));
@@ -1887,9 +1916,11 @@ function renderLine(){
     const e=document.createElement("div");e.className="empty";
     if(empty==="plan"){e.innerHTML=`${EMPTY_PLATE}<div>${t("emptyPlan")}<br><button class="linkb" type="button" data-go="today">${t("goToday")}</button></div>`}
     else if(empty==="fridge"){e.innerHTML=`${EMPTY_FRIDGE}<div>${t("emptyFridge")}<br><button class="linkb" type="button" data-go-up>${t("goFridge")}</button></div>`}
+    else if(empty==="mine"){e.innerHTML=`${EMPTY_PLATE}<div>${t("emptyMine")}<br><button class="linkb" type="button" data-go-add>${t("goMine")}</button></div>`}
     else e.innerHTML=`${EMPTY_PLATE}<div>${t("emptyNone")}</div>`;
-    rope.append(e);
+    rope.append(e);rope.scrollLeft=0;
     e.querySelector("[data-go]")?.addEventListener("click",()=>{S.tab="today";renderLine()});
+    e.querySelector("[data-go-add]")?.addEventListener("click",openAdd);
     e.querySelector("[data-go-up]")?.addEventListener("click",()=>$("#s-fridge").scrollIntoView({behavior:"smooth"}));
   }
   items.forEach(({r,a})=>{
@@ -1900,7 +1931,7 @@ function renderLine(){
       ${(rs=>rs.length?`<div class="season">${rs.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:"")(recScore(r).reasons.slice(0,2))}
       ${a.swaps.length?`<div class="sw"><b>${t("swapBadge")}</b>${esc(sNote(a))}</div>`:""}
       ${rSub(r)?`<div class="meta">${esc(rSub(r))}</div>`:""}
-      <div class="foot"><span class="plan-mark">${S.plan.has(r.id)?t("inPlan"):""}</span><span class="stamps">${r.overnight?`<span class="stamp night" title="${t("nightTip")}">${t("night")}</span>`:""}${stamp}</span></div>`;
+      <div class="foot"><span class="plan-mark">${S.plan.has(r.id)?t("inPlan"):""}</span><span class="stamps">${pubMark(r)}${r.overnight?`<span class="stamp night" title="${t("nightTip")}">${t("night")}</span>`:""}${stamp}</span></div>`;
     c.addEventListener("click",()=>{if(!dragMoved)openRecipe(r.id)});
     rope.append(c);
   });
@@ -1981,6 +2012,7 @@ function drawRecipe(r){
     <div class="dsec"><h3>${t("stepsH")}</h3><ol class="steps">${rSteps(r).map(s=>`<li>${swapText(tempText(s))}</li>`).join("")||`<li>${t("noSteps")}</li>`}</ol></div>
     ${rNotes(r)?`<div class="note">${esc(tempText(rNotes(r)))}</div>`:""}
     ${rSrc(r)}
+    ${pubBox(r)}
     <div class="dfoot"><span class="grow">${a.missing.length&&S.fridge.size?esc(t("stillMiss",a.missing.map(ing).join(EN()?", ":"、"))):""}</span>
       <button class="btn" type="button" data-del>${t("del")}</button><button class="btn" type="button" data-cooked>${t("cookedBtn")}</button>
       <button class="btn solid" type="button" data-plan>${S.plan.has(r.id)?t("planIn"):t("planAdd")}</button></div>`;
@@ -2089,6 +2121,7 @@ $("#add-form").addEventListener("submit",async e=>{
   const extra=$("#f-fest-extra").value.split(/[,，、\s]+/).map(s=>s.trim()).filter(Boolean);
   const r={id:"r-"+Date.now().toString(36),title,subtitle:$("#f-sub").value.trim(),cuisine:vals("cuisine"),prepMinutes:Math.max(0,+$("#f-prep").value||0),cookMinutes:Math.max(0,+$("#f-cook").value||0),servings:Math.max(1,+$("#f-serv").value||2),ingredients:ings,steps:$("#f-steps").value.split("\n").map(s=>s.trim()).filter(Boolean),seasons:vals("season"),festivals:[...new Set([...vals("fest"),...extra])],notes:$("#f-notes").value.trim(),...($("#f-night").checked?{overnight:true}:{}),createdAt:new Date().toISOString()};
   err.textContent="";
+  lsSet("line.mineIds",[...lsGet("line.mineIds",[]),r.id]);
   if(!await addRecipe(r)){err.textContent=t("eSave");return}
   $("#add-form").reset();$("#dlg-add").close();notice(t("nSaved",title));
 });
@@ -2306,7 +2339,41 @@ function compose(){
   S.recipes=[...OFFICIAL.filter(r=>!h.has(r.id)&&!ids.has(r.id)).map(r=>p[r.id]?{...r,...p[r.id]}:r),...m.map(r=>({...r,mine:true}))];
   S.mode_store="local";renderAll();drawMyTools();
 }
-async function addRecipe(r){const m=myList().filter(x=>x.id!==r.id);m.push(r);lsSet(MY_KEY,m);compose();return true}
+async function addRecipe(r){const m=myList().filter(x=>x.id!==r.id);m.push(r);lsSet(MY_KEY,m);compose();
+  if($("#f-pub").checked)setTimeout(()=>openPub(r),0);return true}
+/* suggest a recipe: nothing leaves the browser; the visitor presses submit on a prefilled GitHub issue */
+const REPO_NEW="https://github.com/margaret-designs/fridge-clear-out-office/issues/new";
+function pubText(r){
+  const one=s=>String(s).replace(/\s+/g," ").trim(),L=[`编号：${r.id}`,`菜名：${one(r.title)}`];
+  if(r.subtitle)L.push(`一句话：${r.subtitle}`);
+  if((r.cuisine||[]).length)L.push(`菜系：${r.cuisine.join("、")}`);
+  L.push(`时间：动手 ${+r.prepMinutes||0} 分钟，烹饪 ${+r.cookMinutes||0} 分钟`,`份量：${+r.servings||2} 人份`);
+  if(r.overnight)L.push("提前一晚：是");
+  if((r.seasons||[]).length)L.push(`季节：${r.seasons.join("、")}`);
+  if((r.festivals||[]).length)L.push(`节日：${r.festivals.join("、")}`);
+  L.push("","食材：",...(r.ingredients||[]).map(i=>`- ${i.name} ${i.amount}${i.optional?" 可选":""}`),"","步骤：",...(r.steps||[]).map((s,i)=>`${i+1}. ${one(s)}`));
+  if(r.notes)L.push("",`小贴士：${r.notes}`);
+  return "~~~~text\n"+L.join("\n").replace(/~{3,}/g,"~")+"\n~~~~\n\n出处 / Source：";
+}
+let pubNow=null;
+const mySub=()=>lsGet("my.sub",{}),isOfficial=id=>OFFICIAL.some(o=>o.id===id);
+pubMark=r=>r.mine&&isOfficial(r.id)?`<span class="stamp ok">${t("pubInS")}</span>`:"";
+pubBox=r=>!r.mine?"":isOfficial(r.id)?`<p class="pubtick done">✓ ${t("pubIn")}</p>`
+  :mySub()[r.id]?`<div class="pubtick"><span><small>${t("pubSent")}</small><button type="button" class="linkb" data-pub>${t("pubAgain")}</button></span></div>`
+  :`<label class="pubtick"><input type="checkbox" data-pub><span><b>${t("pubTick")}</b><small>${t("pubTip2")}</small></span></label>`;
+const redrawOpen=()=>{if(!$("#dlg-recipe").open)return;const r=S.recipes.find(x=>x.id===detailId);r&&drawRecipe(r)};
+$("#r-body").addEventListener("click",e=>{if(e.target.closest("[data-pub]")){const r=S.recipes.find(x=>x.id===detailId);r&&openPub(r)}});
+$("#dlg-pub").addEventListener("close",redrawOpen);
+$("#pub-go").addEventListener("click",()=>{if(pubNow)lsSet("my.sub",{...mySub(),[pubNow]:Date.now()})});
+function openPub(r){pubNow=r.id;
+  const body=pubText(r),enc=encodeURIComponent,full=`${REPO_NEW}?title=${enc("投稿："+r.title)}&body=${enc(body)}`,long=full.length>6500;
+  $("#pub-p").textContent=t("pubP",r.title);$("#pub-long").hidden=!long;$("#pub-text").value=body;$("#pub-ok").textContent="";
+  $("#pub-go").href=long?`${REPO_NEW}?title=${enc("投稿："+r.title)}`:full;
+  $("#dlg-pub").showModal();
+}
+function copyPub(){(navigator.clipboard?navigator.clipboard.writeText($("#pub-text").value):Promise.reject())
+  .then(()=>{$("#pub-ok").textContent=t("pubCopied")}).catch(()=>{$("#pub-ok").textContent=t("pubCopyFail");$("#pub-text").select()})}
+$("#dlg-pub").addEventListener("click",e=>{if(e.target.closest("[data-close]"))$("#dlg-pub").close();if(e.target.closest("#pub-copy"))copyPub()});
 async function savePatch(id,patch){const m=myList(),i=m.findIndex(x=>x.id===id);
   if(i>=0){m[i]={...m[i],...patch};lsSet(MY_KEY,m)}else{const p=myPatches();p[id]={...(p[id]||{}),...patch};lsSet(PATCH_KEY,p)}compose()}
 async function removeRecipe(id){const m=myList();
@@ -2314,7 +2381,7 @@ async function removeRecipe(id){const m=myList();
 async function pullOfficial(){
   try{const res=await fetch("recipes.json?t="+Date.now(),{cache:"no-store"});if(!res.ok)return;
     const txt=await res.text();if(txt===offSig)return;const data=JSON.parse(txt);if(!Array.isArray(data))return;
-    offSig=txt;OFFICIAL=data;compose()}catch(err){}
+    offSig=txt;OFFICIAL=data;compose();redrawOpen()}catch(err){}
 }
 /* back up / move your own recipes between devices */
 function exportMine(){
