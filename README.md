@@ -1,4 +1,4 @@
-# 冰箱清库存事务所 · Fridge Clear-Out Office
+# 清空冰箱事务所 · Fridge Clear-Out Office
 
 报上冰箱里剩下的食材，所长帮你凑一顿。
 
