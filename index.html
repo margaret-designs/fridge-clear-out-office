@@ -1432,7 +1432,7 @@ function parseIng(line){
   return {name,amount,optional,found};
 }
 const P_HEAD=[
-  ["ing",/^(?:所需|准备|主要|全部)?(?:食材|材料|用料|配料|主料|辅料|原料|调料|调味料|佐料|腌料|酱汁|酱料|料汁|调味汁)(?:准备|清单|用量|部分)?$|^ingredients?$|^for the .{2,30}$/i],
+  ["ing",/^(?:所需|准备|主要|全部)?(?:食材|原材料|材料|用料|配料|主料|辅料|原料|调料|调味料|佐料|腌料|酱汁|酱料|料汁|调味汁)(?:准备|清单|用量|部分)?$|^ingredients?$|^for the .{2,30}$/i],
   ["step",/^(?:具体|详细|制作|烹饪|操作)?(?:步骤|做法|方法|做法步骤|制作步骤|预处理|前处理|准备工作|提前准备|过程|流程|制作|作法)$|^(?:instructions?|directions?|method|steps?|preparation)$/i],
   ["tip",/^(?:小?贴士|温馨提示|小提示|小窍门|小技巧|注意事项?|心得|备注|避坑|避坑指南|保存|保存方法|储存|储存方法|烹饪技巧|tips?|notes?)$/i]];
 function pHead(l){
@@ -1453,53 +1453,63 @@ function isSetting(l){
   if(/\d\s*(?:g|克|kg|千克|斤|ml|毫升|勺|匙|杯|个|只|片|块|根|颗|粒|cups?|tbsp|tsp|oz)/i.test(s))return false;
   return /\d\s*(?:℃|℉|°|度(?!假)|摄氏度|华氏度)|\d\s*(?:分钟|小时|min(?:ute)?s?\b|hours?\b|hrs?\b)/i.test(s);
 }
-/* how long a dish takes, read off its steps: stated durations first, typical ones where a step names none */
+/* how long a dish takes, read off its steps: stated durations first; every other action gets a typical time.
+   hands-on = work + short waits (marinating, proving, cooling enough to handle); cooking = time on the heat */
 const E_NUM={半:.5,一:1,两:2,二:2,三:3,四:4,五:5,六:6,八:8,十:10};
+const E_HAND=[[/包成|包好|包入|包起|擀皮|wrap/i,18],[/拉扯|摔打|甩打|出膜|厚膜|薄膜|手套膜|揉(?!碎)|knead/i,8],[/上劲/,5],[/打发|打至|打到|打顺滑|whip|whisk|beat/i,6],
+  [/擀|roll out/i,5],[/搓(?!洗)|捏|团成|揉成球|塑形|整形|成型|对折|卷起|卷成|分成|分割|shape|divide/i,5],[/过筛|筛入|筛到|sift/i,3],
+  [/切|剁|刨|擦丝|改刀|花刀|拍碎|拍扁|捣|压泥|剪|chop|slice|dice|mince|mash/i,3],[/洗|去皮|削皮|去核|去籽|剥|擦干|沥干|挤干|淘米|淘洗|掰|wash|peel|rinse/i,2],
+  [/搅|拌|混合|混匀|抓匀|调汁|调成|调酱|mix|stir|combine|fold/i,2],[/裹|蘸|刷|抹|涂|淋|装盘|入模|模具|铺|叠|撒粉|coat|brush|spread/i,1.5],[/保鲜膜|扎.{0,2}孔|cover/i,.5]];
+const E_WAIT=/浸泡|泡发|泡[至到够水]|泡(?=\s*\d|过夜|约|[一两半])|腌|冷藏|冷冻|发酵(?![母粉])|醒发|醒面|醒|静置|松弛|解冻|过夜|隔夜|soak|marinat|chill|refrigerat|freeze|proof|rise\b|rest\b/i,
+  E_COOL=/放凉|冷却|晾凉|晾干|倒扣|\bcool/i,E_WARM=/不烫手|不那么烫|稍凉|微凉|稍微放凉|放至温热|温热后|降温|until cool enough/i,
+  E_COOK=/烤|烘|煮|炖|焖|煲|蒸|炒|煎|炸|卤|熬|焯|烧(?!饼)|收汁|熘|爆香|煸|汆|烩|保温|沸|开锅|水开|下锅|小火|中火|大火|bake|roast|boil|simmer|stew|steam|fry|saut|cook|grill|braise/i,
+  E_MAYBE=/不着急|可选|如果|也可|或者放|保存|可存|可放|吃不完|吃前|想更|可省|optional|keeps? for|store/i;
 function estimateTime(steps,ings){
-  const WAIT=/浸泡|泡发|泡[至到够水]|泡(?=\d|过夜|约|[一两半])|腌|冷藏|冷冻|发酵|醒发|醒面|醒|静置|松弛|解冻|过夜|隔夜|soak|marinat|chill|refrigerat|freeze|proof|rise\b|rest\b/i,COOL=/放凉|冷却|晾凉|晾干|倒扣|\bcool/i,
-    HAND=/揉|打发|搅拌|搅打|翻拌|切|剁|擀|包|洗|剥|knead|whisk|beat|chop/i,
-    COOK=/烤|烘|煮|炖|焖|煲|蒸|炒|煎|炸|卤|熬|焯|烧|收汁|熘|爆香|煸|汆|烩|保温|沸|开锅|水开|下锅|小火|中火|大火|bake|roast|boil|simmer|stew|steam|fry|saut|cook|grill|braise/i,
-    MAYBE=/不着急|可选|如果|也可|或者放|保存|可存|可放|吃不完|吃前|想更|optional|keeps? for|store/i;
   const DUR=/(\d+(?:\.\d+)?|半|[一两二三四五六八十])(?:\s*[-–—~～至到]\s*(\d+(?:\.\d+)?))?\s*(?:(个半小时|个半钟)|(个?小时|个钟头?|hours?|hrs?)|(分钟|分(?![成钟之割])|min(?:ute)?s?))(半)?(?:\s*(\d+)\s*分钟?)?/gi;
-  let prep=0,cook=0,wait=0,long=0,cut=0;
+  let prep=0,cook=0,wait=0,long=0;
   (steps||[]).forEach(st=>{
-    let last="",timed=false,verb="",waited=false;
-    String(st).split(/[。；;！!]/).forEach(sen=>{
-      if(MAYBE.test(sen))return;
-      sen.split(/[，,]/).forEach(c=>{
+    let last="",heat="",timedCook=false,timedHand=false,timedWait=false,hand="",waits="";
+    String(st).replace(/(\d+)\s*\+\s*(\d+)\s*分/g,(_,a,b)=>`${+a+ +b} 分`).split(/[。；;！!]/).forEach(sen=>{
+      if(E_MAYBE.test(sen))return;
+      sen.split(/[，,、](?![^（(]*[）)])/).forEach(c=>{
         c=c.replace(/(?:烤箱)?(?:提前)?预热(?!后|好)(?:(?!烤).)*/,"").replace(/preheat.*/i,"");
-        if(!c||COOL.test(c))return;
-        const k=WAIT.test(c)?"w":COOK.test(c)?"c":HAND.test(c)?"h":last;
-        if(HAND.test(c)&&!/焯|煮|炒/.test(c))cut++;
-        if(COOK.test(c))verb+=c;
-        if(k==="w")waited=true;
+        if(!c||E_COOL.test(c)&&!E_WARM.test(c))return;
+        const isW=E_WAIT.test(c)&&!/腌好的|腌料|腌肉|腌.{0,3}的|发酵好|泡好的|冷藏好/.test(c),h=E_HAND.some(x=>x[0].test(c)),k=isW?"w":E_COOK.test(c)?"c":h?"h":last;
+        if(isW)waits+=c;else if(E_COOK.test(c))heat+=c;
+        if(h&&!/翻炒|炒匀|煎|炸|焯|煮/.test(c))hand+=c+"，";
+        if(E_WARM.test(c))wait+=12;
         let m;DUR.lastIndex=0;
         while((m=DUR.exec(c))){
           if(/每隔|每(?=\d)|提前$/.test(c.slice(0,m.index)))continue;
-          let v=m[2]?+m[2]:E_NUM[m[1]]!=null?E_NUM[m[1]]:+m[1];
-          v=m[3]?(E_NUM[m[1]]!=null?E_NUM[m[1]]:+m[1])*60+30:m[4]?v*60+(m[6]?30:0)+(+m[7]||0):v;
-          if(k==="w"){if(v>=240)long=Math.max(long,v);else wait+=v}
-          else if(k==="h")prep+=v;
-          else{cook+=v;timed=true}
+          const one=E_NUM[m[1]]!=null?E_NUM[m[1]]:+m[1];
+          const v=m[3]?one*60+30:m[4]?(m[2]?+m[2]:one)*60+(m[6]?30:0)+(+m[7]||0):(m[2]?+m[2]:one);
+          if(k==="w"){timedWait=true;if(v>=240)long=Math.max(long,v);else wait+=v}
+          else if(k==="h"){prep+=v;timedHand=true}
+          else{cook+=v;timedCook=true}
         }
         if(k)last=k;
       });
     });
-    if(!timed&&verb&&!(waited&&!/炒|煎|炸|煮|烤|蒸|炖/.test(verb))){
-      const rice=(st.match(/煮饭|再按一次/g)||[]).length;
-      cook+=rice?rice*35:/炖|煲|卤|熬|stew|braise/i.test(verb)?40:/焖/.test(verb)?15:/烤箱|烘|中层|放入烤|送入烤|bake|roast/i.test(verb)?25:/烤/.test(verb)?5:/蒸|steam/i.test(verb)?12:/煮|水开|boil|simmer/i.test(verb)?8:/炒|煎|炸|fry|saut/i.test(verb)?4:/焯|汆|收汁|爆香|煸|烧/.test(verb)?3:2;
-    }
+    /* hands-on work in this step: each kind of action once */
+    if(!timedHand)E_HAND.forEach(([re,v])=>{if(re.test(hand))prep+=v});
+    else E_HAND.forEach(([re,v])=>{if(v<=3&&re.test(hand))prep+=v});
+    if(waits&&!timedWait)wait+=/过夜|隔夜/.test(waits)?0:/发酵|醒发|proof|rise/i.test(waits)?60:/冷藏|冷冻|chill|freeze/i.test(waits)?20:/泡/.test(waits)?20:15;
+    if(/过夜|隔夜|overnight/i.test(waits))long=Math.max(long,480);
+    /* a rice-cooker cycle takes its own time whatever else the step says */
+    const rice=(st.match(/[“"「]?煮饭[”"」]?(?![:：，])|再按一次|饭功能|煮饭键/g)||[]).length;
+    if(rice&&/按|选|功能|盖盖|煮饭[”"」]?[。，]?$|小火煮饭|加.{0,8}煮饭/.test(st))cook+=rice*(/快速/.test(st)?30:35);
+    else if(!timedCook&&heat)
+      cook+=/炖|煲|卤|熬|stew|braise/i.test(heat)?40:/焖/.test(heat)?(/融化|入味/.test(st)?4:15):/烤箱|烘|中层|放入烤|送入烤|bake|roast/i.test(heat)?25:/烤/.test(heat)?5
+        :/蒸|steam/i.test(heat)?12:/煮|水开|boil|simmer/i.test(heat)?8:/炸/.test(heat)?8:/炒|煎|fry|saut/i.test(heat)?4:/焯|汆|收汁|爆香|煸|烧/.test(heat)?3:2;
   });
-  if((steps||[]).some(s=>/包成|包好|捏|擀皮/.test(s)))prep+=20;
-  const fresh=(ings||[]).filter(i=>!STAPLES.has(norm(i.name))&&!isWater(i.name)).length;
-  const r5=v=>Math.round(v/5)*5;
-  return {prep:Math.max(5,r5(Math.min(30,3+fresh*1.2+cut*2)+prep+wait)),cook:cook?Math.max(5,r5(cook)):0,long};
+  const n=(ings||[]).filter(i=>!isWater(i.name)&&!STAPLES.has(norm(i.name))).length,r5=v=>Math.round(v/5)*5;
+  return {prep:Math.max(5,r5(4+n*.9+prep*.85+wait)),cook:cook?Math.max(5,r5(cook)):0,long};
 }
 function parseRecipe(src){
     let text=String(src).replace(/\r/g,"").replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/(\d)️?⃣/g,"\n$1. ")
     
     .replace(/https?:\/\/\S+/g,"").replace(/#[^#\s\[]+(?:\[话题\])?#?/g,"").replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}️‍⃣]/gu,"").replace(/[\u2060\u200B\uFEFF]/g,"").replace(/[ \t 　]+/g," ");
-  text=text.replace(/([^\n])[ 。；;](?=(?:食材|材料|用料|配料|主料|辅料|调料|做法|步骤|小贴士|Ingredients|Instructions|Directions|Method|Steps)\s*[:：])/g,"$1\n");
+  text=text.replace(/([^\n])[ 。；;](?=(?:食材|原材料|材料|用料|配料|主料|辅料|调料|做法|步骤|小贴士|Ingredients|Instructions|Directions|Method|Steps)\s*[:：])/g,"$1\n");
   /* every step run together on one line: break before 2. 3. … */
   text=text.split("\n").map(l=>(l.match(/(?:^|[\s。；;！!])(?:\d{1,2}[.、．）)](?!\d)|[①-⑳])/g)||[]).length>=2?l.replace(/([\s。；;！!]|^|[:：])(?=(?:\d{1,2}[.、．）)](?!\d)|[①-⑳]))/g,"$1\n"):l).join("\n");
   const lines=text.split("\n").map(l=>l.replace(/^[\s•·●○▪■◆▶►✓✔*\-–—~～|｜>]+/,"").trim()).filter(l=>l&&!/^[~`=_\-—.·\s]+$/.test(l)&&l!=="text");
@@ -1862,6 +1872,9 @@ const RULES=[
   [/菜$|瓜$|茄|椒$|笋|菇|蘑|耳$|豆角|葱|蒜|萝卜|薯|芋|藕|果$|莓|桃|梨|橙|柑|橘|柚|葡萄|蕉|芹|韭/,"蔬果"]
 ];
 function guessCat(n){
+  if(/^(?:贝果|吐司|三明治)|^(?:红|绿|黑|黄|白|芸|赤小|鹰嘴|花|腰|白芸)豆$/.test(n))return "主食·豆·干货";
+  if(/蛋黄$|咸蛋$|皮蛋$/.test(n))return "肉禽蛋";
+  if(/抹茶|可可|奶茶粉|咖啡|茶叶|吉利丁|泡打粉|小苏打|塔塔粉|奶粉|蛋白粉|可乐|雪碧|啤酒/.test(n))return "其他";
   if(KNOWN_OF[n])return KNOWN_OF[n];
   for(const [re,c] of RULES)if(re.test(n))return c;
   return null;
@@ -2839,6 +2852,23 @@ $("#itip-c").addEventListener("click",shutTip);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#itip").hidden&&!document.querySelector("dialog[open]"))shutTip()});
 $("#itip-go").addEventListener("click",()=>{if(!installEvt)return;installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;drawMyTools();shutTip()})});
 $("#lang").addEventListener("click",()=>setTimeout(()=>{if(!$("#itip").hidden)drawTip()},0));
+/* a page left open (home-screen apps stay alive for days) moves to a new version by itself, but never while something is open or half-written */
+const BUILD="a0880683ef";
+async function checkBuild(){
+  if(document.hidden)return;
+  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.json()).build;
+    if(!v||v===BUILD)return;
+    let tried="";try{tried=sessionStorage.getItem("fco.tried")||""}catch(e){}
+    if(tried===v)return;
+    const dirty=["f-title","f-ing","f-steps","f-paste"].some(k=>$("#"+k).value.trim())||$("#q").value||$("#rq").value;
+    if(dirty||document.querySelector("dialog[open]"))return;
+    await fetch("./",{cache:"reload"}).catch(()=>{});
+    try{sessionStorage.setItem("fco.tried",v)}catch(e){return}
+    location.reload()}catch(e){}
+}
+checkBuild();setInterval(checkBuild,3*60*1000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkBuild()});
+addEventListener("pageshow",e=>{if(e.persisted)checkBuild()});
 compose();pullOfficial();
 setInterval(pullOfficial,3*60*1000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pullOfficial()});
