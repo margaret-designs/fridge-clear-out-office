@@ -238,7 +238,8 @@ html[lang="en"] .hw .hw-en{display:block}
 .door-row{position:relative;display:flex;flex-wrap:wrap;align-content:flex-end;gap:5px;padding:0 21% calc(var(--mod)*.43) 17.5%;transform:skewY(var(--door-skew,9.2deg));transform-origin:17% 100%}
 .door-row .chip{font-size:13px;padding:3px 10px;background:var(--paper)}
 .door-row .chip[aria-pressed="false"],.door-mobile .chip[aria-pressed="false"]{text-decoration:line-through;opacity:.5;background:transparent}
-.door-row .chip[aria-pressed="true"],.door-mobile .chip[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
+/* condiments at home look exactly like picked fridge items: filled red */
+.door-row .chip[aria-pressed="true"],.door-mobile .chip[aria-pressed="true"]{background:var(--ink)!important;color:var(--on-ink)!important;border-color:var(--ink)}
 .shelf.door-mobile{display:none}
 .shelf.door-mobile h3 small{white-space:normal;line-height:1.3}
 @media (max-width:760px){
