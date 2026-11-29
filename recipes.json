@@ -4103,9 +4103,12 @@
   "id": "r-mx1boyv1",
   "title": "电饭锅版甑糕",
   "subtitle": "",
-  "cuisine": [],
+  "cuisine": [
+   "asian",
+   "dessert"
+  ],
   "prepMinutes": 10,
-  "cookMinutes": 10,
+  "cookMinutes": 130,
   "servings": 3,
   "ingredients": [
    {
