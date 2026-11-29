@@ -488,6 +488,10 @@ form label.checks{flex-wrap:nowrap;align-items:flex-start}form label.checks inpu
 .stamps{flex-wrap:wrap;justify-content:flex-end}.stamp.year{border:2px solid var(--ink);font-size:13px;padding:2px 6px;transform:rotate(-4deg);white-space:nowrap}
 .pastebox{margin-top:14px;padding:2px 14px 12px;border:1.5px dashed var(--ink-2);border-radius:12px}
 .pastebox textarea{min-height:76px}.pb-foot{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:flex-end;margin-top:8px}.pb-foot p{flex:1 1 180px;margin:0;font-size:12px;line-height:1.55}.pb-foot .linkb{font-size:13px;cursor:pointer}.pb-foot [hidden]{display:none}
+@media (max-width:760px){.fz-mid .fr-search label{gap:8px}}
+#dlg-add.editing .pastebox,#dlg-add.editing .pubtick{display:none}
+@media (max-width:760px){#q::-webkit-search-cancel-button,#q::-webkit-search-decoration{-webkit-appearance:none;display:none}}
+.dlg .dfoot{justify-content:flex-end}
 .pubtick{display:flex;gap:10px;align-items:flex-start;margin-top:18px;padding:12px 14px;border:1.5px dashed var(--ink-2);border-radius:12px;cursor:pointer}
 .pubtick.done{cursor:default;border-style:solid}div.pubtick{cursor:default}.pubtick .linkb{font-size:13px;cursor:pointer;margin-top:4px}
 .pubtick input{margin-top:4px;flex:none}.pubtick b{font-weight:400;display:block;font-size:15px}.pubtick small{display:block;margin-top:4px;font-size:12px;line-height:1.55;color:var(--ink-2)}
@@ -1479,7 +1483,7 @@ zh:{
   idxFridge:"冰箱",idxLine:"菜谱",idxDraw:"抽签",idxReceipt:"小票",
   heroPre:"所长今天想做",heroCue:"往下滚，跟着这根线走 ↓",heroWhat:"什么好呢",heroAny:t=>`${t} · 随手一道`,
   frH:"冰箱里有什么",frP:"点一下家里有的食材",
-  magnet:"冰箱",qPh:"找食材，比如 西红柿、菜心",qAria:"搜索食材",doorH:"调料和香料",doorP:"默认家里都有，用完了点一下。",spiceAsk:"家里有吗？有就点一下，以后一直算有",spiceHave:"记住了，算家里有。用完了再点一下",doorTip:"默认家里有，点一下表示用完了",
+  magnet:"冰箱",qPh:"找食材，比如 西红柿、菜心",qPhS:"鸡蛋",qAria:"搜索食材",doorH:"调料和香料",doorP:"默认家里都有，用完了点一下。",spiceAsk:"家里有吗？有就点一下，以后一直算有",spiceHave:"记住了，算家里有。用完了再点一下",doorTip:"默认家里有，点一下表示用完了",
   found:(n)=>`找到 ${n} 样${n===1?"，回车放进冰箱":""}`,addCustom:n=>`冰箱里没有这一格？把「${n}」放进去`,placedIn:c=>`放在「${c}」这一层。`,wrongShelf:"放错了？换一层",askShelf:n=>`「${n}」我们不太认识，放在哪一层？`,moveShelf:n=>`「${n}」换到哪一层？`,movedTo:(n,c)=>`「${n}」挪到了「${c}」。`,
   addedSwap:(n,list)=>`「${n}」放进冰箱了 · 可以换着做：<b>${list}</b>`,added:n=>`「${n}」放进冰箱了。`,
   lineH:"晾着的菜谱",lineP:"左右拖动看更多。点卡片看做法，「齐全」是冰箱里都够，「待补」写着还差几样，「过夜」要提前一晚准备。",
@@ -1510,6 +1514,7 @@ zh:{
   pubIn:"已被收纳进官方菜谱",pubInS:"官方收录",pubSent:"投稿单打开过了，等所长点头。没提交成的话可以再投一次。",pubAgain:"再投一次",pubTip2:"要用 GitHub 账号公开投稿。所长点头后，就会出现在每个人的晾衣绳上，也会一直留在你的私人菜谱里。",
   pH:"有现成的菜谱？全文贴在这里",pPh:"从小红书、下厨房、备忘录复制整段文字，粘贴后自动填好下面的表",pBtn:"自动识别",
   pDone:(a,n,s)=>`认出了${[a?"菜名":"",n?`${n} 样食材`:"",s?`${s} 步`:""].filter(Boolean).join("、")}。`,pMiss:l=>`没认出${l.join("、")}，请手动补上。`,pCheck:"识别不一定全对，检查一下再收。",pNone:"没认出来，请在下面手动填写。",pEmpty:"先把菜谱全文贴进来。",pUndo:"撤销",pName:"菜名",pIng:"食材",pSteps:"步骤",
+  edBtn:"修改",edH:"修改菜谱",edSave:"保存修改",nEdited:t=>`「${t}」改好了`,pubInEdited:"你改的是自己这份，官方那份不变。",
   allYear:"四季皆宜",
   pubH:"递给所长",pubP:t=>`「${t}」已经晾在你自己的绳上了。再去 GitHub 点一下绿色的提交按钮，就递到所长手里了。内容和你的 GitHub 用户名会公开，转载的菜谱请写上出处。`,
   pubLong:"这道菜写得比较长：先复制，到 GitHub 粘贴进正文再提交。",pubGo:"去 GitHub 投稿",pubCopy:"复制投稿内容",pubCopied:"复制好了",pubCopyFail:"没能复制，请在框里手动全选复制。",pubNo:"先不投了",
@@ -1523,7 +1528,7 @@ en:{
   idxFridge:"Fridge",idxLine:"Recipes",idxDraw:"Draw",idxReceipt:"Receipt",
   heroPre:"The chief's pick today",heroCue:"Scroll down and follow the line ↓",heroWhat:"something good",heroAny:t=>`${t} · anything goes`,
   frH:"What's in the fridge",frP:"Select what you have at home",
-  magnet:"fridge",qPh:"Find an ingredient, e.g. tomato, choy sum",qAria:"Search ingredients",doorH:"Condiments & spices",doorP:"Assumed available — tap when out.",spiceAsk:"Have it? Tap once and it stays counted as at home",spiceHave:"Remembered as at home. Tap again when it runs out",doorTip:"Assumed available; tap when you run out",
+  magnet:"fridge",qPh:"Find an ingredient, e.g. tomato, choy sum",qPhS:"egg",qAria:"Search ingredients",doorH:"Condiments & spices",doorP:"Assumed available — tap when out.",spiceAsk:"Have it? Tap once and it stays counted as at home",spiceHave:"Remembered as at home. Tap again when it runs out",doorTip:"Assumed available; tap when you run out",
   found:(n)=>`${n} found${n===1?" — press Enter to add":""}`,addCustom:n=>`Not in the fridge? Add “${n}”`,placedIn:c=>`It's on the ${c} shelf.`,wrongShelf:"Wrong shelf? Move it",askShelf:n=>`We don't recognize “${n}” — which shelf should it go on?`,moveShelf:n=>`Move “${n}” to which shelf?`,movedTo:(n,c)=>`Moved “${n}” to ${c}.`,
   addedSwap:(n,list)=>`Added “${n}” · you can swap it into: <b>${list}</b>`,added:n=>`Added “${n}” to the fridge.`,
   lineH:"Recipes on the line",lineP:"Drag sideways for more. Tap a card for the recipe. “Ready” means you have everything, “Need” shows what's missing, “Overnight” needs prep the night before.",
@@ -1554,6 +1559,7 @@ en:{
   pubIn:"Accepted into the official recipes",pubInS:"Official",pubSent:"You opened the submission form. Waiting for the chief. If it wasn't posted, you can submit again.",pubAgain:"Submit again",pubTip2:"You submit it publicly with a GitHub account. If the chief says yes, it goes on everyone's line and stays in your own recipes too.",
   pH:"Already have the recipe? Paste it all here",pPh:"Copy the whole text from a site, note or message. Pasting fills in the form below.",pBtn:"Fill in the form",
   pDone:(a,n,s)=>`Found ${[a?"the name":"",n?`${n} ingredients`:"",s?`${s} steps`:""].filter(Boolean).join(", ")}.`,pMiss:l=>`Couldn't find the ${l.join(" or ")}, so please add it.`,pCheck:"It may not be perfect, so check before saving.",pNone:"Couldn't read that one. Please fill in the form below.",pEmpty:"Paste the recipe text first.",pUndo:"Undo",pName:"name",pIng:"ingredients",pSteps:"steps",
+  edBtn:"Edit",edH:"Edit recipe",edSave:"Save changes",nEdited:t=>`“${t}” is updated`,pubInEdited:"You changed your own copy. The official one stays as it is.",
   allYear:"All year",
   pubH:"Hand it to the chief",pubP:t=>`“${t}” is on your own line. To send it in, press the green submit button on GitHub. The recipe and your GitHub username will be public. If it came from someone else, please credit the source.`,
   pubLong:"This one is long: copy it first, then paste it into the description on GitHub.",pubGo:"Submit on GitHub",pubCopy:"Copy the recipe",pubCopied:"Copied",pubCopyFail:"Couldn't copy. Please select the text in the box and copy it.",pubNo:"Not now",
@@ -1953,6 +1959,8 @@ const ICON_OF={"番茄":"tomato","鸡蛋":"egg","葱":"scallion","姜":"ginger",
 const icon=n=>ICON_OF[n]?`<svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><use href="#s-${ICON_OF[n]}"/></svg>`:"";
 const aliasesOf=n=>[...Object.keys(ALIASES).filter(k=>ALIASES[k]===n),ING_EN[n]||""].filter(Boolean);
 const EN_TO_ZH=Object.fromEntries(Object.entries(ING_EN).map(([z,e])=>[e.toLowerCase(),z]));
+/* narrow screens have room for one short example only */
+(function(){const m=matchMedia("(max-width:760px)"),set=()=>{const k=m.matches?"qPhS":"qPh";$("#q").dataset.i18nPh=k;$("#q").placeholder=t(k)};set();m.addEventListener&&m.addEventListener("change",set)})();
 const normQ=q=>{const l=q.trim().toLowerCase();return EN_TO_ZH[l]||norm(q)};
 function searchHit(n,q){const nq=normQ(q);return [n,...aliasesOf(n)].some(k=>k.toLowerCase().includes(q.toLowerCase()))||n.includes(nq)}
 function applySearch(){
@@ -2154,7 +2162,7 @@ function drawRecipe(r){
     ${rSrc(r)}
     ${pubBox(r)}
     <div class="dfoot"><span class="grow">${a.missing.length&&S.fridge.size?esc(t("stillMiss",a.missing.map(ing).join(EN()?", ":"、"))):""}</span>
-      <button class="btn" type="button" data-del>${t("del")}</button><button class="btn" type="button" data-cooked>${t("cookedBtn")}</button>
+      ${isMine(r)?`<button class="btn" type="button" data-edit>${t("edBtn")}</button>`:""}<button class="btn" type="button" data-del>${t("del")}</button><button class="btn" type="button" data-cooked>${t("cookedBtn")}</button>
       <button class="btn solid" type="button" data-plan>${S.plan.has(r.id)?t("planIn"):t("planAdd")}</button></div>`;
 }
 $("#r-body").addEventListener("click",async e=>{
@@ -2162,6 +2170,7 @@ $("#r-body").addEventListener("click",async e=>{
   if(e.target.closest("[data-close]")){$("#dlg-recipe").close();return}
   const sv=e.target.closest("[data-sv]");if(sv){detailServ=Math.max(1,detailServ+ +sv.dataset.sv);drawRecipe(r);return}
   const un=e.target.closest("[data-unit]");if(un){if(un.dataset.unit==="temp"){S.tempU=un.dataset.v;lsSet("line.temp",S.tempU)}else{S.massU=un.dataset.v;lsSet("line.mass",S.massU)}drawRecipe(r);return}
+  if(e.target.closest("[data-edit]")){$("#dlg-recipe").close();openEdit(r);return}
   if(e.target.closest("[data-plan]")){S.plan.has(r.id)?S.plan.delete(r.id):S.plan.add(r.id);savePlan();drawRecipe(r);changed();notice(S.plan.has(r.id)?t("nPlanAdd",rTitle(r)):t("nPlanRm",rTitle(r)));return}
   if(e.target.closest("[data-cooked]")){await savePatch(r.id,{cookedCount:(r.cookedCount||0)+1,lastCooked:new Date().toISOString()});notice(t("nCooked"));return}
   if(e.target.closest("[data-del]")){if(!tapTwice(e.target.closest("[data-del]"),t("delTap")))return;await removeRecipe(r.id);S.plan.delete(r.id);savePlan();$("#dlg-recipe").close();notice(t("nDel"))}
@@ -2269,19 +2278,47 @@ $("#p-go").addEventListener("click",fillFromPaste);
 $("#f-paste").addEventListener("paste",()=>setTimeout(fillFromPaste,0));
 $("#p-undo").addEventListener("click",()=>{if(!pUndoState)return;P_FIELDS.forEach((k,i)=>{$("#"+k).value=pUndoState[0][i]});$("#f-night").checked=pUndoState[1];$("#p-undo").hidden=true;$("#p-out").textContent=""});
 $("#add-form").addEventListener("reset",()=>{$("#p-out").textContent="";$("#p-undo").hidden=true});
+/* edit one of your own recipes in the same form; a half-written new recipe is put aside and comes back afterwards */
+let editing=null,addDraft=null;
+const ingLine=i=>[i.name,i.amount,i.optional?(EN()?"optional":"可选"):""].filter(Boolean).join(" ");
+const formEls=()=>$$("#add-form input,#add-form textarea");
+function openEdit(r){
+  addDraft=formEls().map(e=>[e.value,e.checked]);$("#add-form").reset();
+  const v=(k,x)=>{$("#"+k).value=x==null?"":x},lines=(r.ingredients||[]).map(i=>[ingLine(i),i]);
+  editing={r,lines};
+  v("f-title",r.title);v("f-sub",r.subtitle);v("f-prep",+r.prepMinutes||0);v("f-cook",+r.cookMinutes||0);v("f-serv",+r.servings||2);
+  v("f-ing",lines.map(x=>x[0]).join("\n"));v("f-steps",(r.steps||[]).join("\n"));v("f-notes",r.notes);
+  $("#f-night").checked=!!r.overnight;
+  [["cuisine",r.cuisine],["season",r.seasons],["fest",r.festivals]].forEach(([n,a])=>$$(`#add-form input[name=${n}]`).forEach(i=>{i.checked=(a||[]).includes(i.value)}));
+  v("f-fest-extra",(r.festivals||[]).filter(f=>!FEST_OPTIONS.includes(f)).join("、"));
+  $("#dlg-add").classList.add("editing");$("#a-title").textContent=t("edH");$("#add-form [type=submit]").textContent=t("edSave");
+  openAdd();$("#dlg-add").scrollTop=0;
+}
+$("#dlg-add").addEventListener("close",()=>{if(!editing||$("#dlg-add").open)return;const id=editing.r.id;editing=null;
+  $("#add-form").reset();formEls().forEach((e,i)=>{const d=addDraft&&addDraft[i];if(!d)return;if(e.type==="checkbox")e.checked=d[1];else e.value=d[0]});addDraft=null;
+  $("#dlg-add").classList.remove("editing");$("#a-title").textContent=t("aH");$("#add-form [type=submit]").textContent=t("aSave");openRecipe(id)});
 function openAdd(){$("#f-err").textContent="";$("#dlg-add").showModal();$("#f-title").focus()}
 $("#open-add").addEventListener("click",openAdd);
 $("#dlg-add").addEventListener("click",e=>{if(e.target.closest("[data-close]"))$("#dlg-add").close()});
 $("#add-form").addEventListener("submit",async e=>{
   e.preventDefault();
   const title=$("#f-title").value.trim(),err=$("#f-err");
-  const ings=$("#f-ing").value.split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{const i=parseIng(l);return {name:normQ(i.name||l),amount:i.amount||"适量",...(i.optional?{optional:true}:{})}});
+  const ings=$("#f-ing").value.split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{const same=editing&&editing.lines.find(x=>x[0]===l);if(same)return {...same[1]};const i=parseIng(l);return {name:normQ(i.name||l),amount:i.amount||"适量",...(i.optional?{optional:true}:{})}});
   if(!title){err.textContent=t("eName");return}
   if(!ings.length){err.textContent=t("eIng");return}
   const vals=n=>$$(`#add-form input[name=${n}]:checked`).map(i=>i.value);
   const extra=$("#f-fest-extra").value.split(/[,，、\s]+/).map(s=>s.trim()).filter(Boolean);
   const r={id:"r-"+Date.now().toString(36),title,subtitle:$("#f-sub").value.trim(),cuisine:vals("cuisine"),prepMinutes:Math.max(0,+$("#f-prep").value||0),cookMinutes:Math.max(0,+$("#f-cook").value||0),servings:Math.max(1,+$("#f-serv").value||2),ingredients:ings,steps:$("#f-steps").value.split("\n").map(s=>s.trim()).filter(Boolean),seasons:vals("season"),festivals:[...new Set([...vals("fest"),...extra])],notes:$("#f-notes").value.trim(),...($("#f-night").checked?{overnight:true}:{}),createdAt:new Date().toISOString()};
   err.textContent="";
+  if(editing){
+    const old=editing.r,n={...old,...r,id:old.id,createdAt:old.createdAt||r.createdAt,editedAt:new Date().toISOString()};
+    if(!r.overnight)delete n.overnight;
+    ["mine","example"].forEach(k=>delete n[k]);
+    ["title","subtitle","notes","steps"].forEach(k=>{if(JSON.stringify(old[k]||"")!==JSON.stringify(n[k]||""))delete n[k+"_en"]});
+    if(!await addRecipe(n)){err.textContent=t("eSave");return}
+    S.recipes=S.recipes.map(x=>x.id===n.id?{...n,...(old.mine?{mine:true}:{})}:x);
+    $("#dlg-add").close();changed();notice(t("nEdited",n.title));return;
+  }
   lsSet("line.mineIds",[...lsGet("line.mineIds",[]),r.id]);
   if(!await addRecipe(r)){err.textContent=t("eSave");return}
   $("#add-form").reset();$("#dlg-add").close();notice(t("nSaved",title));
@@ -2501,7 +2538,7 @@ function compose(){
   S.mode_store="local";renderAll();drawMyTools();
 }
 async function addRecipe(r){const m=myList().filter(x=>x.id!==r.id);m.push(r);lsSet(MY_KEY,m);compose();
-  if($("#f-pub").checked)setTimeout(()=>openPub(r),0);return true}
+  if(!editing&&$("#f-pub").checked)setTimeout(()=>openPub(r),0);return true}
 /* suggest a recipe: nothing leaves the browser; the visitor presses submit on a prefilled GitHub issue */
 const REPO_NEW="https://github.com/margaret-designs/fridge-clear-out-office/issues/new";
 function pubText(r){
@@ -2519,7 +2556,7 @@ function pubText(r){
 let pubNow=null;
 const mySub=()=>lsGet("my.sub",{}),isOfficial=id=>OFFICIAL.some(o=>o.id===id);
 pubMark=r=>r.mine&&isOfficial(r.id)?`<span class="stamp ok">${t("pubInS")}</span>`:"";
-pubBox=r=>!r.mine?"":isOfficial(r.id)?`<p class="pubtick done">✓ ${t("pubIn")}</p>`
+pubBox=r=>!r.mine?"":isOfficial(r.id)?`<div class="pubtick done"><span>✓ ${t("pubIn")}${r.editedAt?`<small>${t("pubInEdited")}</small>`:""}</span></div>`
   :mySub()[r.id]?`<div class="pubtick"><span><small>${t("pubSent")}</small><button type="button" class="linkb" data-pub>${t("pubAgain")}</button></span></div>`
   :`<label class="pubtick"><input type="checkbox" data-pub><span><b>${t("pubTick")}</b><small>${t("pubTip2")}</small></span></label>`;
 const redrawOpen=()=>{if(!$("#dlg-recipe").open)return;const r=S.recipes.find(x=>x.id===detailId);r&&drawRecipe(r)};

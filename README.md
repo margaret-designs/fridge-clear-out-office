@@ -33,7 +33,7 @@
 
 - **官方菜谱**：所有人看到的都一样，更新后会自动出现在每个人的页面上。
 - **投稿**：收录菜谱时勾上「也推荐给所长」，会打开一张填好的 GitHub 投稿单，你点提交才会公开发出（需要 GitHub 账号）。已经收录的菜谱，随时打开详情也能勾。被收进官方后会标上「已被收纳进官方菜谱」，也仍在你的私人菜谱里。收不收由所长决定。
-- **私人菜谱**：你收录的菜谱都会集中在晾衣绳上的「私人菜谱」里，也会同时出现在对应的分类里。
+- **私人菜谱**：你收录的菜谱都会集中在晾衣绳上的「私人菜谱」里，也会同时出现在对应的分类里。打开详情点「修改」随时可以改。
 - **你收录的菜谱、冰箱里点了什么、今日菜单**：只存在你自己的浏览器里，除非你主动投稿，不会上传，别人看不到。清除浏览器数据会一起清掉，可以在页面最下方「导出备份 / 导入」来备份或换设备。
 
 ### 致谢
@@ -74,7 +74,7 @@ It opens full screen and works offline. Safari on iPhone may clear data for site
 
 - **Official recipes** are the same for everyone, and updates appear on your page automatically.
 - **Submissions**: tick "Also suggest it for the official recipes" when adding a recipe and you get a prefilled GitHub issue. It is only posted, publicly, when you press submit there (GitHub account needed). You can also tick it later from the recipe itself. Accepted recipes are marked as official and stay in your own recipes. The chief decides what goes in.
-- **My recipes**: everything you add is gathered under "My recipes" on the clothesline, as well as in its usual categories.
+- **My recipes**: everything you add is gathered under "My recipes" on the clothesline, as well as in its usual categories. Open one and press Edit to change it.
 - **Recipes you add, your fridge and today's menu** stay in your own browser. Unless you choose to submit a recipe, nothing is uploaded and nobody else can see it. Clearing browser data removes them, so use Export / Import at the bottom of the page to back up or change devices.
 
 ### Credits
