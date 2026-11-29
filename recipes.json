@@ -4159,5 +4159,50 @@
   "notes": "保存：冷藏2–3天；密封冷冻可存1个月，吃前蒸/微波加热。避坑：水少了补少量热水再煮；水多会烂糊。锅浅可少一层糯米；锅底可垫粽叶增香。",
   "by": "margaret-designs",
   "overnight": true
+ },
+ {
+  "id": "r-mx1chbln",
+  "title": "黄油饼干",
+  "subtitle": "",
+  "cuisine": [
+   "dessert"
+  ],
+  "prepMinutes": 20,
+  "cookMinutes": 30,
+  "servings": 2,
+  "ingredients": [
+   {
+    "name": "黄油",
+    "amount": "200 g"
+   },
+   {
+    "name": "糖粉/白砂糖",
+    "amount": "40 g"
+   },
+   {
+    "name": "牛奶",
+    "amount": "30 g"
+   },
+   {
+    "name": "低筋面粉",
+    "amount": "300 g"
+   },
+   {
+    "name": "坚果",
+    "amount": "适量",
+    "optional": true
+   }
+  ],
+  "steps": [
+   "黄油软化放入糖粉搅拌",
+   "打发黄油，牛奶分5次加入",
+   "加入面粉，坚果等",
+   "捏成团压扁",
+   "放入烤箱 170c° 30分钟"
+  ],
+  "seasons": [],
+  "festivals": [],
+  "notes": "",
+  "by": "christinahuang2025"
  }
 ]
