@@ -1,6 +1,7 @@
 {
- "name": "冰箱清库存事务所",
- "short_name": "清库存",
+ "name": "清空冰箱事务所",
+ "short_name": "清空冰箱事务所",
+ "id": "/fridge-clear-out-office/",
  "description": "报上冰箱里剩下的食材，所长帮你凑一顿。",
  "start_url": "./",
  "scope": "./",
@@ -10,17 +11,17 @@
  "lang": "zh-CN",
  "icons": [
   {
-   "src": "icons/icon-192.png",
+   "src": "icons/icon-192.png?v=2",
    "sizes": "192x192",
    "type": "image/png"
   },
   {
-   "src": "icons/icon-512.png",
+   "src": "icons/icon-512.png?v=2",
    "sizes": "512x512",
    "type": "image/png"
   },
   {
-   "src": "icons/icon-512.png",
+   "src": "icons/icon-maskable.png?v=2",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"

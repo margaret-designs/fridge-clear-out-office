@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#FBF5EC"><link rel="icon" href="icons/favicon.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="清库存"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>冰箱清库存事务所</title><meta name="description" content="报上冰箱里剩下的食材，所长帮你凑一顿。"></head><body><title>冰箱清库存事务所</title>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#FBF5EC"><link rel="icon" href="icons/favicon.png?v=2"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="清空冰箱事务所"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>冰箱清库存事务所</title><meta name="description" content="报上冰箱里剩下的食材，所长帮你凑一顿。"></head><body><title>冰箱清库存事务所</title>
 <style>
 @font-face{font-family:"Trypewriter";src:url(fonts/trypewriter.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"YouYouYiSong";src:url(fonts/youyouyisong.woff2) format("woff2");font-display:swap}
@@ -470,6 +470,18 @@ form small{color:var(--ink-2)}
 .notice{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;background:var(--paper);border:1.5px solid var(--ink);border-radius:var(--hand);padding:4px 14px;font-size:12px;max-width:calc(100vw - 32px)}
 footer.end{padding:60px 0 120px;text-align:center;font-size:12px;color:var(--ink-2)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* filters: each group is one framed strip — a tinted title cell, then its choices */
+.filters{gap:8px 12px}
+.fgroup{display:inline-flex;align-items:stretch;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden;background:var(--paper);color:var(--ink)}
+.fgroup .ft{display:flex;align-items:center;padding:2px 10px;background:rgba(200,64,42,.14);border-right:1.5px solid var(--ink);font-size:12px;letter-spacing:.1em;white-space:nowrap}
+.fgroup .seg{padding:2px 4px;flex-wrap:wrap}.fgroup .seg button{white-space:nowrap}
+.fgroup .seg button[aria-pressed="true"]{background:var(--ink);color:var(--on-ink);box-shadow:none;border-radius:4px}
+.fgroup.slide{gap:0}.fgroup.slide input{margin:0 10px;min-width:0}.fgroup.slide output{display:flex;align-items:center;padding-right:8px}
+.line-sub:empty{display:none}
+/* why a dish is in season, printed on its card */
+.card .season{display:flex;flex-wrap:wrap;gap:4px 6px}
+.card .season span{font-size:11.5px;line-height:1.4;padding:0 6px;border:1px solid var(--ink);border-radius:3px;color:var(--ink);transform:rotate(-1.2deg)}
+@media (max-width:760px){.till .socket{left:2px!important}}
 </style>
 
 <svg id="thread" aria-hidden="true"><path id="thread-path" d=""/><g id="beads"></g></svg>
@@ -937,9 +949,9 @@ footer.end{padding:60px 0 120px;text-align:center;font-size:12px;color:var(--ink
     <div class="sec-h"><h2 id="h-line"><i>02</i><span data-i18n="lineH">晾着的菜谱</span></h2><p class="sec-lede"><i class="sec-n">02</i><span data-i18n="lineP"></span></p></div>
     <div class="signs" id="signs" role="tablist" aria-label="分类"></div>
     <div class="filters">
-      <label class="slide"><span data-i18n="fTime">用时</span><input type="range" id="time" min="10" max="150" step="5" value="150" aria-describedby="time-out"><output id="time-out">不限</output></label>
-      <span><span data-i18n="fKind">吃什么</span> <span class="seg" id="seg-kind"></span></span>
-      <span><span data-i18n="fSort">排序</span> <span class="seg" id="seg-sort"></span></span>
+      <label class="slide fgroup"><span class="ft" data-i18n="fTime">用时</span><input type="range" id="time" min="10" max="150" step="5" value="150" aria-describedby="time-out"><output id="time-out">不限</output></label>
+      <span class="fgroup"><span class="ft" data-i18n="fKind">吃什么</span><span class="seg" id="seg-kind"></span></span>
+      <span class="fgroup"><span class="ft" data-i18n="fSort">排序</span><span class="seg" id="seg-sort"></span></span>
     </div>
     <p class="line-sub" id="line-sub"></p>
   </div>
@@ -1848,7 +1860,7 @@ function tabItems(tab){
     if(!S.fridge.size){empty="fridge"}
     else{items=all.filter(x=>x.a.missing.length===0||x.a.have.length>0&&x.a.missing.length<=2).sort((x,y)=>x.a.missing.length-y.a.missing.length||total(x.r)-total(y.r));
       sub=t("subCando",S.fridge.size,items.filter(x=>!x.a.missing.length).length);if(!items.length)empty="none"}
-  }else if(tab==="today"){items=all.map(x=>({...x,rs:recScore(x.r)})).sort((a,b)=>b.rs.score-a.rs.score).slice(0,12);sub=[...new Set(items.slice(0,6).flatMap(x=>x.rs.reasons))].slice(0,3).join(" · ")||t("subToday")}
+  }else if(tab==="today"){items=all.map(x=>({...x,rs:recScore(x.r)})).sort((a,b)=>b.rs.score-a.rs.score).slice(0,12);sub=""}
   else{items=all.filter(x=>{const cs=x.r.cuisine||[];return cs.includes(tab)&&(tab==="dessert"||!cs.includes("dessert"))});sub=t("subCount",items.length);if(!items.length)empty="none"}
   if(tab!=="today"&&tab!=="cando"){
     if(S.sort==="total")items.sort((a,b)=>total(a.r)-total(b.r));
@@ -1884,7 +1896,8 @@ function renderLine(){
     const c=document.createElement("button");c.type="button";c.className="card";
     const stamp=S.fridge.size?(a.missing.length?`<span class="stamp need" title="${esc(t("missTip",a.missing.map(ing).join(EN()?", ":"、")))}">${t("need",a.missing.length)}</span>`:`<span class="stamp ok">${t("ok")}</span>`):"";
     c.innerHTML=`${PIN}<h3>${esc(vTitle(r,a))}</h3>
-      <div class="meta"><span>${esc((r.cuisine||[]).map(cuisineName).join("·")||t("homely"))}</span><span>${esc(t("min",total(r)))}</span>${(r.seasons||[]).includes(currentSeason())?`<span>${t("inSeason")}</span>`:""}</div>
+      <div class="meta"><span>${esc((r.cuisine||[]).map(cuisineName).join("·")||t("homely"))}</span><span>${esc(t("min",total(r)))}</span></div>
+      ${(rs=>rs.length?`<div class="season">${rs.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:"")(recScore(r).reasons.slice(0,2))}
       ${a.swaps.length?`<div class="sw"><b>${t("swapBadge")}</b>${esc(sNote(a))}</div>`:""}
       ${rSub(r)?`<div class="meta">${esc(rSub(r))}</div>`:""}
       <div class="foot"><span class="plan-mark">${S.plan.has(r.id)?t("inPlan"):""}</span><span class="stamps">${r.overnight?`<span class="stamp night" title="${t("nightTip")}">${t("night")}</span>`:""}${stamp}</span></div>`;
@@ -2082,7 +2095,12 @@ $("#add-form").addEventListener("submit",async e=>{
 
 /* ---------- the thread: one hand-drawn line through every stop, drawn as you scroll ---------- */
 const Thread={segs:[],len:0,samples:[],q:false,marks:{},
-  pt(el){const b=el.getBoundingClientRect();return [b.left+scrollX+b.width/2,b.top+scrollY+b.height/2]},
+  pt(el){
+    /* anchors are r=0 circles: WebKit reports their box at the drawing's corner, so work the point out from the viewBox */
+    const s=el.ownerSVGElement,vb=s&&el.hasAttribute("cx")&&s.viewBox.baseVal;
+    if(vb&&vb.width){const r=s.getBoundingClientRect(),k=Math.min(r.width/vb.width,r.height/vb.height);
+      return [r.left+scrollX+(r.width-vb.width*k)/2+(+el.getAttribute("cx")-vb.x)*k,r.top+scrollY+(r.height-vb.height*k)/2+(+el.getAttribute("cy")-vb.y)*k]}
+    const b=el.getBoundingClientRect();return [b.left+scrollX+b.width/2,b.top+scrollY+b.height/2]},
   build(){
     const de=document.documentElement;de.classList.add("no-tr","measuring");
     try{this._build()}finally{de.classList.remove("measuring");void de.offsetHeight;de.classList.remove("no-tr")}
@@ -2122,6 +2140,7 @@ const Thread={segs:[],len:0,samples:[],q:false,marks:{},
     add([Math.min(W-m*1.2,lw.r+90),lw.t+lw.h*.5+6],[W-m*.6,lw.b+40],[W-m*.6,ry-40],[W-m*.6,ry+4]);
     for(let i=4;i>=1;i--)add([W*i/5,ry+Math.sin(i/5*Math.PI)*18]);
     add([m*.6,ry+4],[m*.5,ry+60]);
+    this.ropeY=ry+20;this.lineTop=box("#s-line").t;
     const rB=rp.bottom+scrollY;
     const tb=$("#tube svg").getBoundingClientRect(),tx=tb.left+scrollX,ty=tb.top+scrollY;
     add([m*1.6,rB+30],[W*.42,rB+80]);
@@ -2166,7 +2185,10 @@ const Thread={segs:[],len:0,samples:[],q:false,marks:{},
     if(!this.samples.length)return;
     const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
     /* the head of the line sits a little below the middle of the screen (60%) */
-    const t0=scrollY+innerHeight*.6;
+    let t0=scrollY+innerHeight*.6;
+    /* at the recipes screen the head drops far enough to have hung the whole clothesline, easing in and out around it */
+    if(this.ropeY){const top=this.lineTop,vh=innerHeight,extra=Math.max(0,Math.min(this.ropeY-top+30,vh*.94)-vh*.6);
+      t0+=extra*Math.max(0,1-Math.abs(scrollY-top)/(vh*.6))}
     let drawn=this.len;
     if(!reduce){for(const s of this.samples){if(s[1]>t0){drawn=s[0];break}}}
     /* every word the line has passed counts as written; the animation writes it on the way */
