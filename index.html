@@ -1321,7 +1321,10 @@ const notIng = n=>/^(?:预处理|前处理|处理|准备|准备工作|提前准�
 const splitAlt = i=>{const p=String(i.name||"").split(/\s*[\/／]\s*|或者|或/).map(s=>s.trim()).filter(Boolean);
   return p.length>1&&p.every(s=>s.length<=12)?{...i,name:p[0],alt:[...new Set([...(i.alt||[]),...p.slice(1).map(norm)])]}:i};
 const cleanRec = r=>(r.ingredients||[]).some(i=>notIng(i.name)||/[\/／或]/.test(i.name))?{...r,ingredients:r.ingredients.filter(i=>!notIng(i.name)).map(splitAlt)}:r;
-const isAssumed = n=>isWater(n)||S.staples&&(STAPLES.has(n)||(typeof isSpice==="function"&&isSpice(n)))&&!S.noStaple.has(n)&&!S.fridge.has(n);
+/* only everyday spices are assumed; any other spice a recipe brings along has to be ticked */
+const HOME_SPICE = new Set(CATS.find(c=>c[0]==="香料")[1]);
+const isBasic = n=>STAPLES.has(n)||HOME_SPICE.has(n);
+const isAssumed = n=>isWater(n)||S.staples&&isBasic(n)&&!S.noStaple.has(n)&&!S.fridge.has(n);
 const saveNoStaple=()=>lsSet("folio.nostaple",[...S.noStaple]);
 const savePlan=()=>lsSet("folio.plan",[...S.plan]);
 
@@ -1929,7 +1932,7 @@ function renderFridge(){
   /* door order the way a kitchen shelf is used: oil, salt, sugar, soy sauces, vinegar, starch, pepper, chili… then dry spices, then fresh aromatics */
   const DOOR_ORDER=["食用油","橄榄油","盐","糖","生抽","老抽","醋","淀粉","黑胡椒","白胡椒","辣椒粉","干辣椒","料酒","香油","芝麻","花椒","八角","桂皮","香叶","肉桂","草果","五香粉","十三香","干桂花","葱","姜","大蒜","红葱头","小米辣","南姜","香茅","罗勒","迷迭香","香菜","欧芹","莳萝","柠檬叶"];
   const rank=n=>{const i=DOOR_ORDER.indexOf(n);return i<0?999:i};
-  S.doorItems=[...new Set([...used,...STAPLES,...spiceItems()])].sort((a,b)=>rank(a)-rank(b)||a.localeCompare(b,"zh")).map(n=>({n,kind:"staple"}));
+  S.doorItems=[...new Set([...used,...STAPLES,...spiceItems()])].sort((a,b)=>rank(a)-rank(b)||a.localeCompare(b,"zh")).map(n=>({n,kind:isBasic(n)?"staple":"spice"}));
   S.doorGroups=DOOR_GROUPS.map(([g])=>[g,S.doorItems.filter(x=>doorGroupOf(x.n)===g)]).filter(([,l])=>l.length);
   /* phones: the door folds into the fridge as its last shelves — a heading row, then one shelf per group */
   const mh=document.createElement("div");mh.className="shelf door-mobile door-head-m";mh.dataset.cat="door";
@@ -1983,13 +1986,13 @@ function doorChip({n,kind}){
     b.className="chip spice";b.dataset.spice=n;b.dataset.name=n;
     b.setAttribute("aria-pressed",String(S.fridge.has(n)));b.title=t(S.fridge.has(n)?"spiceHave":"spiceAsk");
     b.addEventListener("click",()=>{S.fridge.has(n)?S.fridge.delete(n):S.fridge.add(n);saveFridge();
-      $$(`.chip[data-spice="${n}"]`).forEach(x=>{x.setAttribute("aria-pressed",String(S.fridge.has(n)));x.title=t(S.fridge.has(n)?"spiceHave":"spiceAsk")});changed()});
+      $$(`.chip[data-spice="${CSS.escape(n)}"]`).forEach(x=>{x.setAttribute("aria-pressed",String(S.fridge.has(n)));x.title=t(S.fridge.has(n)?"spiceHave":"spiceAsk")});changed()});
     return b;
   }
   b.className="chip";b.dataset.staple=n;b.dataset.name=n;
   b.setAttribute("aria-pressed",String(!S.noStaple.has(n)));b.title=t("doorTip");
   b.addEventListener("click",()=>{S.noStaple.has(n)?S.noStaple.delete(n):S.noStaple.add(n);saveNoStaple();
-    $$(`.chip[data-staple="${n}"]`).forEach(x=>x.setAttribute("aria-pressed",String(!S.noStaple.has(n))));changed()});
+    $$(`.chip[data-staple="${CSS.escape(n)}"]`).forEach(x=>x.setAttribute("aria-pressed",String(!S.noStaple.has(n))));changed()});
   return b;
 }
 /* desktop: spread the condiments over every shelf of the door, standing on each slanted rail */
@@ -2387,7 +2390,7 @@ function bindOpt(){$("#draw-fridge").addEventListener("change",e=>lsSet("line.dr
    ticked things stay on the receipt, crossed off, until the menu changes */
 const atHome=n=>S.fridge.has(n)||isAssumed(n);
 function setBought(n,on){
-  const door=STAPLES.has(n)||isSpice(n);
+  const door=isBasic(n);
   if(on){if(door&&S.noStaple.has(n)){S.noStaple.delete(n);checks[n]="door"}else{S.fridge.add(n);checks[n]="fridge"}}
   else{if(checks[n]==="door")S.noStaple.add(n);else S.fridge.delete(n);delete checks[n]}
   saveFridge();saveNoStaple();lsSet("line.checks",checks);
@@ -2877,7 +2880,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#itip").hidden&
 $("#itip-go").addEventListener("click",()=>{if(!installEvt)return;installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;drawMyTools();shutTip()})});
 $("#lang").addEventListener("click",()=>setTimeout(()=>{if(!$("#itip").hidden)drawTip()},0));
 /* a page left open (home-screen apps stay alive for days) moves to a new version by itself, but never while something is open or half-written */
-const BUILD="6331d9eb69";
+const BUILD="dfe6a985c0";
 async function checkBuild(){
   if(document.hidden)return;
   try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.json()).build;
