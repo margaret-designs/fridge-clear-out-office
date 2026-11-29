@@ -16,6 +16,7 @@
 
 - **iPhone / iPad**：用 Safari 打开，点「分享」→「添加到主屏幕」。
 - **安卓 / 电脑版 Chrome、Edge**：页面最下方点「安装到桌面」，或地址栏右侧的安装图标。
+- 点这里进入页面开始安装 ：https://margaret-designs.github.io/fridge-clear-out-office/ 
 
 装好后从桌面图标打开，全屏、没有地址栏，没网也能打开。iPhone 上的 Safari 会清理 7 天没访问过的网站数据，装到主屏幕的 App 不受这个限制，所以你收录的菜谱更不容易丢。注意 iPhone 上 App 和 Safari 是分开存储的：如果已经在 Safari 里收录过菜谱，先在 Safari 页面底部「导出备份」，再到 App 里「导入」。
 
