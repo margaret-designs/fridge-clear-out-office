@@ -4303,5 +4303,39 @@
   ],
   "notes": "需要锡纸",
   "by": "margaret-designs"
+ },
+ {
+  "id": "r-mx27yxlx",
+  "title": "手指饼干-",
+  "subtitle": "",
+  "cuisine": [],
+  "prepMinutes": 10,
+  "cookMinutes": 30,
+  "servings": 2,
+  "ingredients": [
+   {
+    "name": "鸡蛋",
+    "amount": "3 个"
+   },
+   {
+    "name": "低筋面粉",
+    "amount": "90 g"
+   },
+   {
+    "name": "糖",
+    "amount": "30 g"
+   }
+  ],
+  "steps": [
+   "蛋清加糖打发到可以立起来小钩子",
+   "加入蛋黄 搅拌均匀",
+   "加入面粉 搅拌均匀",
+   "装进裱花袋后挤在烤盘上",
+   "（一百五十度20分钟后转一百六十度5分钟）"
+  ],
+  "seasons": [],
+  "festivals": [],
+  "notes": "",
+  "by": "christinahuang2025"
  }
 ]
