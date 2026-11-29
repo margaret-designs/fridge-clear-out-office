@@ -326,9 +326,9 @@ html[lang="en"] .q-seal .qs-en{display:block;width:100%;height:100%}
 .chip.more{border-style:dashed;background:transparent!important;color:var(--ink)!important;font-size:.92em}
 /* motion: soft snap to each full screen, layered hero, sections easing in */
 @media (prefers-reduced-motion:no-preference){
-  html{scroll-snap-type:y mandatory}
-  .hero,.sec{scroll-snap-align:start;scroll-margin-top:0;scroll-snap-stop:always}
-  footer.end{scroll-snap-align:end}
+  /* only the cover snaps (cover <-> fridge); past it the page scrolls freely */
+  html.snap{scroll-snap-type:y mandatory}
+  .hero,#s-fridge{scroll-snap-align:start;scroll-margin-top:0;scroll-snap-stop:always}
   .rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
   .rv.in{opacity:1;transform:none}
   .rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
@@ -513,8 +513,7 @@ dialog.small{width:min(440px,calc(100vw - 24px))}dialog.small h2{font-size:26px}
 .rs-list{margin-top:10px;max-height:46svh;overflow-y:auto;border:1.5px solid var(--ink-3);border-radius:10px}
 .rs-list label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;cursor:pointer;font-size:15px}.rs-list label+label{border-top:1px dashed var(--ink-3)}
 .rs-list input{flex:none;margin-top:5px}.rs-list small{display:block;font-size:12px;color:var(--ink-2)}#rs-go:disabled{opacity:.5;cursor:default}
-/* the tools under the footer are the real end of the page: rest there, not on the footer above them */
-footer.end.end{scroll-snap-align:none}.mytools.mytools{scroll-snap-align:end;padding-bottom:calc(48px + env(safe-area-inset-bottom))}
+.mytools.mytools{padding-bottom:calc(48px + env(safe-area-inset-bottom))}
 .mytools .linkb{padding:8px 4px}
 #dlg-pub p{margin:12px 0 0;line-height:1.65;font-size:14px}#dlg-pub #pub-ok{min-height:1.6em;margin-top:4px}
 #pub-text{width:100%;box-sizing:border-box;margin-top:12px;font:13px/1.6 var(--f-sans);background:none;color:inherit;border:1.5px solid var(--ink-2);border-radius:10px;padding:10px;resize:vertical}
@@ -2710,6 +2709,21 @@ addEventListener("scroll",()=>Thread.update(),{passive:true});
   const tick=()=>{raf=0;const h=$("#s-hero").offsetHeight,y=Math.min(Math.max(scrollY,0),h);
     layers.forEach(([e,k])=>{e.style.transform=y?`translateY(${(y*k).toFixed(1)}px)`:"";e.style.opacity=y?String(Math.max(0,1-y/(h*.85)).toFixed(3)):""})};
   addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(tick)},{passive:true});tick();
+  new IntersectionObserver(es=>{const e=es[es.length-1];document.documentElement.classList.toggle("snap",e.isIntersecting&&e.intersectionRatio>.02)},{threshold:[0,.02,.04]}).observe($("#s-hero"));
+  /* late snap: once the hand is off and a downward scroll has come to rest, a section whose top is
+     already in the upper 30% of the screen lines up. Scrolling back up never snaps. */
+  {let down=false,hand=false,ly=scrollY,dir=0,t=0;
+  const arm=()=>{clearTimeout(t);t=setTimeout(rest,220)};
+  const rest=()=>{if(down)return;
+    const was=hand;hand=false;
+    if(!was||dir<=0||document.querySelector("dialog[open]")||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||""))return;
+    if(scrollY>=document.documentElement.scrollHeight-innerHeight-4)return;
+    for(const id of ["#s-line","#s-draw","#s-receipt"]){const y=$(id).getBoundingClientRect().top;
+      if(y>2&&y<innerHeight*.3){scrollTo({top:scrollY+y,behavior:"smooth"});break}}};
+  addEventListener("wheel",()=>{hand=true;arm()},{passive:true});
+  addEventListener("touchstart",()=>{down=hand=true;clearTimeout(t)},{passive:true});
+  for(const k of ["touchend","touchcancel"])addEventListener(k,e=>{down=e.touches.length>0;arm()},{passive:true});
+  addEventListener("scroll",()=>{const y=scrollY;if(y!==ly)dir=y-ly;ly=y;arm()},{passive:true})}
   /* sections ease in the first time they come into view */
   const items=[["#s-fridge .sec-lede",0],["#s-line .sec-lede",0],["#signs",1],["#s-line .filters",2],["#line-sub",3],["#s-draw .sec-lede",0],["#slip",1],["#s-receipt .sec-lede",0]];
   const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);setTimeout(()=>Thread.queue(),1100)}}),{rootMargin:"0px 0px -10% 0px"});
@@ -2844,8 +2858,6 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-my]");if(!
   if(b.dataset.my==="install"&&installEvt){installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;drawMyTools()})}if(b.dataset.my==="unhide")openRestore()});
 document.addEventListener("change",e=>{const i=e.target.closest('[data-my="import"]');if(i&&i.files[0]){importMine(i.files[0]);i.value=""}});
 $("#lang").addEventListener("click",()=>setTimeout(drawMyTools,0));
-/* while the tools at the very bottom are on screen nothing may snap the page away from them */
-if("IntersectionObserver" in window)new IntersectionObserver(es=>{document.documentElement.style.scrollSnapType=es[es.length-1].isIntersecting?"none":""},{threshold:.5}).observe($("#mytools"));
 /* app-like: installable, offline-capable, and ask the browser to keep this site's data */
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persisted().then(p=>{if(!p)navigator.storage.persist()}).catch(()=>{});
@@ -2882,7 +2894,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#itip").hidden&
 $("#itip-go").addEventListener("click",()=>{if(!installEvt)return;installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;drawMyTools();shutTip()})});
 $("#lang").addEventListener("click",()=>setTimeout(()=>{if(!$("#itip").hidden)drawTip()},0));
 /* a page left open (home-screen apps stay alive for days) moves to a new version by itself, but never while something is open or half-written */
-const BUILD="ce67161f2a";
+const BUILD="12f19e8e05";
 async function checkBuild(){
   if(document.hidden)return;
   try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.json()).build;
