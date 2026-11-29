@@ -1178,8 +1178,12 @@
     "name": "鸡蛋"
    },
    {
-    "amount": "40 张",
-    "name": "饺子皮"
+    "name": "中筋面粉",
+    "amount": "350 g"
+   },
+   {
+    "name": "水",
+    "amount": "175 ml"
    },
    {
     "amount": "1 根",
@@ -1214,9 +1218,9 @@
     "name": "十三香"
    }
   ],
-  "notes": "推荐组合：酸菜 + 猪肉 + 粉丝 + 鸡蛋；豇豆 + 猪肉 + 鸡蛋；茭白 + 榨菜 + 猪肉 + 鸡蛋；玉米 + 香菇 + 猪肉 + 鸡蛋。豇豆、茭白馅香油可放 2 勺。",
-  "notes_en": "Good combos: pickled cabbage + pork + glass noodles + egg; long beans + pork + egg; water bamboo + zha cai + pork + egg; corn + shiitake + pork + egg. Use 2 spoons sesame oil with beans or water bamboo.",
-  "prepMinutes": 40,
+  "notes": "推荐组合：酸菜 + 猪肉 + 粉丝 + 鸡蛋；豇豆 + 猪肉 + 鸡蛋；茭白 + 榨菜 + 猪肉 + 鸡蛋；玉米 + 香菇 + 猪肉 + 鸡蛋。豇豆、茭白馅香油可放 2 勺。饺子皮的面粉和水是估计，水分次加。",
+  "notes_en": "Good combos: pickled cabbage + pork + glass noodles + egg; long beans + pork + egg; water bamboo + zha cai + pork + egg; corn + shiitake + pork + egg. Use 2 spoons sesame oil with beans or water bamboo. Flour and water for the wrappers are estimates; add the water gradually.",
+  "prepMinutes": 70,
   "seasons": [],
   "servings": 4,
   "source": {
@@ -1225,14 +1229,18 @@
    "site": "xiaohongshu"
   },
   "steps": [
+   "和面：中筋面粉 350 g 加少许盐，分次倒入 175 ml 凉水，揉成光滑的面团，盖好醒 30 分钟（这时候调馅）。",
    "调馅酱料：料酒 2 勺、生抽 2 勺、老抽 1 勺、蚝油 1 勺、香油 1 勺、十三香大半勺。",
    "肉馅加葱姜和酱料，打入鸡蛋，用筷子顺时针搅拌上劲。",
+   "擀皮：面团搓长条，切成约 40 个小剂子，按扁，擀成中间厚边缘薄的圆皮。",
    "拌入选好的蔬菜，先包两个尝咸淡，淡了加老抽、生抽或蚝油。",
    "包好下锅，水里放点盐防粘。"
   ],
   "steps_en": [
+   "Dough: mix 350 g all-purpose flour with a pinch of salt, add 175 ml cold water a little at a time and knead until smooth. Cover and rest 30 minutes while you make the filling.",
    "Seasoning: 2 spoons cooking wine, 2 soy sauce, 1 dark soy, 1 oyster sauce, 1 sesame oil and a generous ½ spoon thirteen-spice.",
    "Mix the pork with scallion, ginger and the seasoning, add the eggs and stir one way with chopsticks until sticky.",
+   "Wrappers: roll the dough into ropes, cut into about 40 pieces, flatten, and roll into rounds, thinner at the edge.",
    "Fold in your vegetables. Cook two dumplings to taste and add soy or oyster sauce if bland.",
    "Wrap and boil, with a little salt in the water so they don't stick."
   ],
@@ -2519,8 +2527,12 @@
     "name": "白菜"
    },
    {
-    "amount": "60 张",
-    "name": "饺子皮"
+    "name": "中筋面粉",
+    "amount": "500 g"
+   },
+   {
+    "name": "水",
+    "amount": "250 ml"
    },
    {
     "amount": "1 块",
@@ -2543,22 +2555,26 @@
     "name": "盐"
    }
   ],
-  "notes": "",
-  "notes_en": "",
-  "prepMinutes": 60,
+  "notes": "饺子皮的面粉和水是估计，水分次加。",
+  "notes_en": "Flour and water for the wrappers are estimates; add the water gradually.",
+  "prepMinutes": 90,
   "seasons": [
    "winter"
   ],
   "servings": 4,
   "steps": [
+   "和面：中筋面粉 500 g 加少许盐，分次倒入 250 ml 凉水，揉成光滑的面团，盖好醒 30 分钟（这时候调馅）。",
    "白菜切碎，加盐腌 10 分钟后挤干水分。",
    "肉末加姜葱末、生抽、香油，顺一个方向搅上劲。",
+   "擀皮：面团搓长条，切成约 60 个小剂子，按扁，擀成中间厚边缘薄的圆皮。",
    "拌入白菜，包成饺子。",
    "水开下锅，点三次凉水即熟。"
   ],
   "steps_en": [
+   "Dough: mix 500 g all-purpose flour with a pinch of salt, add 250 ml cold water a little at a time and knead until smooth. Cover and rest 30 minutes while you make the filling.",
    "Chop the cabbage, salt it for 10 minutes, then squeeze out the water.",
    "Mix the pork with ginger, scallion, soy sauce and sesame oil, stirring one way until sticky.",
+   "Wrappers: roll the dough into ropes, cut into about 60 pieces, flatten, and roll into rounds, thinner at the edge.",
    "Fold in the cabbage and wrap the dumplings.",
    "Boil, adding a splash of cold water three times, until cooked."
   ],
