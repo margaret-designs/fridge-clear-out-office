@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" viewBox="0 0 640 120">
+  <g id="fill">
+    <path fill="#FBF5EC" d="M24 0 H616 V120 H24 Z"/>
+    <path fill="#C8402A" opacity="0.08" d="M24 0 H81 V120 H24 Z"/>
+    <path fill="#C8402A" opacity="0.155" d="M559 0 H616 V120 H559 Z"/>
+    <path fill="#C8402A" opacity="0.045" d="M548 0 H559 V96 H548 Z"/>
+    <path fill="#C8402A" opacity="0.045" d="M548 115 H559 V120 H548 Z"/>
+    <path fill="#FBF5EC" d="M81 96 Q187 95 310 97 Q455 95 559 96 L585 109 Q427 111 306 110 Q174 109 53 110 Z"/>
+    <path fill="#C8402A" opacity="0.055" d="M81 96 Q187 95 310 97 Q455 95 559 96 L585 109 Q427 111 306 110 Q174 109 53 110 Z"/>
+    <path fill="#C8402A" opacity="0.24" d="M53 110 Q175 109 306 110 Q463 111 585 109 V114 Q454 116 306 115 Q180 114 53 115 Z"/>
+    <path fill="#C8402A" opacity="0.07" d="M71 115 Q204 114 308 115 Q471 117 569 115 L563 119 Q441 120 307 119 Q158 119 81 119 Z"/>
+  </g>
+  <g id="line" fill="none" stroke="#C8402A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M24 0 V120"/>
+    <path d="M616 0 V120"/>
+    <path d="M53 0 V120"/>
+    <path d="M585 0 V120"/>
+    <path d="M81 0 V96"/>
+    <path d="M81 115 V120"/>
+    <path d="M559 0 V96"/>
+    <path d="M559 115 V120"/>
+    <path d="M53 110 L81 96 Q187 95 310 97 Q455 95 559 96 L585 109"/>
+    <path d="M53 110 Q175 109 306 110 Q463 111 585 109"/>
+    <path d="M53 115 Q180 114 306 115 Q454 116 585 114"/>
+  </g>
+</svg>
