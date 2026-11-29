@@ -470,7 +470,8 @@ form small{color:var(--ink-2)}
 .checks input{accent-color:var(--ink)}
 .err{color:var(--ink);font-size:13px;min-height:1.4em;margin:8px 0 0}
 .notice{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;background:var(--paper);border:1.5px solid var(--ink);border-radius:var(--hand);padding:4px 14px;font-size:12px;max-width:calc(100vw - 32px)}
-footer.end{padding:60px 0 120px;text-align:center;font-size:12px;color:var(--ink-2)}
+.byline{margin:0;padding:0 16px calc(40px + env(safe-area-inset-bottom));text-align:center;font-size:12px;letter-spacing:.14em;color:var(--ink);opacity:.45}
+footer.end{padding:60px 0 36px;text-align:center;font-size:12px;color:var(--ink-2)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 /* filters: each group is one framed strip — a tinted title cell, then its choices */
 .filters{gap:8px 12px}
@@ -517,7 +518,7 @@ dialog.small{width:min(440px,calc(100vw - 24px))}dialog.small h2{font-size:26px}
 .rs-list{margin-top:10px;max-height:46svh;overflow-y:auto;border:1.5px solid var(--ink-3);border-radius:10px}
 .rs-list label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;cursor:pointer;font-size:15px}.rs-list label+label{border-top:1px dashed var(--ink-3)}
 .rs-list input{flex:none;margin-top:5px}.rs-list small{display:block;font-size:12px;color:var(--ink-2)}#rs-go:disabled{opacity:.5;cursor:default}
-.mytools.mytools{padding-bottom:calc(48px + env(safe-area-inset-bottom))}
+.mytools.mytools{padding-bottom:26px}
 .mytools .linkb{padding:8px 4px}
 #dlg-pub p{margin:12px 0 0;line-height:1.65;font-size:14px}#dlg-pub #pub-ok{min-height:1.6em;margin-top:4px}
 #pub-text{width:100%;box-sizing:border-box;margin-top:12px;font:13px/1.6 var(--f-sans);background:none;color:inherit;border:1.5px solid var(--ink-2);border-radius:10px;padding:10px;resize:vertical}
@@ -1199,6 +1200,7 @@ dialog.small{width:min(440px,calc(100vw - 24px))}dialog.small h2{font-size:26px}
 </section>
 <footer class="end" data-i18n="foot"></footer>
 <div class="mytools" id="mytools"></div>
+<p class="byline" translate="no">BY Margaret W</p>
 </main>
 
 <dialog id="dlg-recipe" aria-labelledby="r-title"><div class="dlg" id="r-body"></div></dialog>
@@ -2988,7 +2990,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#itip").hidden&
 $("#itip-go").addEventListener("click",()=>{if(!installEvt)return;installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;drawMyTools();shutTip()})});
 $("#lang").addEventListener("click",()=>setTimeout(()=>{if(!$("#itip").hidden)drawTip()},0));
 /* a page left open (home-screen apps stay alive for days) moves to a new version by itself, but never while something is open or half-written */
-const BUILD="713fb273e0";
+const BUILD="b1d17d77bc";
 async function checkBuild(){
   if(document.hidden)return;
   try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.json()).build;
