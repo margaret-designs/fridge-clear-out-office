@@ -1182,8 +1182,12 @@
     "amount": "350 g"
    },
    {
-    "name": "水",
-    "amount": "175 ml"
+    "name": "玉米淀粉",
+    "amount": "10 g"
+   },
+   {
+    "name": "温水",
+    "amount": "适量"
    },
    {
     "amount": "1 根",
@@ -1216,10 +1220,14 @@
    {
     "amount": "半勺",
     "name": "十三香"
+   },
+   {
+    "name": "盐",
+    "amount": "5 g（面团）"
    }
   ],
-  "notes": "推荐组合：酸菜 + 猪肉 + 粉丝 + 鸡蛋；豇豆 + 猪肉 + 鸡蛋；茭白 + 榨菜 + 猪肉 + 鸡蛋；玉米 + 香菇 + 猪肉 + 鸡蛋。豇豆、茭白馅香油可放 2 勺。饺子皮的面粉和水是估计，水分次加。",
-  "notes_en": "Good combos: pickled cabbage + pork + glass noodles + egg; long beans + pork + egg; water bamboo + zha cai + pork + egg; corn + shiitake + pork + egg. Use 2 spoons sesame oil with beans or water bamboo. Flour and water for the wrappers are estimates; add the water gradually.",
+  "notes": "推荐组合：酸菜 + 猪肉 + 粉丝 + 鸡蛋；豇豆 + 猪肉 + 鸡蛋；茭白 + 榨菜 + 猪肉 + 鸡蛋；玉米 + 香菇 + 猪肉 + 鸡蛋。豇豆、茭白馅香油可放 2 勺。面团要和得偏软，两次醒面是不破皮的关键。面粉用量是估计。",
+  "notes_en": "Good combos: pickled cabbage + pork + glass noodles + egg; long beans + pork + egg; water bamboo + zha cai + pork + egg; corn + shiitake + pork + egg. Use 2 spoons sesame oil with beans or water bamboo. Keep the dough on the soft side; the two rests are what stop the wrappers from tearing. The flour amount is an estimate.",
   "prepMinutes": 70,
   "seasons": [],
   "servings": 4,
@@ -1229,18 +1237,20 @@
    "site": "xiaohongshu"
   },
   "steps": [
-   "和面：中筋面粉 350 g 加少许盐，分次倒入 175 ml 凉水，揉成光滑的面团，盖好醒 30 分钟（这时候调馅）。",
+   "面团：面粉加玉米淀粉和盐拌匀，分次加温水搅成无干粉的面絮，揉成粗糙面团。",
+   "盖盖醒面 10 分钟，把面团揉光滑后再密封醒 20 分钟，醒到按压基本不回弹。",
    "调馅酱料：料酒 2 勺、生抽 2 勺、老抽 1 勺、蚝油 1 勺、香油 1 勺、十三香大半勺。",
    "肉馅加葱姜和酱料，打入鸡蛋，用筷子顺时针搅拌上劲。",
-   "擀皮：面团搓长条，切成约 40 个小剂子，按扁，擀成中间厚边缘薄的圆皮。",
+   "面团搓长条切小剂子，擀成饺子皮。",
    "拌入选好的蔬菜，先包两个尝咸淡，淡了加老抽、生抽或蚝油。",
    "包好下锅，水里放点盐防粘。"
   ],
   "steps_en": [
-   "Dough: mix 350 g all-purpose flour with a pinch of salt, add 175 ml cold water a little at a time and knead until smooth. Cover and rest 30 minutes while you make the filling.",
+   "Dough: mix the flour, cornstarch and salt. Add warm water a little at a time, stirring until no dry flour is left, then knead into a rough dough.",
+   "Cover and rest 10 minutes. Knead smooth, seal and rest another 20 minutes, until a press barely springs back.",
    "Seasoning: 2 spoons cooking wine, 2 soy sauce, 1 dark soy, 1 oyster sauce, 1 sesame oil and a generous ½ spoon thirteen-spice.",
    "Mix the pork with scallion, ginger and the seasoning, add the eggs and stir one way with chopsticks until sticky.",
-   "Wrappers: roll the dough into ropes, cut into about 40 pieces, flatten, and roll into rounds, thinner at the edge.",
+   "Roll the dough into ropes, cut into small pieces and roll out into wrappers.",
    "Fold in your vegetables. Cook two dumplings to taste and add soy or oyster sauce if bland.",
    "Wrap and boil, with a little salt in the water so they don't stick."
   ],
@@ -2531,8 +2541,12 @@
     "amount": "500 g"
    },
    {
-    "name": "水",
-    "amount": "250 ml"
+    "name": "玉米淀粉",
+    "amount": "10 g"
+   },
+   {
+    "name": "温水",
+    "amount": "适量"
    },
    {
     "amount": "1 块",
@@ -2551,30 +2565,32 @@
     "name": "香油"
    },
    {
-    "amount": "适量",
-    "name": "盐"
+    "name": "盐",
+    "amount": "5 g（面团）+ 适量"
    }
   ],
-  "notes": "饺子皮的面粉和水是估计，水分次加。",
-  "notes_en": "Flour and water for the wrappers are estimates; add the water gradually.",
+  "notes": "面团要和得偏软，两次醒面是不破皮的关键。面粉用量是估计。",
+  "notes_en": "Keep the dough on the soft side; the two rests are what stop the wrappers from tearing. The flour amount is an estimate.",
   "prepMinutes": 90,
   "seasons": [
    "winter"
   ],
   "servings": 4,
   "steps": [
-   "和面：中筋面粉 500 g 加少许盐，分次倒入 250 ml 凉水，揉成光滑的面团，盖好醒 30 分钟（这时候调馅）。",
+   "面团：面粉加玉米淀粉和盐拌匀，分次加温水搅成无干粉的面絮，揉成粗糙面团。",
+   "盖盖醒面 10 分钟，把面团揉光滑后再密封醒 20 分钟，醒到按压基本不回弹。",
    "白菜切碎，加盐腌 10 分钟后挤干水分。",
    "肉末加姜葱末、生抽、香油，顺一个方向搅上劲。",
-   "擀皮：面团搓长条，切成约 60 个小剂子，按扁，擀成中间厚边缘薄的圆皮。",
+   "面团搓长条切小剂子，擀成饺子皮。",
    "拌入白菜，包成饺子。",
    "水开下锅，点三次凉水即熟。"
   ],
   "steps_en": [
-   "Dough: mix 500 g all-purpose flour with a pinch of salt, add 250 ml cold water a little at a time and knead until smooth. Cover and rest 30 minutes while you make the filling.",
+   "Dough: mix the flour, cornstarch and salt. Add warm water a little at a time, stirring until no dry flour is left, then knead into a rough dough.",
+   "Cover and rest 10 minutes. Knead smooth, seal and rest another 20 minutes, until a press barely springs back.",
    "Chop the cabbage, salt it for 10 minutes, then squeeze out the water.",
    "Mix the pork with ginger, scallion, soy sauce and sesame oil, stirring one way until sticky.",
-   "Wrappers: roll the dough into ropes, cut into about 60 pieces, flatten, and roll into rounds, thinner at the edge.",
+   "Roll the dough into ropes, cut into small pieces and roll out into wrappers.",
    "Fold in the cabbage and wrap the dumplings.",
    "Boil, adding a splash of cold water three times, until cooked."
   ],
