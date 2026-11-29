@@ -496,6 +496,12 @@ form label.checks{flex-wrap:nowrap;align-items:flex-start}form label.checks inpu
 .rq input::placeholder{color:var(--ink-2);opacity:.8;font-size:14px}.rq input::-webkit-search-cancel-button,.rq input::-webkit-search-decoration{-webkit-appearance:none;display:none}
 .rq:focus-within{outline:1.5px solid var(--ink);outline-offset:1px}.rq button{border:0;background:none;font-size:18px;line-height:1;padding:0 12px}.rq button[hidden]{display:none}
 @media (max-width:760px){.rq{flex:1 1 100%}}
+/* sub-groups on the door: smaller and outlined, so the solid seal reads as their heading */
+.door .dg-seal,.shelf .dg-seal,.dg-seal.dg-seal{--d:clamp(18px,calc(var(--door-w,300px)*.072),22px);background:var(--paper);color:var(--ink);border:1.3px solid var(--ink);box-shadow:none;box-sizing:border-box;font-size:calc(var(--d)*.56)}
+.dg-seal.dg-seal.en{padding:0 6px;font-size:clamp(8px,calc(var(--door-w,300px)*.032),10px)}
+.fz-mid .shelf.door-mobile .seal.round{width:calc(var(--seal)*.74);height:calc(var(--seal)*.74);font-size:calc(var(--seal)*.4);margin:calc(var(--seal)*.08) 0 0 calc(var(--seal)*.26);background:var(--paper);color:var(--ink);border:1.4px solid var(--ink);box-shadow:none}
+.fz-mid .shelf.door-mobile .seal.round.pic{background:none;border:0}
+.fz-mid .shelf.door-mobile .seal.round.pic .sb{fill:var(--paper);stroke:var(--ink);stroke-width:2.6}.fz-mid .shelf.door-mobile .seal.round.pic .sf{stroke:var(--ink)}
 .pubtick{display:flex;gap:10px;align-items:flex-start;margin-top:18px;padding:12px 14px;border:1.5px dashed var(--ink-2);border-radius:12px;cursor:pointer}
 .pubtick.done{cursor:default;border-style:solid}div.pubtick{cursor:default}.pubtick .linkb{font-size:13px;cursor:pointer;margin-top:4px}
 .pubtick input{margin-top:4px;flex:none}.pubtick b{font-weight:400;display:block;font-size:15px}.pubtick small{display:block;margin-top:4px;font-size:12px;line-height:1.55;color:var(--ink-2)}
@@ -1562,7 +1568,7 @@ zh:{
   idxFridge:"冰箱",idxLine:"菜谱",idxDraw:"抽签",idxReceipt:"小票",
   heroPre:"所长今天想做",heroCue:"往下滚，跟着这根线走 ↓",heroWhat:"什么好呢",heroAny:t=>`${t} · 随手一道`,
   frH:"冰箱里有什么",frP:"点一下家里有的食材",
-  magnet:"冰箱",qPh:"找食材，比如 西红柿、菜心",qPhS:"鸡蛋",qAria:"搜索食材",doorH:"调料和香料",doorP:"默认家里都有，用完了点一下。",spiceAsk:"家里有吗？有就点一下，以后一直算有",spiceHave:"记住了，算家里有。用完了再点一下",doorTip:"默认家里有，点一下表示用完了",
+  magnet:"冰箱",qPh:"找食材，比如 西红柿、菜心",qPhS:"鸡蛋",qAria:"搜索食材",doorH:"调料和香料",doorP:"默认家里都有",spiceAsk:"家里有吗？有就点一下，以后一直算有",spiceHave:"记住了，算家里有。用完了再点一下",doorTip:"默认家里有，点一下表示用完了",
   found:(n)=>`找到 ${n} 样${n===1?"，回车放进冰箱":""}`,addCustom:n=>`冰箱里没有这一格？把「${n}」放进去`,placedIn:c=>`放在「${c}」这一层。`,wrongShelf:"放错了？换一层",askShelf:n=>`「${n}」我们不太认识，放在哪一层？`,moveShelf:n=>`「${n}」换到哪一层？`,movedTo:(n,c)=>`「${n}」挪到了「${c}」。`,
   addedSwap:(n,list)=>`「${n}」放进冰箱了 · 可以换着做：<b>${list}</b>`,added:n=>`「${n}」放进冰箱了。`,
   lineH:"晾着的菜谱",lineP:"左右拖动看更多。点卡片看做法，「齐全」是冰箱里都够，「待补」写着还差几样，「过夜」要提前一晚准备。",
@@ -1611,7 +1617,7 @@ en:{
   idxFridge:"Fridge",idxLine:"Recipes",idxDraw:"Draw",idxReceipt:"Receipt",
   heroPre:"The chief's pick today",heroCue:"Scroll down and follow the line ↓",heroWhat:"something good",heroAny:t=>`${t} · anything goes`,
   frH:"What's in the fridge",frP:"Select what you have at home",
-  magnet:"fridge",qPh:"Find an ingredient, e.g. tomato, choy sum",qPhS:"egg",qAria:"Search ingredients",doorH:"Condiments & spices",doorP:"Assumed available — tap when out.",spiceAsk:"Have it? Tap once and it stays counted as at home",spiceHave:"Remembered as at home. Tap again when it runs out",doorTip:"Assumed available; tap when you run out",
+  magnet:"fridge",qPh:"Find an ingredient, e.g. tomato, choy sum",qPhS:"egg",qAria:"Search ingredients",doorH:"Condiments & spices",doorP:"Assumed available",spiceAsk:"Have it? Tap once and it stays counted as at home",spiceHave:"Remembered as at home. Tap again when it runs out",doorTip:"Assumed available; tap when you run out",
   found:(n)=>`${n} found${n===1?" — press Enter to add":""}`,addCustom:n=>`Not in the fridge? Add “${n}”`,placedIn:c=>`It's on the ${c} shelf.`,wrongShelf:"Wrong shelf? Move it",askShelf:n=>`We don't recognize “${n}” — which shelf should it go on?`,moveShelf:n=>`Move “${n}” to which shelf?`,movedTo:(n,c)=>`Moved “${n}” to ${c}.`,
   addedSwap:(n,list)=>`Added “${n}” · you can swap it into: <b>${list}</b>`,added:n=>`Added “${n}” to the fridge.`,
   lineH:"Recipes on the line",lineP:"Drag sideways for more. Tap a card for the recipe. “Ready” means you have everything, “Need” shows what's missing, “Overnight” needs prep the night before.",
