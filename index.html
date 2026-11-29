@@ -2710,20 +2710,24 @@ addEventListener("scroll",()=>Thread.update(),{passive:true});
     layers.forEach(([e,k])=>{e.style.transform=y?`translateY(${(y*k).toFixed(1)}px)`:"";e.style.opacity=y?String(Math.max(0,1-y/(h*.85)).toFixed(3)):""})};
   addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(tick)},{passive:true});tick();
   new IntersectionObserver(es=>{const e=es[es.length-1];document.documentElement.classList.toggle("snap",e.isIntersecting&&e.intersectionRatio>.02)},{threshold:[0,.02,.04]}).observe($("#s-hero"));
-  /* late snap: once the hand is off and a downward scroll has come to rest, a section whose top is
-     already in the upper 30% of the screen lines up. Scrolling back up never snaps. */
-  {let down=false,hand=false,ly=scrollY,dir=0,t=0;
-  const arm=()=>{clearTimeout(t);t=setTimeout(rest,220)};
+  /* late snap: once the hand is off and a downward scroll has come to rest, a section that this
+     scroll brought into the upper 40% of the screen (or just past its top) lines up. Scrolling up never snaps.
+     A search box still focused but scrolled out of sight does not count as typing. */
+  {let down=false,hand=false,base=scrollY,ly=scrollY,dir=0,t=0; /* base: where the page last stood still; browsers may report the wheel after the scroll */
+  const arm=()=>{clearTimeout(t);t=setTimeout(rest,200)};
+  const typing=()=>{const a=document.activeElement;if(!a||!/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return false;const r=a.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight};
   const rest=()=>{if(down)return;
-    const was=hand;hand=false;
-    if(!was||dir<=0||document.querySelector("dialog[open]")||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||""))return;
+    const y0=base,d=scrollY-y0,was=hand;if(Math.abs(d)<2)return;
+    base=scrollY;hand=false;
+    if(!was||dir<0)return;
+    if(d<0||document.querySelector("dialog[open]")||typing())return;
     if(scrollY>=document.documentElement.scrollHeight-innerHeight-4)return;
     for(const id of ["#s-line","#s-draw","#s-receipt"]){const y=$(id).getBoundingClientRect().top;
-      if(y>2&&y<innerHeight*.3){scrollTo({top:scrollY+y,behavior:"smooth"});break}}};
-  addEventListener("wheel",()=>{hand=true;arm()},{passive:true});
+      if(Math.abs(y)>2&&y<innerHeight*.4&&y>-innerHeight*.2&&y0<scrollY+y-2){scrollTo({top:scrollY+y,behavior:"smooth"});break}}};
+  addEventListener("wheel",e=>{if(e.deltaY){hand=true;arm()}},{passive:true});
   addEventListener("touchstart",()=>{down=hand=true;clearTimeout(t)},{passive:true});
   for(const k of ["touchend","touchcancel"])addEventListener(k,e=>{down=e.touches.length>0;arm()},{passive:true});
-  addEventListener("scroll",()=>{const y=scrollY;if(y!==ly)dir=y-ly;ly=y;arm()},{passive:true})}
+  addEventListener("scroll",()=>{const s=scrollY-ly;if(Math.abs(s)>=1){dir=s;ly=scrollY}arm()},{passive:true})}
   /* sections ease in the first time they come into view */
   const items=[["#s-fridge .sec-lede",0],["#s-line .sec-lede",0],["#signs",1],["#s-line .filters",2],["#line-sub",3],["#s-draw .sec-lede",0],["#slip",1],["#s-receipt .sec-lede",0]];
   const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);setTimeout(()=>Thread.queue(),1100)}}),{rootMargin:"0px 0px -10% 0px"});
@@ -2894,7 +2898,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#itip").hidden&
 $("#itip-go").addEventListener("click",()=>{if(!installEvt)return;installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;drawMyTools();shutTip()})});
 $("#lang").addEventListener("click",()=>setTimeout(()=>{if(!$("#itip").hidden)drawTip()},0));
 /* a page left open (home-screen apps stay alive for days) moves to a new version by itself, but never while something is open or half-written */
-const BUILD="12f19e8e05";
+const BUILD="33c77c6a25";
 async function checkBuild(){
   if(document.hidden)return;
   try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.json()).build;
