@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>冰箱清库存事务所</title><meta name="description" content="报上冰箱里剩下的食材，所长帮你凑一顿。"></head><body><title>冰箱清库存事务所</title>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#FBF5EC"><link rel="icon" href="icons/favicon.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="清库存"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>冰箱清库存事务所</title><meta name="description" content="报上冰箱里剩下的食材，所长帮你凑一顿。"></head><body><title>冰箱清库存事务所</title>
 <style>
 @font-face{font-family:"Trypewriter";src:url(fonts/trypewriter.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"YouYouYiSong";src:url(fonts/youyouyisong.woff2) format("woff2");font-display:swap}
@@ -384,6 +384,8 @@ html.measuring .px,html.measuring .rv{transform:none!important}
 }
 .mytools{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px;padding:0 16px 40px;font-size:13px;color:var(--ink-2)}
 .mytools .linkb{cursor:pointer}
+.mytools .install{font-size:13px;padding:4px 14px}
+.mytools .ioshint{flex:1 1 100%;text-align:center;font-size:12px}
 /* draw */
 .draw{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,6vw,90px);align-items:center}
 .tube-btn{background:none;border:0;padding:0;position:relative}
@@ -2308,12 +2310,23 @@ function drawMyTools(){
   box.innerHTML=`<span>${EN()?`Your own recipes stay in this browser${n?` (${n})`:""}.`:`你收录的菜谱只存在这个浏览器里${n?`（${n} 道）`:""}。`}</span>
     <button type="button" class="linkb" data-my="export">${EN()?"Export":"导出备份"}</button>
     <label class="linkb">${EN()?"Import":"导入"}<input type="file" accept="application/json,.json" data-my="import" hidden></label>
-    ${h?`<button type="button" class="linkb" data-my="unhide">${EN()?`Restore ${h} hidden`:`恢复 ${h} 道删掉的菜谱`}</button>`:""}`;
+    ${h?`<button type="button" class="linkb" data-my="unhide">${EN()?`Restore ${h} hidden`:`恢复 ${h} 道删掉的菜谱`}</button>`:""}
+    ${isStandalone()?"":installEvt?`<button type="button" class="btn install" data-my="install">${EN()?"Install as an app":"安装到桌面"}</button>`
+      :isIOS?`<span class="ioshint">${EN()?"Safer as an app: in Safari tap Share → Add to Home Screen.":"装成 App 更稳妥：在 Safari 点「分享」→「添加到主屏幕」。"}${n?(EN()?" The app keeps its own storage, so export here first and import in the app.":"App 和 Safari 分开存储，记得先在这里导出，再到 App 里导入。"):""}</span>`:""}`;
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-my]");if(!b)return;
-  if(b.dataset.my==="export")exportMine();if(b.dataset.my==="unhide"){lsSet(HIDE_KEY,[]);compose()}});
+  if(b.dataset.my==="export")exportMine();
+  if(b.dataset.my==="install"&&installEvt){installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;drawMyTools()})}if(b.dataset.my==="unhide"){lsSet(HIDE_KEY,[]);compose()}});
 document.addEventListener("change",e=>{const i=e.target.closest('[data-my="import"]');if(i&&i.files[0]){importMine(i.files[0]);i.value=""}});
 $("#lang").addEventListener("click",()=>setTimeout(drawMyTools,0));
+/* app-like: installable, offline-capable, and ask the browser to keep this site's data */
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persisted().then(p=>{if(!p)navigator.storage.persist()}).catch(()=>{});
+let installEvt=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;drawMyTools()});
+addEventListener("appinstalled",()=>{installEvt=null;drawMyTools()});
+const isStandalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 compose();pullOfficial();
 setInterval(pullOfficial,3*60*1000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pullOfficial()});

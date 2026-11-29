@@ -1,0 +1,29 @@
+{
+ "name": "冰箱清库存事务所",
+ "short_name": "清库存",
+ "description": "报上冰箱里剩下的食材，所长帮你凑一顿。",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#FBF5EC",
+ "theme_color": "#FBF5EC",
+ "lang": "zh-CN",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
