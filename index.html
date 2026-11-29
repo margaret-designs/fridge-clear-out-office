@@ -486,9 +486,14 @@ form .row3>.field{min-width:0}form .row3 input{width:100%;min-width:0;box-sizing
 form label.checks{flex-wrap:nowrap;align-items:flex-start}form label.checks input{flex:none;margin-top:5px}
 .rope:has(.empty),#rope:has(.empty){scroll-snap-type:none}
 .stamps{flex-wrap:wrap;justify-content:flex-end}.stamp.year{border:2px solid var(--ink);font-size:13px;padding:2px 6px;transform:rotate(-4deg);white-space:nowrap}
+.pastebox{margin-top:14px;padding:2px 14px 12px;border:1.5px dashed var(--ink-2);border-radius:12px}
+.pastebox textarea{min-height:76px}.pb-foot{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:flex-end;margin-top:8px}.pb-foot p{flex:1 1 180px;margin:0;font-size:12px;line-height:1.55}.pb-foot .linkb{font-size:13px;cursor:pointer}.pb-foot [hidden]{display:none}
 .pubtick{display:flex;gap:10px;align-items:flex-start;margin-top:18px;padding:12px 14px;border:1.5px dashed var(--ink-2);border-radius:12px;cursor:pointer}
 .pubtick.done{cursor:default;border-style:solid}div.pubtick{cursor:default}.pubtick .linkb{font-size:13px;cursor:pointer;margin-top:4px}
 .pubtick input{margin-top:4px;flex:none}.pubtick b{font-weight:400;display:block;font-size:15px}.pubtick small{display:block;margin-top:4px;font-size:12px;line-height:1.55;color:var(--ink-2)}
+.itip{position:fixed;z-index:60;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));width:min(360px,calc(100vw - 32px));box-sizing:border-box;display:flex;gap:12px;align-items:flex-start;padding:16px 14px 16px 16px;background:var(--paper);border:2px solid var(--ink);border-radius:18px 24px 20px 22px/22px 18px 24px 20px;box-shadow:0 8px 28px rgba(40,20,14,.18)}
+.itip[hidden],.itip [hidden]{display:none}.itip img{flex:none;border-radius:11px}.itip>div{flex:1;min-width:0}.itip b{font-weight:400;font-size:16px}.itip p{margin:6px 0 0;font-size:13px;line-height:1.6}.itip .btn{margin-top:10px;font-size:13px;padding:4px 14px}.itip .x{flex:none;min-width:40px;min-height:40px;margin:-10px -8px 0 0}
+@media (max-width:640px){.itip{right:16px}}
 #dlg-pub p{margin:12px 0 0;line-height:1.65;font-size:14px}#dlg-pub #pub-ok{min-height:1.6em;margin-top:4px}
 #pub-text{width:100%;box-sizing:border-box;margin-top:12px;font:13px/1.6 var(--f-sans);background:none;color:inherit;border:1.5px solid var(--ink-2);border-radius:10px;padding:10px;resize:vertical}
 .pubfoot{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px}.pubfoot a{text-decoration:none}
@@ -1167,6 +1172,8 @@ form label.checks{flex-wrap:nowrap;align-items:flex-start}form label.checks inpu
 <dialog id="dlg-recipe" aria-labelledby="r-title"><div class="dlg" id="r-body"></div></dialog>
 <dialog id="dlg-add" aria-labelledby="a-title"><form class="dlg" id="add-form" method="dialog">
   <div class="dlg-h"><h2 id="a-title" data-i18n="aH">收录一道菜</h2><button class="x" type="button" data-close data-i18n-aria="close">×</button></div>
+  <div class="pastebox"><label class="field"><span data-i18n="pH"></span><textarea id="f-paste" rows="3" data-i18n-ph="pPh"></textarea></label>
+    <div class="pb-foot"><p id="p-out" role="status"></p><button class="linkb" type="button" id="p-undo" data-i18n="pUndo" hidden></button><button class="btn" type="button" id="p-go" data-i18n="pBtn"></button></div></div>
   <label class="field"><span data-i18n="aName">菜名</span><input type="text" id="f-title" maxlength="40" required></label>
   <label class="field"><span data-i18n="aSub">一句话</span><input type="text" id="f-sub" maxlength="60" data-i18n-ph="aSubPh"></label>
   <div class="field"><span data-i18n="aCuisine">菜系</span><div class="checks" id="f-cuisine"></div></div>
@@ -1181,7 +1188,7 @@ form label.checks{flex-wrap:nowrap;align-items:flex-start}form label.checks inpu
   <div class="field"><span data-i18n="aSeason"></span><div class="checks" id="f-season"></div></div>
   <div class="field"><span data-i18n="aFest"></span><div class="checks" id="f-fest"></div></div>
   <label class="field"><span data-i18n="aFestX"></span><input type="text" id="f-fest-extra" data-i18n-ph="aFestXPh"></label>
-  <label class="field"><span data-i18n="aNotes">小贴士</span><input type="text" id="f-notes" maxlength="80"></label>
+  <label class="field"><span data-i18n="aNotes">小贴士</span><input type="text" id="f-notes" maxlength="300"></label>
   <label class="pubtick"><input type="checkbox" id="f-pub"><span><b data-i18n="pubTick"></b><small data-i18n="pubTip"></small></span></label>
   <p class="err" id="f-err" role="alert"></p>
   <div class="dfoot"><span class="grow"></span><button class="btn" type="button" data-close data-i18n="aCancel">取消</button><button class="btn solid" type="submit" data-i18n="aSave">收进来</button></div>
@@ -1192,6 +1199,7 @@ form label.checks{flex-wrap:nowrap;align-items:flex-start}form label.checks inpu
   <textarea id="pub-text" readonly rows="9" aria-labelledby="pub-h"></textarea><p id="pub-ok" role="status"></p>
   <div class="pubfoot"><button class="btn" type="button" data-close data-i18n="pubNo"></button><button class="btn" type="button" id="pub-copy" data-i18n="pubCopy"></button><a class="btn solid" id="pub-go" target="_blank" rel="noopener" data-i18n="pubGo"></a></div>
 </div></dialog>
+<aside class="itip" id="itip" aria-labelledby="itip-h" hidden><img src="icons/icon-192.png?v=2" alt="" width="48" height="48"><div><b id="itip-h"></b><p id="itip-p"></p><p id="itip-x2"></p><button class="btn solid" type="button" id="itip-go"></button></div><button class="x" type="button" id="itip-c">×</button></aside>
 <div class="notice" id="notice" role="status" hidden></div>
 
 <script>
@@ -1338,6 +1346,130 @@ function scaleAmt(amt,f){
   return amt;
 }
 
+/* ---------- read a pasted recipe: plain rules, runs in the page, nothing is sent anywhere ---------- */
+const P_UNIT="千克|公斤|毫升|大勺|大匙|汤匙|汤勺|小勺|小匙|茶匙|茶勺|小段|小块|小把|kg|ml|mL|ML|克|斤|两|升|勺|匙|杯|碗|个|只|根|条|片|块|颗|粒|瓣|头|把|棵|株|枝|支|张|段|包|袋|盒|罐|瓶|份|朵|滴|节|枚|撮|寸|cm|g|G|L";
+const P_EN="tablespoons?|tbsps?|teaspoons?|tsps?|cups?|grams?|pounds?|lbs?|ounces?|oz|cloves?|slices?|pinch(?:es)?|cans?|pieces?|sticks?|bunch(?:es)?|heads?|stalks?|sprigs?";
+const P_DIG="\\d+(?:\\.\\d+)?(?:\\s*[-–—~～至到]\\s*\\d+(?:\\.\\d+)?)?", P_CN="[一二两三四五六七八九十半几]{1,2}";
+const P_QTY=`(?:约|大约)?(?:${P_DIG}\\s*(?:(?:${P_EN})\\b|${P_UNIT})?|${P_CN}\\s*(?:${P_UNIT}))`;
+const P_VAGUE="适量|少许|少量|若干|一点点?|一些|to taste|a pinch(?: of)?|as needed";
+const P_CNUM={一:1,二:2,两:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9,十:10};
+function tidyAmt(s){
+  s=s.trim().replace(/^(约|大约)\s*/,"");
+  if(/^(a pinch|pinch|少量|一点|一些)/i.test(s))return "少许";
+  if(/^(to taste|as needed|若干)/i.test(s))return "适量";
+  const m=s.match(new RegExp(`^(${P_DIG}|${P_CN})\\s*((?:${P_EN})\\b|${P_UNIT})?\\s*(.*)$`,"i"));if(!m)return s;
+  let n=m[1].replace(/\s*[-—~～至到]\s*/,"–"),u=m[2]||"",rest=m[3];
+  if(P_CNUM[n])n=String(P_CNUM[n]);
+  const mul=(k,to)=>{if(/^[\d.]+$/.test(n)){n=String(Math.round(+n*k));u=to}};
+  if(/^(克|g|grams?)$/i.test(u))u="g";else if(/^(毫升|ml)$/i.test(u))u="ml";
+  else if(/^(大匙|汤匙|汤勺|tablespoons?|tbsps?)$/i.test(u))u="大勺";
+  else if(/^(小匙|茶匙|茶勺|teaspoons?|tsps?)$/i.test(u))u="小勺";
+  else if(/^cups?$/i.test(u))u="杯";else if(/^cloves?$/i.test(u))u="瓣";else if(/^slices?$/i.test(u))u="片";
+  else if(/^(kg|千克|公斤)$/i.test(u))mul(1000,"g");else if(u==="斤")mul(500,"g");else if(u==="两"&&/^\d/.test(n))mul(50,"g");
+  else if(/^(pounds?|lbs?)$/i.test(u))mul(454,"g");else if(/^(ounces?|oz)$/i.test(u))mul(28,"g");
+  else if(/^pinch/i.test(u))return "少许";
+  return ((/^[半几十]/.test(n)&&!/^\d/.test(n)?n+u:`${n} ${u}`).trim()+(rest?" "+rest:"")).trim();
+}
+const pFrac=s=>s.replace(/(\d*)\s?([½¼¾⅓⅔])/g,(_,a,b)=>String((+a||0)+{"½":.5,"¼":.25,"¾":.75,"⅓":.33,"⅔":.67}[b]))
+  .replace(/(^|[^\d\/.])(?:(\d+)\s+)?(\d)\/(\d)(?![\d\/])/gm,(_,p,w,a,b)=>p+String(Math.round(((+w||0)+a/b)*100)/100));
+/* "鸡蛋2个" / "2个鸡蛋" / "pork belly 500 g" / "盐适量" → {name, amount} */
+function parseIng(line){
+  let s=pFrac(String(line).replace(/\s\|\s/g," ").trim().replace(/\s+/g," ")),optional=false,note="";
+  const opt=/[（(]?\s*(可选|可不放|可不加|选用|optional)\s*[）)]?\s*$/i;if(opt.test(s)&&s.replace(opt,"").trim()){optional=true;s=s.replace(opt,"").trim()}
+  const par=s.match(/^([^（(]+)[（(]([^）)]*)[）)]\s*(.*)$/);if(par){s=(par[1].trim()+" "+par[3]).trim();note=par[2].trim()}
+  let m,name=s,amount="";
+  const V=new RegExp(`^(.+?)[\\s:：.…·\\-]*(${P_VAGUE})$`,"i"),L0=new RegExp(`^(${P_VAGUE})\\s*(.+)$`,"i"),
+    L=new RegExp(`^(${P_QTY})\\s*(?:of\\s+|的)?(.+)$`,"i"),T=new RegExp(`^(.+?)[\\s:：…·]*(${P_QTY}(?=$|[\\s+＋、左右上下/]).*)$`,"i");
+  if((m=s.match(L))&&!/^[左右\s]*$/.test(m[2])&&/^(?![\d.])/.test(m[2])){amount=m[1];name=m[2]}
+  else if((m=s.match(T))){name=m[1];amount=m[2]}
+  else if((m=s.match(V))){name=m[1];amount=m[2]}
+  else if((m=s.match(L0))){amount=m[1];name=m[2]}
+  else if((m=s.match(/^([^:：]+)[:：]\s*(.+)$/))){name=m[1];amount=m[2]}
+  if(/^[\x00-\x7f]+$/.test(name)){const c=name.indexOf(",");if(c>0){note=name.slice(c+1).trim()+(note?", "+note:"");name=name.slice(0,c)}}
+  name=name.replace(/[\s:：,，、;；。.]+$/,"").trim();
+  const found=!!amount;amount=amount?tidyAmt(amount):"";
+  if(note)amount=amount?`${amount}（${note}）`:found?amount:`适量（${note}）`;
+  return {name,amount,optional,found};
+}
+const P_HEAD=[
+  ["ing",/^(?:所需|准备|主要|全部)?(?:食材|材料|用料|配料|主料|辅料|原料|调料|调味料|佐料|腌料|酱汁|酱料|料汁|调味汁)(?:准备|清单|用量|部分)?$|^ingredients?$|^for the .{2,30}$/i],
+  ["step",/^(?:具体|详细|制作|烹饪|操作)?(?:步骤|做法|方法|做法步骤|制作步骤|过程|流程|制作|作法)$|^(?:instructions?|directions?|method|steps?|preparation)$/i],
+  ["tip",/^(?:小?贴士|温馨提示|小提示|小窍门|小技巧|注意事项?|心得|备注|烹饪技巧|tips?|notes?)$/i]];
+function pHead(l){
+  const kind=s=>{s=s.replace(/[（(][^）)]*[）)]/g,"").replace(/[【】\[\]「」〔〕*#]/g,"").trim();const k=P_HEAD.find(x=>x[1].test(s));return k&&k[0]};
+  let m,k;
+  if((k=kind(l)))return {kind:k,rest:""};
+  if((m=l.match(/^([^:：]{1,40})[:：]\s*(.*)$/))&&(k=kind(m[1])))return {kind:k,rest:m[2].trim()};
+  if((m=l.match(/^[【\[「〔]([^】\]」〕]{1,20})[】\]」〕]\s*(.*)$/))&&(k=kind(m[1])))return {kind:k,rest:m[2].trim()};
+  return null;
+}
+const P_STEP=/^(?:第\s*[一二三四五六七八九十\d]+\s*步|(?:步骤|step)\s*[一二三四五六七八九十\d]+|\d{1,2}\s*[.、．）)](?!\d)|[（(]\d{1,2}[）)]|[①-⑳]|\d️?⃣|[一二三四五六七八九十]{1,2}、)\s*[:：.、]?\s*/i;
+function pMin(text,re){const m=text.match(re);if(!m)return null;let v=0;const s=m[1];const h=s.match(/([\d.]+|半|一|两)\s*(?:个?半?小时|hours?|hrs?)/i),n=s.match(/(\d+)\s*(?:分|min)/i);
+  if(h){v+=({半:.5,一:1,两:2}[h[1]]||+h[1]||0)*60;if(/个半小时/.test(s))v+=30}if(n)v+=+n[1];return v?Math.round(v):null}
+function parseRecipe(src){
+    let text=String(src).replace(/\r/g,"").replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/(\d)️?⃣/g,"\n$1. ")
+    
+    .replace(/https?:\/\/\S+/g,"").replace(/#[^#\s\[]+(?:\[话题\])?#?/g,"").replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}️‍⃣]/gu,"").replace(/[ \t 　]+/g," ");
+  text=text.replace(/([^\n])[ 。；;](?=(?:食材|材料|用料|配料|主料|辅料|调料|做法|步骤|小贴士|Ingredients|Instructions|Directions|Method|Steps)\s*[:：])/g,"$1\n");
+  /* every step run together on one line: break before 2. 3. … */
+  text=text.split("\n").map(l=>(l.match(/(?:^|[\s。；;！!])(?:\d{1,2}[.、．）)](?!\d)|[①-⑳])/g)||[]).length>=2?l.replace(/([\s。；;！!]|^|[:：])(?=(?:\d{1,2}[.、．）)](?!\d)|[①-⑳]))/g,"$1\n"):l).join("\n");
+  const lines=text.split("\n").map(l=>l.replace(/^[\s•·●○▪■◆▶►✓✔*\-–—~～|｜>]+/,"").trim()).filter(l=>l&&!/^[~`=_\-—.·\s]+$/.test(l)&&l!=="text");
+  const out={title:"",subtitle:"",ings:[],steps:[],notes:"",prep:null,cook:null,serv:null,overnight:false};
+  const T="((?:约|大约)?\\s*(?:[\\d.]+|半|一|两)\\s*(?:个?半?小时|hours?|hrs?|分钟?|min\\w*)(?:\\s*(?:and)?\\s*\\d+\\s*(?:分钟?|min\\w*))?)";
+  out.prep=pMin(text,new RegExp("(?:动手|准备时间|备菜时间|备料时间|准备|prep(?:aration)?(?: time)?)\\s*[:：]?\\s*"+T,"i"));
+  out.cook=pMin(text,new RegExp("(?:烹饪时间|烹饪|烹调时间|制作时间|cook(?:ing)?(?: time)?|bake time)\\s*[:：]?\\s*"+T,"i"));
+  const tot=pMin(text,new RegExp("(?:总时长|总时间|总用时|总耗时|用时|耗时|total(?: time)?)\\s*[:：]?\\s*"+T,"i"));
+  if(tot&&out.cook==null)out.cook=Math.max(0,tot-(out.prep==null?Math.min(10,tot):out.prep));if(tot&&out.prep==null)out.prep=Math.max(0,tot-out.cook);
+  const sv=text.match(/(\d+|[一二两三四五六])\s*(?:[-–~～]\s*\d+\s*)?人[份量食]/)||text.match(/(?:serves|servings?|yields?)\s*[:：]?\s*(\d+)/i);if(sv)out.serv=P_CNUM[sv[1]]||+sv[1];
+  out.overnight=/隔夜|过夜|提前一晚|前一天晚上|冷藏一晚|冷藏一夜|overnight|night before/i.test(text)&&!/不[用需]?(?:要)?(?:隔夜|过夜)|提前一晚：否/.test(text);
+  const META=/^(?:编号|来源|出处|作者|时间|份量|分量|难度|口味|工艺|菜系|季节|节日|提前一晚|总时长|总时间|用时|耗时|准备时间|备菜时间|烹饪时间|制作时间|prep|cook|total|serves|servings|yield|author|source|course|cuisine)[^:：]{0,12}[:：]|^\d+\s*人份/i;
+  const VERB=/[切炒煮煎炸蒸烤炖焖拌腌放加倒搅洗泡焯捞淋盛揉擀撒涂抹调混]|\b(add|cook|stir|heat|mix|bake|boil|fry|simmer|chop|preheat|whisk|pour)\b/i;
+  const heads=lines.map(pHead),has=k=>heads.some(h=>h&&h.kind===k),pre=[],tips=[];let mode="pre";
+  const looksIng=l=>l.length<=28&&!/[。！!？?]/.test(l)&&!P_STEP.test(l)&&parseIng(l).found;
+  const addIng=l=>{
+    if(/[:：]$/.test(l))return;
+    const sub=l.match(/^(?:[^:：\d]{1,8}(?:料|汁|部分|食材|面团|馅|酱))[:：]\s*(.+)$/);if(sub)l=sub[1];
+    l=l.replace(/^\d{1,2}[.、．）)](?!\d)\s*/,"").replace(/[。.]$/,"");
+    let parts=/[、；;，]/.test(l)&&!/^[\x00-\x7f]+$/.test(l)?l.split(/[、；;，](?![^（(]*[）)])/).map(x=>x.trim()).filter(Boolean):[l];
+    if(parts.length===1&&new RegExp(`^(?:[^\\x00-\\x7f]+ ?(?:${P_QTY}|${P_VAGUE}) ){1,}[^\\x00-\\x7f]+ ?(?:${P_QTY}|${P_VAGUE})$`).test(l))parts=l.match(new RegExp(`[^\\x00-\\x7f]+? ?(?:${P_QTY}|${P_VAGUE})(?= |$)`,"g"))||parts;
+    parts.forEach(p=>{
+      const last=out.ings[out.ings.length-1];
+      if(last&&!last.found&&new RegExp(`^(?:${P_QTY}|${P_VAGUE})$`,"i").test(p)){last.amount=tidyAmt(p);last.found=true;return}
+      const i=parseIng(p);if(i.name&&i.name.length<=40)out.ings.push(i)});
+  };
+  const steps=[];
+  lines.forEach((l,n)=>{
+    const h=heads[n];
+    if(h&&!(h.kind==="step"&&P_STEP.test(l)&&h.rest)){mode=h.kind;if(!h.rest)return;l=h.rest}
+    else if(META.test(l)&&mode!=="step"&&mode!=="tip")return;
+    const nm=l.match(/^(?:菜名|名称|title|name)[:：]\s*(.+)$/i);if(nm){out.title=nm[1];return}
+    const one=l.match(/^(?:一句话|简介)[:：]\s*(.+)$/);if(one){out.subtitle=one[1];return}
+    if(/^(?:出处|来源|source)[^:：]*[:：]/i.test(l)&&!/[:：]\s*\S/.test(l))return;
+    if(mode!=="tip"&&/^(?:第\s*[一二三四五六七八九十\d]+\s*步|(?:步骤|step)\s*[一二三四五六七八九十\d]+)/i.test(l))mode="step";
+    if(mode==="ing"&&!has("step")&&((P_STEP.test(l)&&l.length>10&&VERB.test(l))||(l.length>14&&/[。！]/.test(l)&&VERB.test(l))))mode="step";
+    if(mode==="pre"&&!has("step")&&P_STEP.test(l)&&VERB.test(l)&&!looksIng(l.replace(P_STEP,"")))mode="step";
+    if(mode==="pre"){
+      if(!has("ing")&&looksIng(l)&&(pre.length||out.title))addIng(l);
+      else if(!has("step")&&out.ings.length&&l.length>8&&VERB.test(l)){mode="step";steps.push(l)}
+      else pre.push(l)}
+    else if(mode==="ing")addIng(l);
+    else if(mode==="step")steps.push(l);
+    else tips.push(l.replace(P_STEP,""));
+  });
+  const numbered=steps.filter(s=>P_STEP.test(s)).length>=2;
+  steps.forEach(s=>{const is=P_STEP.test(s),c=s.replace(P_STEP,"").trim(),last=out.steps.length-1;
+    if(numbered&&!is&&last>=0)out.steps[last]=(out.steps[last]+(/[\x00-\x7f]$/.test(out.steps[last])&&out.steps[last]?" ":"")+c).trim();
+    else if(c||numbered)out.steps.push(c)});
+  out.steps=out.steps.filter(Boolean);
+  if(out.steps.length===1&&out.steps[0].length>40)out.steps=out.steps[0].replace(/([。！])/g,"$1\n").replace(/([.!])\s+(?=[A-Z])/g,"$1\n").split("\n").map(s=>s.trim()).filter(Boolean);
+  if(!out.title&&pre.length)out.title=pre.shift();
+  else if(out.title&&pre[0]===out.title)pre.shift();
+  out.title=out.title.replace(/^[《「【\[]|[》」】\]]$/g,"").replace(/^(.+?)的(?:家常)?做法.*$/,"$1").trim().slice(0,40);
+  if(!out.subtitle&&pre.length&&pre[0].length<=30)out.subtitle=pre[0].replace(/[。.]$/,"");
+  out.notes=tips.join(" ").slice(0,300);
+  return out;
+}
+
 /* ---------- language: 中文 / English ---------- */
 let LANG=lsGet("line.lang",(navigator.language||"zh").toLowerCase().startsWith("zh")?"zh":"en");
 const EN=()=>LANG==="en";
@@ -1376,6 +1508,8 @@ zh:{
   aSteps:"步骤",aStepsPh:"一行一步",aSeason:"适合的季节（用来做每日推荐）",aFest:"适合的节日",aFestX:"其他节日或节气",aFestXPh:"用逗号隔开，比如：立冬，生日",aNotes:"小贴士",
   pubTick:"也推荐给所长，申请收进官方菜谱",pubTip:"不勾就只存在你的浏览器里。勾了要用 GitHub 账号公开投稿，所长试过觉得好，就会出现在每个人的晾衣绳上。",
   pubIn:"已被收纳进官方菜谱",pubInS:"官方收录",pubSent:"投稿单打开过了，等所长点头。没提交成的话可以再投一次。",pubAgain:"再投一次",pubTip2:"要用 GitHub 账号公开投稿。所长点头后，就会出现在每个人的晾衣绳上，也会一直留在你的私人菜谱里。",
+  pH:"有现成的菜谱？全文贴在这里",pPh:"从小红书、下厨房、备忘录复制整段文字，粘贴后自动填好下面的表",pBtn:"自动识别",
+  pDone:(a,n,s)=>`认出了${[a?"菜名":"",n?`${n} 样食材`:"",s?`${s} 步`:""].filter(Boolean).join("、")}。`,pMiss:l=>`没认出${l.join("、")}，请手动补上。`,pCheck:"识别不一定全对，检查一下再收。",pNone:"没认出来，请在下面手动填写。",pEmpty:"先把菜谱全文贴进来。",pUndo:"撤销",pName:"菜名",pIng:"食材",pSteps:"步骤",
   allYear:"四季皆宜",
   pubH:"递给所长",pubP:t=>`「${t}」已经晾在你自己的绳上了。再去 GitHub 点一下绿色的提交按钮，就递到所长手里了。内容和你的 GitHub 用户名会公开，转载的菜谱请写上出处。`,
   pubLong:"这道菜写得比较长：先复制，到 GitHub 粘贴进正文再提交。",pubGo:"去 GitHub 投稿",pubCopy:"复制投稿内容",pubCopied:"复制好了",pubCopyFail:"没能复制，请在框里手动全选复制。",pubNo:"先不投了",
@@ -1418,6 +1552,8 @@ en:{
   aSteps:"Steps",aStepsPh:"One step per line",aSeason:"Seasons (used for daily picks)",aFest:"Festivals",aFestX:"Other festivals or solar terms",aFestXPh:"Comma-separated, e.g. birthday",aNotes:"Tip",
   pubTick:"Also suggest it for the official recipes",pubTip:"Unticked, it stays in this browser. Ticked, you submit it publicly with a GitHub account, and if the chief likes it, it goes on everyone's line.",
   pubIn:"Accepted into the official recipes",pubInS:"Official",pubSent:"You opened the submission form. Waiting for the chief. If it wasn't posted, you can submit again.",pubAgain:"Submit again",pubTip2:"You submit it publicly with a GitHub account. If the chief says yes, it goes on everyone's line and stays in your own recipes too.",
+  pH:"Already have the recipe? Paste it all here",pPh:"Copy the whole text from a site, note or message. Pasting fills in the form below.",pBtn:"Fill in the form",
+  pDone:(a,n,s)=>`Found ${[a?"the name":"",n?`${n} ingredients`:"",s?`${s} steps`:""].filter(Boolean).join(", ")}.`,pMiss:l=>`Couldn't find the ${l.join(" or ")}, so please add it.`,pCheck:"It may not be perfect, so check before saving.",pNone:"Couldn't read that one. Please fill in the form below.",pEmpty:"Paste the recipe text first.",pUndo:"Undo",pName:"name",pIng:"ingredients",pSteps:"steps",
   allYear:"All year",
   pubH:"Hand it to the chief",pubP:t=>`“${t}” is on your own line. To send it in, press the green submit button on GitHub. The recipe and your GitHub username will be public. If it came from someone else, please credit the source.`,
   pubLong:"This one is long: copy it first, then paste it into the description on GitHub.",pubGo:"Submit on GitHub",pubCopy:"Copy the recipe",pubCopied:"Copied",pubCopyFail:"Couldn't copy. Please select the text in the box and copy it.",pubNo:"Not now",
@@ -2112,13 +2248,34 @@ $("#receipt").addEventListener("click",e=>{
 function buildChecks(el,items,name){el.innerHTML=items.map(([v,l])=>`<label><input type="checkbox" name="${name}" value="${esc(v)}"> ${esc(l)}</label>`).join("")}
 function buildForm(){buildChecks($("#f-cuisine"),CUISINES.map(([k])=>[k,cuisineName(k)]),"cuisine");buildChecks($("#f-season"),SEASONS.map(([v])=>[v,seasonName(v)]),"season");buildChecks($("#f-fest"),FEST_OPTIONS.map(f=>[f,festName(f)]),"fest")}
 buildForm();
+/* paste a whole recipe: fill the fields that were recognised, leave the rest alone */
+let pUndoState=null;
+const P_FIELDS=["f-title","f-sub","f-ing","f-steps","f-notes","f-prep","f-cook","f-serv"];
+function fillFromPaste(){
+  const out=$("#p-out"),src=$("#f-paste").value.trim();$("#p-undo").hidden=true;
+  if(!src){out.textContent=t("pEmpty");return}
+  const p=parseRecipe(src);
+  if(!p.ings.length&&!p.steps.length){out.textContent=t("pNone");return}
+  pUndoState=[P_FIELDS.map(k=>$("#"+k).value),$("#f-night").checked];
+  const put=(k,v)=>{if(v!=null&&v!=="")$("#"+k).value=v};
+  put("f-title",p.title);put("f-sub",p.subtitle);put("f-notes",p.notes);put("f-prep",p.prep);put("f-cook",p.cook);put("f-serv",p.serv);
+  put("f-ing",p.ings.map(i=>[i.name,i.amount,i.optional?(EN()?"optional":"可选"):""].filter(Boolean).join(" ")).join("\n"));put("f-steps",p.steps.join("\n"));
+  if(p.overnight)$("#f-night").checked=true;
+  const miss=[[p.title,"pName"],[p.ings.length,"pIng"],[p.steps.length,"pSteps"]].filter(x=>!x[0]).map(x=>t(x[1]));
+  out.textContent=t("pDone",!!p.title,p.ings.length,p.steps.length)+(EN()?" ":"")+(miss.length?t("pMiss",miss):"")+(EN()&&miss.length?" ":"")+t("pCheck");
+  $("#p-undo").hidden=false;$("#f-err").textContent="";
+}
+$("#p-go").addEventListener("click",fillFromPaste);
+$("#f-paste").addEventListener("paste",()=>setTimeout(fillFromPaste,0));
+$("#p-undo").addEventListener("click",()=>{if(!pUndoState)return;P_FIELDS.forEach((k,i)=>{$("#"+k).value=pUndoState[0][i]});$("#f-night").checked=pUndoState[1];$("#p-undo").hidden=true;$("#p-out").textContent=""});
+$("#add-form").addEventListener("reset",()=>{$("#p-out").textContent="";$("#p-undo").hidden=true});
 function openAdd(){$("#f-err").textContent="";$("#dlg-add").showModal();$("#f-title").focus()}
 $("#open-add").addEventListener("click",openAdd);
 $("#dlg-add").addEventListener("click",e=>{if(e.target.closest("[data-close]"))$("#dlg-add").close()});
 $("#add-form").addEventListener("submit",async e=>{
   e.preventDefault();
   const title=$("#f-title").value.trim(),err=$("#f-err");
-  const ings=$("#f-ing").value.split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{let optional=false;if(/(\s|^)(可选|optional)$/i.test(l)){optional=true;l=l.replace(/\s*(可选|optional)$/i,"")}const m=l.match(/^(\S+)\s*(.*)$/);return {name:norm(m[1]),amount:m[2]||"适量",...(optional?{optional:true}:{})}});
+  const ings=$("#f-ing").value.split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{const i=parseIng(l);return {name:normQ(i.name||l),amount:i.amount||"适量",...(i.optional?{optional:true}:{})}});
   if(!title){err.textContent=t("eName");return}
   if(!ings.length){err.textContent=t("eIng");return}
   const vals=n=>$$(`#add-form input[name=${n}]:checked`).map(i=>i.value);
@@ -2355,7 +2512,7 @@ function pubText(r){
   if(r.overnight)L.push("提前一晚：是");
   if((r.seasons||[]).length)L.push(`季节：${r.seasons.join("、")}`);
   if((r.festivals||[]).length)L.push(`节日：${r.festivals.join("、")}`);
-  L.push("","食材：",...(r.ingredients||[]).map(i=>`- ${i.name} ${i.amount}${i.optional?" 可选":""}`),"","步骤：",...(r.steps||[]).map((s,i)=>`${i+1}. ${one(s)}`));
+  L.push("","食材：",...(r.ingredients||[]).map(i=>`- ${i.name} | ${i.amount}${i.optional?" 可选":""}`),"","步骤：",...(r.steps||[]).map((s,i)=>`${i+1}. ${one(s)}`));
   if(r.notes)L.push("",`小贴士：${r.notes}`);
   return "~~~~text\n"+L.join("\n").replace(/~{3,}/g,"~")+"\n~~~~\n\n出处 / Source：";
 }
@@ -2417,9 +2574,36 @@ if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWor
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persisted().then(p=>{if(!p)navigator.storage.persist()}).catch(()=>{});
 let installEvt=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;drawMyTools()});
-addEventListener("appinstalled",()=>{installEvt=null;drawMyTools()});
+addEventListener("appinstalled",()=>{installEvt=null;drawMyTools();hideTip()});
 const isStandalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+/* in a browser tab: after 20 s suggest the home screen once; closing it keeps it away for 7 days */
+const TIP_KEY="line.installTip",UA=navigator.userAgent,hideTip=()=>{$("#itip").hidden=true};
+function tipKind(){
+  if(/MicroMessenger|Weibo|QQ\/|xhsdiscover/i.test(UA))return "inapp";
+  if(isIOS)return "ios";if(installEvt)return "prompt";if(/Android/i.test(UA))return "android";
+  if(/Macintosh/.test(UA)&&/Safari\//.test(UA)&&!/Chrome|Chromium|Edg/.test(UA))return "mac";return ""}
+function drawTip(){const k=tipKind(),n=myList().length;if(!k)return false;
+  const how={inapp:EN()?"First open this page in your browser from the ⋯ menu, then add it to your home screen.":"先从右上角「⋯」选择在浏览器打开，再添加到主屏幕。",
+    ios:EN()?"Tap Share, then Add to Home Screen.":"点「分享」→「添加到主屏幕」。",prompt:"",
+    android:EN()?"Open the browser menu ⋮ and choose Add to Home screen.":"点浏览器菜单「⋮」→「添加到主屏幕」。",
+    mac:EN()?"In the menu bar choose File → Add to Dock.":"菜单栏「文件」→「添加到程序坞」。"}[k];
+  $("#itip-h").textContent=EN()?"Keep it on your home screen":"建议添加到主屏幕使用";
+  $("#itip-p").textContent=(EN()?"Browsers may clear your recipes along with their cache. The app is safer, and works offline. ":"浏览器清缓存时，可能把你收录的菜谱一起清掉。装到桌面更稳妥，没网也能打开。")+how;
+  $("#itip-x2").hidden=!(n&&(k==="ios"||k==="mac"||k==="inapp"));
+  $("#itip-x2").textContent=EN()?"The app keeps its own storage: Export at the bottom of this page first, then Import in the app.":"App 的存储是分开的：先在页面最下方「导出备份」，再到 App 里「导入」。";
+  const b=$("#itip-go");b.hidden=k!=="prompt";b.textContent=EN()?"Install":"安装到桌面";
+  $("#itip-c").setAttribute("aria-label",t("close"));return true}
+function showTip(){
+  if(isStandalone()||Date.now()-lsGet(TIP_KEY,0)<7*864e5)return;
+  if(document.hidden||document.querySelector("dialog[open]")){setTimeout(showTip,3000);return}
+  if(drawTip())$("#itip").hidden=false}
+setTimeout(showTip,20000);
+const shutTip=()=>{lsSet(TIP_KEY,Date.now());hideTip()};
+$("#itip-c").addEventListener("click",shutTip);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#itip").hidden&&!document.querySelector("dialog[open]"))shutTip()});
+$("#itip-go").addEventListener("click",()=>{if(!installEvt)return;installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;drawMyTools();shutTip()})});
+$("#lang").addEventListener("click",()=>setTimeout(()=>{if(!$("#itip").hidden)drawTip()},0));
 compose();pullOfficial();
 setInterval(pullOfficial,3*60*1000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pullOfficial()});

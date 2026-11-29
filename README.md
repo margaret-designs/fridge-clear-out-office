@@ -14,6 +14,8 @@
 2. 右边门上的调料默认家里有，没有的话点一下划掉（手机上在冰箱最下面几层）。
 3. 去菜谱晾衣绳上挑菜，加进今日菜单，小票会算出还要买什么。
 
+收录自己的菜谱时，可以把全文整段贴进去，菜名、食材、步骤会自动填好。识别只在你的浏览器里进行。
+
 烘焙类菜谱可以在详情里切换 °C / °F、克 / 杯。网站右上角可以切换中英文。
 
 ### 装成 App（推荐）
@@ -52,6 +54,8 @@ A recipe site that runs in your browser. Light up what you have, and it shows wh
 1. Light up what's in your fridge. Can't find something? Search for it and press Enter to add it.
 2. Condiments on the right door are assumed available; click one to cross it off if you're out. On phones they are the fridge's lowest shelves.
 3. Pick dishes from the clothesline and add them to today's menu. The receipt works out what you still need to buy.
+
+When adding your own recipe, paste the whole text and the name, ingredients and steps are filled in for you. This happens in your browser only.
 
 Baking recipes can switch between °C / °F and grams / cups. Switch languages at the top right of the site.
 
