@@ -4242,5 +4242,66 @@
   "festivals": [],
   "notes": "",
   "by": "christinahuang2025"
+ },
+ {
+  "id": "r-mx2fkl39",
+  "title": "烤牛肋排",
+  "subtitle": "",
+  "cuisine": [
+   "fusion"
+  ],
+  "prepMinutes": 200,
+  "cookMinutes": 200,
+  "servings": 2,
+  "ingredients": [
+   {
+    "name": "牛肋条",
+    "amount": "适量"
+   },
+   {
+    "name": "洋葱",
+    "amount": "适量"
+   },
+   {
+    "name": "盐",
+    "amount": "适量"
+   },
+   {
+    "name": "胡椒",
+    "amount": "适量"
+   },
+   {
+    "name": "生抽",
+    "amount": "适量"
+   },
+   {
+    "name": "蜂蜜",
+    "amount": "适量"
+   }
+  ],
+  "steps": [
+   "牛肋排泡两个小时换三次水",
+   "放入洋葱 盐 胡椒 酱油 蜂蜜 腌制2-3小时",
+   "在盆里加入一勺水按摩进去",
+   "放入烤盘用锡纸封上",
+   "320华氏度 烤3小时",
+   "打开锡纸 425华氏度 烤20分钟"
+  ],
+  "seasons": [
+   "spring",
+   "summer",
+   "autumn",
+   "winter"
+  ],
+  "festivals": [
+   "春节",
+   "七夕",
+   "冬至",
+   "感恩节",
+   "圣诞节",
+   "立秋"
+  ],
+  "notes": "需要锡纸",
+  "by": "margaret-designs"
  }
 ]
