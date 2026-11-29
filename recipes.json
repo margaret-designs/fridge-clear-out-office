@@ -4034,5 +4034,69 @@
   "title": "咸蛋黄虾仁粥",
   "title_en": "Salted Yolk & Shrimp Congee",
   "id": "yolk-shrimp-congee"
+ },
+ {
+  "id": "r-mx1az6sd",
+  "title": "可乐鸡翅",
+  "subtitle": "",
+  "cuisine": [
+   "asian"
+  ],
+  "prepMinutes": 20,
+  "cookMinutes": 20,
+  "servings": 2,
+  "ingredients": [
+   {
+    "name": "鸡翅",
+    "amount": "500g"
+   },
+   {
+    "name": "可乐一罐",
+    "amount": "适量"
+   },
+   {
+    "name": "姜",
+    "amount": "适量"
+   },
+   {
+    "name": "葱",
+    "amount": "适量"
+   },
+   {
+    "name": "生抽",
+    "amount": "适量"
+   },
+   {
+    "name": "老抽",
+    "amount": "适量"
+   },
+   {
+    "name": "料酒",
+    "amount": "适量"
+   },
+   {
+    "name": "大料",
+    "amount": "适量"
+   }
+  ],
+  "steps": [
+   "鸡翅冷水葱姜料酒焯水",
+   "洗净改花刀",
+   "热油下锅煎至金黄",
+   "倒入可乐",
+   "倒入生抽老抽",
+   "放入大料",
+   "盖盖焖煮15分钟",
+   "开盖收汁"
+  ],
+  "seasons": [
+   "spring",
+   "summer",
+   "autumn",
+   "winter"
+  ],
+  "festivals": [],
+  "notes": "收汁一定要看着锅 - 别问我为什么知道",
+  "by": "margaret-designs"
  }
 ]
