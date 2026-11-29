@@ -334,7 +334,7 @@ html[lang="en"] .q-seal .qs-en{display:block;width:100%;height:100%}
   .rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
 }
 html.no-tr *,html.no-tr *::before,html.no-tr *::after{transition:none!important}
-html.measuring .px,html.measuring .rv{transform:none!important}
+html.measuring .px,html.measuring .rv,html.measuring #tube svg{transform:none!important;animation:none!important}
 .chip.more[hidden]{display:none!important}
 .door-row:not(.open) .chip.fold{display:none}
 .dg-seal{--d:clamp(20px,calc(var(--door-w,300px)*.085),27px);display:inline-grid;place-items:center;flex:none;width:var(--d);height:var(--d);border-radius:50%;background:var(--ink);color:var(--on-ink);
@@ -396,6 +396,7 @@ html.measuring .px,html.measuring .rv{transform:none!important}
 .tube-btn .bgf{fill:var(--bg)}
 .tube-btn.shake svg{animation:shake .7s ease-in-out}
 @keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-9deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(4deg)}}
+.tube-box{display:grid;justify-items:center}.shk{margin:8px 0 0;font-size:13px;color:var(--ink-2);text-align:center}.shk[hidden]{display:none}.shk .linkb{padding:8px 6px;font-size:13px}
 .tube-btn .cap{font-family:var(--f-hand);font-size:24px;display:block;text-align:center;margin-top:6px}
 .slip-out{min-height:230px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .slip-out .q{font-family:var(--f-hand);font-size:24px}
@@ -1046,7 +1047,7 @@ dialog.small{width:min(440px,calc(100vw - 24px))}dialog.small h2{font-size:26px}
 </svg></div>
     <div class="sec-h"><h2 id="h-draw"><i>03</i><span data-i18n="drawH">不知道吃什么？</span></h2><p class="sec-lede"><i class="sec-n">03</i><span data-i18n="drawP"></span></p></div>
     <div class="draw">
-      <button class="tube-btn" type="button" id="tube" data-i18n-aria="tubeAria">
+      <div class="tube-box"><button class="tube-btn" type="button" id="tube" data-i18n-aria="tubeAria">
         <svg class="tube-art" viewBox="0 0 220 360" aria-hidden="true" >
   <g id="fill">
     <path d="M42 142 C42 126 172 126 177 144 L171 307 Q169 330 111 332 Q58 333 49 309 Z" class="bgf"/>
@@ -1085,7 +1086,7 @@ dialog.small{width:min(440px,calc(100vw - 24px))}dialog.small h2{font-size:26px}
   </g>
 </svg>
         <span class="cap" data-i18n="shake">摇一摇</span>
-      </button>
+      </button><p class="shk" id="shk" hidden></p></div>
       <div class="slip-out" id="slip" aria-live="polite">
         <span class="q" data-i18n="drawQ">今天就交给签筒吧。</span>
         <label class="opt"><input type="checkbox" id="draw-fridge"> <span data-i18n="drawOpt">只抽冰箱里够做的</span></label>
@@ -1653,7 +1654,7 @@ zh:{
   ingH:"食材",serv:"份量",people:"人",stepsH:"步骤",noSteps:"还没有写步骤",stHave:"有",stSwap:"换",stDefault:"默认有",stOpt:"可选",stMiss:"缺",
   stillMiss:l=>`还缺：${l}`,del:"删除",cookedBtn:"今天做了这道",planAdd:"加入今日菜单",planIn:"✓ 已在今日菜单",
   nPlanAdd:t=>`「${t}」放进今日菜单了`,nPlanRm:t=>`从今日菜单拿掉了「${t}」`,nCooked:"记下了，最近几天会少推荐这道",delAsk:t=>`删除「${t}」？删除后找不回来。`,nDel:"删掉了",
-  drawH:"不知道吃什么？",drawP:"世纪难题：今天吃什么？",shake:"摇一摇",drawQ:"今天就交给签筒吧。",drawOpt:"只抽冰箱里够做的",tubeAria:"摇签筒抽一道菜",
+  drawH:"不知道吃什么？",drawP:"世纪难题：今天吃什么？",shake:"摇一摇",shkAsk:"点这里，用手机摇",shkOn:"拿起手机摇一摇，也能抽",shkNo:"没有允许，点签筒也能抽",drawQ:"今天就交给签筒吧。",drawOpt:"只抽冰箱里够做的",tubeAria:"摇签筒抽一道菜",
   drawNone:"冰箱里的东西还凑不齐一道菜。",drawNoneTip:"取消「只抽冰箱里够做的」，或者先去冰箱多点几样。",drawSays:"签上写着：",
   drawAllHave:"冰箱里都够",drawMiss:l=>`还缺 ${l}`,drawPick:"就它了，加入今日菜单",drawView:"看做法",drawAgain:"再摇一次",
   rcH:"结账小票",rcP:"今日菜单里的菜，算好还要买什么。默认家里有的调料单独列出来，没有了就点「没了」。",
@@ -1705,7 +1706,7 @@ en:{
   ingH:"Ingredients",serv:"Serves",people:"",stepsH:"Steps",noSteps:"No steps written yet",stHave:"have",stSwap:"swap",stDefault:"assumed",stOpt:"optional",stMiss:"need",
   stillMiss:l=>`Still need: ${l}`,del:"Delete",cookedBtn:"I cooked this today",planAdd:"Add to today's menu",planIn:"✓ On today's menu",
   nPlanAdd:t=>`Added “${t}” to today's menu`,nPlanRm:t=>`Removed “${t}” from today's menu`,nCooked:"Noted — it'll come up less for a few days",delAsk:t=>`Delete “${t}”? This can't be undone.`,nDel:"Deleted",
-  drawH:"Can't decide?",drawP:"The eternal question: what's for dinner?",shake:"Shake",drawQ:"Let the sticks decide today.",drawOpt:"Only what I can make now",tubeAria:"Shake the tube to draw a recipe",
+  drawH:"Can't decide?",drawP:"The eternal question: what's for dinner?",shake:"Shake",shkAsk:"Shake with your phone",shkOn:"Or shake your phone",shkNo:"Not allowed. Tap the tube instead",drawQ:"Let the sticks decide today.",drawOpt:"Only what I can make now",tubeAria:"Shake the tube to draw a recipe",
   drawNone:"There isn't quite enough in the fridge for a full dish.",drawNoneTip:"Untick “Only what I can make now”, or tap a few more things in the fridge.",drawSays:"The stick says:",
   drawAllHave:"you have everything",drawMiss:l=>`still need ${l}`,drawPick:"That's the one — add it",drawView:"See recipe",drawAgain:"Shake again",
   rcH:"The receipt",rcP:"What to buy for today's menu. Condiments you probably have are listed separately — tap “Out” if you don't.",
@@ -2410,6 +2411,38 @@ $("#tube").addEventListener("click",()=>{
   const x=pool[Math.floor(Math.random()*pool.length)];lastDrawn=x&&x.r.id;
   setTimeout(()=>showSlip(x),650);
 });
+/* on a phone the tube can be shaken for real. Android just sends the motion; an iPhone wants one tap of consent first */
+const Shake={on:false,can:false,px:null,hits:[],quiet:0,vis:false,
+  ui(ask){const e=$("#shk");e.hidden=false;e.innerHTML=ask===true?`<button class="linkb" type="button">${t("shkAsk")}</button>`:esc(t(ask==="no"?"shkNo":"shkOn"));e.dataset.st=ask===true?"ask":ask||"on"},
+  redraw(){const s=$("#shk").dataset.st;if(s)this.ui(s==="ask"?true:s==="no"?"no":undefined)},
+  listen(){if(this.on)return;this.on=true;addEventListener("devicemotion",e=>this.move(e))},
+  move(e){
+    const g=e.accelerationIncludingGravity;if(!g||g.x==null)return;
+    if(!this.can){this.can=true;this.ui()}
+    /* slow average = gravity; what is left over is the hand */
+    const v=[g.x,g.y,g.z],p=this.px||v;this.px=p.map((x,i)=>x*.88+v[i]*.12);
+    if(!this.vis||document.hidden||document.querySelector("dialog[open]")){this.hits=[];return}
+    const now=Date.now(),d=[g.x-p[0],g.y-p[1],g.z-p[2]],k=Math.abs(d[0])>Math.abs(d[1])?(Math.abs(d[0])>Math.abs(d[2])?0:2):Math.abs(d[1])>Math.abs(d[2])?1:2,m=Math.hypot(...d);
+    /* a shake: at least three hard jolts going back and forth within a second */
+    if(m<10||now<this.quiet)return;
+    const s=k*2+(d[k]>0?1:0),L=this.hits[this.hits.length-1];
+    this.hits=this.hits.filter(h=>now-h[0]<1000);
+    if(!L||L[1]!==s)this.hits.push([now,s]);
+    if(this.hits.length>=3){this.hits=[];this.quiet=now+1800;try{navigator.vibrate&&navigator.vibrate([40,60,40])}catch(_){}$("#tube").click()}
+  },
+  init(){
+    if(typeof DeviceMotionEvent==="undefined"||!matchMedia("(pointer:coarse)").matches)return;
+    new IntersectionObserver(es=>{this.vis=es[es.length-1].isIntersecting;this.px=null;this.hits=[];
+      /* iPhones answer a shake with an "undo typing" box while a text field has focus */
+      const a=document.activeElement;if(this.vis&&a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&!a.closest("dialog")&&!$("#s-draw").contains(a))a.blur()},{threshold:.4}).observe($("#tube"));
+    const req=DeviceMotionEvent.requestPermission;
+    if(typeof req!=="function"){this.listen();return}
+    const ok=r=>{if(r==="granted"){this.listen();this.can=true;this.ui()}else this.ui("no")};
+    /* already allowed in this visit: no need to ask again */
+    Promise.resolve().then(()=>DeviceMotionEvent.requestPermission()).then(r=>r==="granted"?ok(r):this.ui(true)).catch(()=>this.ui(true));
+    $("#shk").addEventListener("click",e=>{if(e.target.closest("button"))DeviceMotionEvent.requestPermission().then(ok).catch(()=>this.ui("no"))});
+  }};
+Shake.init();
 function showSlip(x){
   const s=$("#slip");
   if(!x){s.innerHTML=`<span class="q">${t("drawNone")}</span><span class="meta">${t("drawNoneTip")}</span>${optHtml()}`;bindOpt();return}
@@ -2791,7 +2824,7 @@ function changed(){updateFridgeClear();Thread.beads&&setTimeout(()=>Thread.updat
 }
 function renderAll(){applyStatic();Hero.build();Hero.start();renderFridge();changed()}
 const fmtM=m=>EN()?`${+m||0} min`:fmtMin(m);
-$("#lang").addEventListener("click",()=>{LANG=EN()?"zh":"en";lsSet("line.lang",LANG);if(S.mode_store==="offline"&&!$("#notice").hidden)$("#notice").textContent=t(store.db?"offline2":"offline");buildForm();window.showTime&&window.showTime();renderAll();if($("#dlg-recipe").open){const r=S.recipes.find(x=>x.id===detailId);r&&drawRecipe(r)}});
+$("#lang").addEventListener("click",()=>{LANG=EN()?"zh":"en";lsSet("line.lang",LANG);if(S.mode_store==="offline"&&!$("#notice").hidden)$("#notice").textContent=t(store.db?"offline2":"offline");buildForm();Shake.redraw();window.showTime&&window.showTime();renderAll();if($("#dlg-recipe").open){const r=S.recipes.find(x=>x.id===detailId);r&&drawRecipe(r)}});
 
 /* the page runs in a sandbox where confirm() is blocked, so risky buttons ask for a second tap instead */
 function tapTwice(btn,label){
@@ -2941,7 +2974,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#itip").hidden&
 $("#itip-go").addEventListener("click",()=>{if(!installEvt)return;installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;drawMyTools();shutTip()})});
 $("#lang").addEventListener("click",()=>setTimeout(()=>{if(!$("#itip").hidden)drawTip()},0));
 /* a page left open (home-screen apps stay alive for days) moves to a new version by itself, but never while something is open or half-written */
-const BUILD="0fa0090cde";
+const BUILD="60b80dd24d";
 async function checkBuild(){
   if(document.hidden)return;
   try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.json()).build;
