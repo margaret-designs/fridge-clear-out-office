@@ -4337,5 +4337,81 @@
   "festivals": [],
   "notes": "",
   "by": "christinahuang2025"
+ },
+ {
+  "id": "r-mx3og2bb",
+  "title": "皮蛋麻酱拌面",
+  "subtitle": "",
+  "cuisine": [],
+  "prepMinutes": 25,
+  "cookMinutes": 10,
+  "servings": 1,
+  "ingredients": [
+   {
+    "name": "面条",
+    "amount": "适量"
+   },
+   {
+    "name": "皮蛋",
+    "amount": "2 颗"
+   },
+   {
+    "name": "蒜末",
+    "amount": "适量"
+   },
+   {
+    "name": "葱花",
+    "amount": "适量"
+   },
+   {
+    "name": "小米辣",
+    "amount": "适量"
+   },
+   {
+    "name": "芝麻",
+    "amount": "适量"
+   },
+   {
+    "name": "辣椒粉 各",
+    "amount": "适量"
+   },
+   {
+    "name": "香菜",
+    "amount": "少许（不喜欢可以不放）"
+   },
+   {
+    "name": "生抽",
+    "amount": "2 勺"
+   },
+   {
+    "name": "陈醋",
+    "amount": "2 勺"
+   },
+   {
+    "name": "麻酱",
+    "amount": "1 大勺"
+   },
+   {
+    "name": "热油",
+    "amount": "适量"
+   }
+  ],
+  "steps": [
+   "水开放入面条，煮6-7分钟，捞出过一下凉水",
+   "皮蛋一颗压成泥，另一颗切小块",
+   "碗中放入皮蛋泥、皮蛋块、蒜末、葱花、小米辣、芝麻、辣椒粉，用热油泼香",
+   "加入生抽、陈醋、麻酱，搅拌均匀，皮蛋酱就做好了",
+   "面条沥干水分放入碗中，淋上调好的皮蛋酱，撒上香菜",
+   "趁热拌匀，每根面条都裹满酱汁，咸香浓郁皮蛋爱好者一定要试试，太好吃啦～..."
+  ],
+  "seasons": [
+   "spring",
+   "summer",
+   "autumn",
+   "winter"
+  ],
+  "festivals": [],
+  "notes": "",
+  "by": "margaret-designs"
  }
 ]
