@@ -1251,7 +1251,9 @@ const SEASONS = [["spring","春"],["summer","夏"],["autumn","秋"],["winter","�
 const SEASON_LABEL = Object.fromEntries(SEASONS);
 const FEST_OPTIONS = ["春节","元宵","清明","端午","七夕","中秋","重阳","腊八","冬至","感恩节","圣诞节"];
 const STAPLES = new Set(["盐","糖","食用油","橄榄油","生抽","老抽","料酒","醋","黑胡椒","白胡椒","淀粉","香油","蚝油"]);
-const ALIASES = {"西红柿":"番茄","鸡子":"鸡蛋","芫荽":"香菜","马铃薯":"土豆","洋芋":"土豆","青葱":"葱","小葱":"葱","大葱":"葱","蒜":"大蒜","蒜头":"大蒜","生姜":"姜","酱油":"生抽","大料":"八角","大枣":"红枣","无糖可可粉":"可可粉","纯可可粉":"可可粉","白砂糖":"糖","白糖":"糖","砂糖":"糖","细砂糖":"糖","油":"食用油","芝士":"马苏里拉芝士","奶油":"淡奶油","巧克力":"黑巧克力","面粉":"低筋面粉"};
+const ALIASES = {"西红柿":"番茄","鸡子":"鸡蛋","芫荽":"香菜","马铃薯":"土豆","洋芋":"土豆","青葱":"葱","小葱":"葱","大葱":"葱","蒜":"大蒜","蒜头":"大蒜","生姜":"姜","酱油":"生抽","大料":"八角","大枣":"红枣","无糖可可粉":"可可粉","纯可可粉":"可可粉","白砂糖":"糖","白糖":"糖","砂糖":"糖","细砂糖":"糖","油":"食用油","芝士":"马苏里拉芝士","奶油":"淡奶油","巧克力":"黑巧克力","面粉":"低筋面粉",
+  "蒜末":"大蒜","蒜蓉":"大蒜","蒜泥":"大蒜","蒜片":"大蒜","蒜瓣":"大蒜","整头大蒜":"大蒜","葱花":"葱","葱末":"葱","葱段":"葱","葱丝":"葱","葱白":"葱","姜末":"姜","姜片":"姜","姜丝":"姜","姜蓉":"姜",
+  "热油":"食用油","豆油":"食用油","陈醋":"醋","香醋":"醋","米醋":"醋","黑胡椒粉":"黑胡椒","黑胡椒碎":"黑胡椒","胡椒":"黑胡椒","胡椒粉":"黑胡椒","白胡椒粉":"白胡椒","麻酱":"芝麻酱","花雕酒":"料酒","肉末":"猪肉末","猪肉馅":"猪肉末","牛肉馅":"牛肉末"};
 const CATS = [
   ["蔬果",["番茄","白萝卜","西兰花","春笋","青椒","南瓜","洋葱","土豆","牛油果","柠檬","青柠","芒果","西柚","草菇","白菜","红枣","桂圆","香蕉","卷心菜","胡萝卜","红薯","芋头","玉米","豆角","芹菜","金针菇","木耳","草莓","樱桃萝卜","干巴菌","羊肚菌"]],
   ["香料",["葱","姜","大蒜","辣椒粉","花椒","八角","干桂花","肉桂","草果","干辣椒","五香粉","十三香","桂皮","香叶","芝麻","红葱头"]],
@@ -1341,7 +1343,7 @@ S.cando = false;
 /* plain water in any form: everyone has it, so it is never on a shelf, missing, or on the receipt (苏打水, 糖水 … are not plain) */
 const isWater = n=>/^(?:清|冷|热|温|开|凉|沸|滚|冰|白|净|饮用|纯净|矿泉|自来|常温|温热|烧开的|适量)*水$|^(?:(?:hot|cold|warm|boiling|ice|iced|lukewarm|tap|filtered)[ -])*water$/i.test(String(n).trim());
 /* section titles that a pasted recipe can leave among the ingredients */
-const notIng = n=>/^(?:预处理|前处理|处理|准备|准备工作|提前准备|备料|备菜|烤箱|烤炉|空气炸锅|预热|上下火|上火|下火|温度|时间|烘烤|步骤|做法|方法|食材|材料|用料|配料|调料|叠层|组装|蒸煮|烘烤|保存|储存|避坑|注意|小贴士)[:：]?$/.test(String(n).trim());
+const notIng = n=>/^(?:预处理|前处理|处理|准备|准备工作|提前准备|备料|备菜|烤箱|烤炉|空气炸锅|预热|上下火|上火|下火|温度|时间|烘烤|步骤|做法|方法|食材|材料|用料|配料|调料|叠层|组装|蒸煮|和面|揉面|醒面|发面|饧面|调馅|拌馅|炒馅|包制|整形|蒸制|烤制|炸制|炒制|煮制|烘烤|保存|储存|避坑|注意|小贴士)[:：]?$/.test(String(n).trim());
 /* "糖粉/白砂糖" or "黄油或植物油" in an ingredient name means one with a stand-in */
 const splitAlt = i=>{const p=String(i.name||"").split(/\s*[\/／]\s*|或者|或/).map(s=>s.trim()).filter(Boolean);
   return p.length>1&&p.every(s=>s.length<=12)?{...i,name:p[0],alt:[...new Set([...(i.alt||[]),...p.slice(1).map(norm)])]}:i};
@@ -1378,6 +1380,7 @@ function analyze(r){
     const n=norm(i.name);
     if(i.optional) continue;
     if(isAssumed(n)||(STAPLES.has(n)&&S.fridge.has(n)&&S.staples&&!S.noStaple.has(n))) continue;
+    if(req.includes(n)) continue;
     req.push(n);
     if(S.fridge.has(n)){have.push(n);continue}
     const s=swapFor(n,i);
@@ -1446,9 +1449,11 @@ const pFrac=s=>s.replace(/(\d*)\s?([½¼¾⅓⅔])/g,(_,a,b)=>String((+a||0)+{"�
 function parseIng(line){
   line=String(line).replace(/([零〇一二两三四五六七八九]*[十百][零〇一二三四五六七八九十]*)(?=\s*(?:克|毫升|千克|公斤|斤|升|g|ml|kg|个|只|根|片|颗|粒|块|条|枚|瓣)(?![a-z]))/gi,m=>cnVal(m)||m);
   let s=pFrac(String(line).replace(/\s\|\s/g," ").trim().replace(/\s+/g," ")),optional=false,note="";
+  const lead=s.match(/^[（(]?\s*(?:可选|选用)\s*[）)]?\s*[:：]?\s*(?=[一-鿿])/);if(lead&&s.length>lead[0].length&&!/^可选(?:用|择)/.test(s)){optional=true;s=s.slice(lead[0].length)}
   const opt=/[（(]?\s*(可选|可不放|可不加|选用|optional)\s*[）)]?\s*$/i;if(opt.test(s)&&s.replace(opt,"").trim()){optional=true;s=s.replace(opt,"").trim()}
   const par=s.match(/^([^（(]+)[（(]([^）)]*)[）)]\s*(.*)$/);if(par){s=(par[1].trim()+" "+par[3]).trim();note=par[2].trim()}
   let m,name=s,amount="";
+  if((m=s.match(CUT))){s=m[1];note=[m[2],note].filter(Boolean).join("，");name=s}
   const V=new RegExp(`^(.+?)[\\s:：.…·\\-]*(${P_VAGUE})$`,"i"),L0=new RegExp(`^(${P_VAGUE})\\s*(.+)$`,"i"),
     L=new RegExp(`^(${P_QTY})\\s*(?:of\\s+|的)?(.+)$`,"i"),T=new RegExp(`^(.+?)[\\s:：…·]*(${P_QTY}(?=$|[\\s+＋、左右上下/]).*)$`,"i");
   if((m=s.match(L))&&!/^[左右\s]*$/.test(m[2])&&/^(?![\d.])/.test(m[2])){amount=m[1];name=m[2]}
@@ -1465,7 +1470,7 @@ function parseIng(line){
 const P_HEAD=[
   ["ing",/^(?:所需|准备|主要|全部)?(?:食材|原材料|材料|用料|配料|主料|辅料|原料|调料|调味料|佐料|腌料|酱汁|酱料|料汁|调味汁)(?:准备|清单|用量|部分)?$|^ingredients?$|^for the .{2,30}$/i],
   ["step",/^(?:具体|详细|制作|烹饪|操作)?(?:步骤|做法|方法|做法步骤|制作步骤|预处理|前处理|准备工作|提前准备|过程|流程|制作|作法)$|^(?:instructions?|directions?|method|steps?|preparation)$/i],
-  ["tip",/^(?:小?贴士|温馨提示|小提示|小窍门|小技巧|注意事项?|心得|备注|避坑|避坑指南|保存|保存方法|储存|储存方法|烹饪技巧|tips?|notes?)$/i]];
+  ["tip",/^(?:小?贴士|温馨提示|小提示|小窍门|小技巧|注意事项?|心得|备注|避坑|避坑指南|关键|关键点|要点|重点|保存|保存方法|储存|储存方法|烹饪技巧|tips?|notes?)$/i]];
 function pHead(l){
   const kind=s=>{s=s.replace(/[（(][^）)]*[）)]/g,"").replace(/[【】\[\]「」〔〕*#]/g,"").trim();const k=P_HEAD.find(x=>x[1].test(s));return k&&k[0]};
   let m,k;
@@ -1566,6 +1571,25 @@ function estimateTime(steps,ings){
   const n=(ings||[]).filter(i=>!isWater(i.name)&&!STAPLES.has(norm(i.name))).length,r5=v=>Math.round(v/5)*5;
   return {prep:Math.max(5,r5(4+n*.9+prep*.85+wait)),cook:cook?Math.max(5,r5(cook)):0,long};
 }
+/* is this bit of text something to do, rather than something to eat? ("揉成光滑面团" yes; "揉好的面团", "拌饭酱", "泡打粉" no) */
+const ACT_TITLE=/^(?:(?:和|揉|醒|发|饧|擀|烫)面(?:团)?|(?:第?[一二]次|[一二]次|[一二])?(?:发酵|醒发|发)|静置|松弛|(?:调|拌|炒|制作?|做)(?:生|熟|肉|内)?馅料?|包制?|包馅|整形|塑形|成型|分割|排气|(?:蒸|烤|炸|炒|煮|炖|焯|腌|煎|烘|熬|卤|烙|焖)制|烘烤|烘焙|焯水|腌肉|焯烫|炖煮|蒸煮|组装|装盘|收汁|出锅|备菜|备料|切配|调汁|调酱|预处理|前处理|叠层|下锅|炼油|制作|开始制作)$/;
+const NOUN_TITLE=/^(?:(?:主|水油|油|汤种|中种|烫|半烫)?面团|面皮|饼皮|(?:生|熟|内|肉)?馅料?|内馅|夹心|汤底|锅底|蘸水|蘸料|浇头|装饰|表面装饰|顶料|其他|其它|配菜|可选|可选项)$/;
+const bare=s=>String(s).replace(/[（(][^）)]*[）)]/g,"").replace(/^[^\w一-鿿]+/,"").replace(/[\s:：。.]+$/,"").trim();
+function isAct(p){
+  const s=bare(p).replace(/\s+/g,"");
+  if(!/[一-鿿]/.test(s)||s.length<2)return false;
+  if(ACT_TITLE.test(s))return true;
+  const t=s.replace(/^[^，,；;]{1,5}[好过熟发开化]的/,"");
+  if(/(?:加入|倒入|放入|下入|淋上|淋入|撒上|撒入|刷上|铺上|揉成|搅成|拌成|捏成|压成|切成|打成|团成|搓成|做成|煎至|炒至|煮至|揉[面团]*至|烤至|蒸至|炖至|醒至|搅至|拌至|[煎炒煮揉烤蒸炖搅打熬]到|发至|烧开|备用|待用|盛出|捞出|出锅|放凉|晾凉|凉透|即可|搅匀|拌匀|抓匀|炒匀|搅拌均匀|混合均匀|揉匀|揉圆|炒香|爆香|炒散|翻炒|焯水|去腥|收汁|擀[开成薄圆]|卷起|包好|对折|下锅|上锅|入锅|分割|二次醒|等.{1,4}凉|关火|焖\d|[醒蒸煮烤炖焖腌泡]\d+(?:分|小时)|切碎.{1,2}拌|沉淀|(?:两|2)倍大)(?![好过后]?的)/.test(t))return true;
+  if(/^(?:先(?!锋)|再(?!制)|然后|最后|接着|将|把|另起|另[一外]?.?[切压放取加]|待.|等.|起锅|热锅|开锅|水开|[大中小文旺]火(?!锅|腿)|转[大中小]火|关火|开火|盖[上盖好锅]|锅[中里内烧放])/.test(t)&&t.length>2)return true;
+  if(/^[一-鿿]{1,5}[加放下](?:水|盐|糖|油|入|点|少许|适量|温|开水|热水|冷水|蛋液|酵母)/.test(t)&&!/^(?:不|无|未)/.test(t))return true;
+  if(/^(?:切|炒|煮|煎|炸|蒸|烤|炖|焖|拌|腌|加|放|倒|搅|洗|泡|焯|淋|揉|擀|撒|刷|涂|抹|调|卷|搓|捏|裹|剁|拍|撇|下|打发|打散|过筛|包)+(?:熟|透|好|匀|散|开|净|圆|平|薄|均匀)$/.test(t))return true;
+  return /^(?:卷|刷|撒|涂|抹|裹|包|擀|揉|搓)[^的]*(?:刷|撒|涂|抹|裹|擀|揉|搓|盘|压|包)[^的]+$/.test(t)&&t.length>=4;
+}
+/* a wait that is part of the method, not an oven setting */
+const isWait=s=>/^(?:盖盖|密封|室温|温暖处|冷藏)?(?:醒面?|静置|松弛|饧面?|沉淀|浸泡|腌制?|发面|醒发|发酵)(?:约|至少)?\s*\d/.test(bare(cnNum(s)))&&!/度|℃|°/.test(cnNum(s));
+/* "姜切丝" → 姜（切丝） */
+const CUT=/^([一-鿿]{1,5}?)((?:切|剁|拍|压|擦|撕|掰)成?(?:细|小|大|薄|厚|滚刀)?(?:丝|片|块|段|末|丁|条|粒|碎|蓉|泥|散|半))$/;
 function parseRecipe(src){
     let text=String(src).replace(/\r/g,"").replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/(\d)️?⃣/g,"\n$1. ")
     
@@ -1587,22 +1611,54 @@ function parseRecipe(src){
   const heads=lines.map(pHead),has=k=>heads.some(h=>h&&h.kind===k),pre=[],tips=[];let mode="pre";
   const sets=[];
   const looksIng=l=>!isSetting(l)&&l.length<=28&&!/[。！!？?]/.test(l)&&!P_STEP.test(l)&&parseIng(l).found;
+  const qty=p=>parseIng(p).found,split=l=>/[、；;，]/.test(l)&&!/^[\x00-\x7f]+$/.test(l)?l.split(/[、；;，](?![^（(]*[）)])/).map(x=>x.trim()).filter(Boolean):[l];
   const addIng=l=>{
-    if(/[:：]$/.test(l))return;
-    if(isSetting(l)){sets.push(l.replace(P_STEP,"").replace(/[。.]$/,""));return}
-    const sub=l.match(/^(?:[^:：\d]{1,8}(?:料|汁|部分|食材|面团|馅|酱))[:：]\s*(.+)$/);if(sub)l=sub[1];
+    l=l.replace(/^[^\w一-鿿（(【½¼¾⅓⅔①-⑳'"]+/,"");
+    if(/[:：]$/.test(l)||!l)return;
+    if(isSetting(l)&&!isWait(l)){sets.push(l.replace(P_STEP,"").replace(/[。.]$/,""));return}
+    let allOpt=false;
+    const lab=l.match(/^([^:：\d]{1,10})[:：]\s*(.+)$/);
+    if(lab){const b=bare(lab[1]);if(/^(?:可选|选用)/.test(b)){allOpt=true;l=lab[2]}else if(NOUN_TITLE.test(b)||ACT_TITLE.test(b)||/.(?:料|汁|部分|食材|面团|馅|酱)$/.test(b)&&(lab[2].length>8||/[、；;，\d]/.test(lab[2])||!new RegExp(`^(?:${P_QTY}|${P_VAGUE})`,"i").test(lab[2]))&&!new RegExp(`^(?:${P_QTY}|${P_VAGUE})$`,"i").test(lab[2]))l=lab[2]}
     l=l.replace(/^\d{1,2}[.、．）)](?!\d)\s*/,"").replace(/[。.]$/,"");
-    let parts=/[、；;，]/.test(l)&&!/^[\x00-\x7f]+$/.test(l)?l.split(/[、；;，](?![^（(]*[）)])/).map(x=>x.trim()).filter(Boolean):[l];
+    if(NOUN_TITLE.test(bare(l)))return;
+    let parts=split(l);
     if(parts.length===1&&new RegExp(`^(?:[^\\x00-\\x7f]+ ?(?:${P_QTY}|${P_VAGUE}) ){1,}[^\\x00-\\x7f]+ ?(?:${P_QTY}|${P_VAGUE})$`).test(l))parts=l.match(new RegExp(`[^\\x00-\\x7f]+? ?(?:${P_QTY}|${P_VAGUE})(?= |$)`,"g"))||parts;
+    /* （葱花70g+香油1大勺） and 粗辣面＋细辣面 are two things each */
+    parts=parts.flatMap(p=>{const q=p.replace(/^[（(]([^（）()]+)[）)]$/,"$1"),x=q.split(/\s*[+＋]\s*/);
+      return x.length>1&&x.every(y=>/^[一-鿿]{1,8}/.test(y)&&!new RegExp(`^(?:${P_QTY}|${P_VAGUE})`,"i").test(y)&&y.length<=14)?x:[q]});
+    /* 葱姜末各20g; 香菜、芝麻 各适量 */
+    const each=new RegExp(`^(.+?)\\s*各\\s*(${P_QTY}|${P_VAGUE})$`,"i"),m=parts.length&&parts[parts.length-1].match(each);
+    if(m)parts=parts.map(p=>{const k=p.match(each);return k?k[1]+" "+k[2]:qty(p)?p:p+" "+m[2]});
+    else parts=parts.map(p=>{const k=p.match(each);return k?k[1]+" "+k[2]:p});
+    parts=parts.flatMap(p=>{const k=p.match(/^([葱姜蒜]{2,3})([末丝片花]?)(\s.*|\d.*)?$/);return k?[...k[1]].map(c=>({葱:k[2]==="花"||k[2]==="末"?"葱花":"葱",姜:"姜"+(k[2]&&k[2]!=="花"?k[2]:""),蒜:k[2]&&k[2]!=="花"?"蒜"+k[2]:"大蒜"})[c]+(k[3]?" "+k[3].trim():"")):[p]});
+    const doing=[];
     parts.forEach(p=>{
+      const tail=p.match(new RegExp(`^([^\\d]{1,8}?\\s*${P_QTY})\\s*((?:搅|抓|拌|混|调|腌|打|切|泡)[^\\d]?.{1,14})$`));if(tail&&isAct(tail[2])){doing.length||(p=`${tail[1]}（${tail[2]}）`)}
       const last=out.ings[out.ings.length-1];
       if(last&&!last.found&&new RegExp(`^(?:${P_QTY}|${P_VAGUE})$`,"i").test(p)){last.amount=tidyAmt(p);last.found=true;return}
-      const i=parseIng(p);if(isSetting(p)){sets.push(p);return}if(i.name&&i.name.length<=40&&!notIng(i.name))out.ings.push(i)});
+      if(isWait(p)||!qty(p)&&isAct(p)){doing.push(p);return}
+      if(isSetting(p)){sets.push(p);return}
+      const i=parseIng(p);if(allOpt)i.optional=true;if(i.name&&i.name.length<=40&&!notIng(i.name))out.ings.push(i)});
+    if(doing.length)early.push(doing.join("，"));
+  };
+  /* a line among the ingredients that is really a step: "和面：面粉加水揉成团", "小火煎至两面金黄", "醒面30分钟" */
+  const early=[];
+  const stepLine=l=>{
+    if(new RegExp(`^\\s*${P_QTY}\\s*[\\u4e00-\\u9fff]`).test(l)&&!/[，。]/.test(l)&&!isWait(l))return false;
+    const x=l.replace(P_STEP,"").replace(/[。.！!]$/,""),lab=x.match(/^([^:：]{1,10})[:：]\s*(.+)$/),b=lab?bare(lab[1]):"",ps=split(lab?lab[2]:x);
+    if(ps.some(p=>qty(p)&&!isAct(p.replace(new RegExp(P_QTY,"gi"),""))))return false;
+    if(isSetting(x)&&!isWait(x)&&!/^(?:[大中小]火|水开|盖)/.test(bare(x)))return false;
+    if(lab&&new RegExp(`^(?:${P_QTY}|${P_VAGUE})$`,"i").test(lab[2]))return false;
+    return isWait(x)||(b&&ACT_TITLE.test(b))||ps.some(p=>isAct(p)||isWait(p));
   };
   const steps=[];
   lines.forEach((l,n)=>{
     const h=heads[n];
-    if(h&&!(h.kind==="step"&&P_STEP.test(l)&&h.rest)){mode=h.kind;if(!h.rest)return;l=h.rest}
+    if(h&&!(h.kind==="step"&&P_STEP.test(l)&&h.rest)){
+      /* 调料 / 酱料 in the middle of the method is a heading of the method unless a list of things follows */
+      const listy=s=>!!s&&!P_STEP.test(s)&&!stepLine(s)&&split(s).some(qty);
+      if(h.kind==="ing"&&mode==="step"&&steps.length&&!listy(h.rest||lines[n+1]||"")){steps.push(h.rest||/[:：]$/.test(l)||P_STEP.test(l)||P_STEP.test(lines[n+1]||"")?l:l+"：");return}
+      mode=h.kind;if(!h.rest)return;l=h.rest}
     else if(META.test(l)&&mode!=="step"&&mode!=="tip")return;
     const nm=l.match(/^(?:菜名|名称|title|name)[:：]\s*(.+)$/i);if(nm){out.title=nm[1];return}
     const one=l.match(/^(?:一句话|简介)[:：]\s*(.+)$/);if(one){out.subtitle=one[1];return}
@@ -1610,6 +1666,15 @@ function parseRecipe(src){
     if(mode!=="tip"&&/^(?:第\s*[一二三四五六七八九十\d]+\s*步|(?:步骤|step)\s*[一二三四五六七八九十\d]+)/i.test(l))mode="step";
     if(mode==="ing"&&!has("step")&&((P_STEP.test(l)&&l.length>10&&VERB.test(l))||(l.length>14&&/[。！]/.test(l)&&VERB.test(l))))mode="step";
     if(mode==="pre"&&!has("step")&&P_STEP.test(l)&&VERB.test(l)&&!looksIng(l.replace(P_STEP,"")))mode="step";
+    if(mode==="pre"&&out.ings.length&&stepLine(l))mode="ing";
+    if(mode==="ing"){
+      /* no heading for the method at all: after a list with amounts, a sentence without any is where it starts */
+      if(!has("step")&&!early.length&&out.ings.length>1&&!split(l).some(qty)&&!isSetting(l)&&VERB.test(l)&&!/[好过熟发]的/.test(l)&&
+        (/，/.test(l)&&l.length>=8||out.ings.length>2&&out.ings.every(i=>i.found)&&bare(l).length>=6&&!/、/.test(l))){early.push(l.replace(P_STEP,""));return}
+      const numbered=P_STEP.test(l)&&/[，。]/.test(l);
+      if(steps.length&&(stepLine(l)||numbered)){mode="step";steps.push(l);return}
+      if(!steps.length&&(stepLine(l)||(early.length&&!has("step")&&!looksIng(l)&&!isSetting(l)&&!split(l).some(qty)))){early.push(l.replace(P_STEP,"").replace(/^[^\w\u4e00-\u9fff（(【]+/,""));return}
+    }
     if(mode==="pre"){
       if(!has("ing")&&looksIng(l)&&(pre.length||out.title))addIng(l);
       else if(!has("step")&&out.ings.length&&l.length>8&&VERB.test(l)){mode="step";steps.push(l)}
@@ -1624,11 +1689,14 @@ function parseRecipe(src){
   let head="",fresh=false;
   steps.forEach((s,n)=>{const is=P_STEP.test(s),last=out.steps.length-1;let c=s.replace(P_STEP,"").trim();
     if(numbered&&isSub(s)&&steps[n+1]&&(last<0||END.test(out.steps[last])||P_STEP.test(steps[n+1])||(s.length<=10&&END.test(steps[n+1])))&&!/[\x00-\x7f]$/.test(s)){head=s.replace(/[:：]$/,"");fresh=true;return}
+    if(!is&&/[:：]$/.test(s)&&s.length<=20&&n<steps.length-1&&!numbered){head=s.replace(/[:：]$/,"");fresh=true;return}
     if(head){out.steps.push(`${head}：${c}`);head="";return}
     if(is)fresh=false;
     if(numbered&&!is&&last>=0&&!fresh)out.steps[last]=(out.steps[last]+(/[\x00-\x7f]$/.test(out.steps[last])&&out.steps[last]?" ":"")+c).trim();
     else if(c||numbered)out.steps.push(c)});
-  out.steps=out.steps.filter(Boolean);
+  const first=[];let eh="";
+  early.forEach((s,n)=>{const b=bare(s);if((ACT_TITLE.test(b)||NOUN_TITLE.test(b))&&early[n+1]&&!ACT_TITLE.test(bare(early[n+1]))){eh=b;return}first.push(eh?`${eh}：${s}`:s);eh=""});
+  out.steps=[...first,...out.steps].filter(Boolean);
   if(out.steps.length===1&&out.steps[0].length>40)out.steps=out.steps[0].replace(/([。！])/g,"$1\n").replace(/([.!])\s+(?=[A-Z])/g,"$1\n").split("\n").map(s=>s.trim()).filter(Boolean);
   if(!out.title&&pre.length)out.title=pre.shift();
   else if(out.title&&pre[0]===out.title)pre.shift();
@@ -3031,7 +3099,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#itip").hidden&
 $("#itip-go").addEventListener("click",()=>{if(!installEvt)return;installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;drawMyTools();shutTip()})});
 $("#lang").addEventListener("click",()=>setTimeout(()=>{if(!$("#itip").hidden)drawTip()},0));
 /* a page left open (home-screen apps stay alive for days) moves to a new version by itself, but never while something is open or half-written */
-const BUILD="b56f5cac18";
+const BUILD="bbd4628b3b";
 async function checkBuild(){
   if(document.hidden)return;
   try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.json()).build;

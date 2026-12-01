@@ -4306,7 +4306,7 @@
  },
  {
   "id": "r-mx27yxlx",
-  "title": "手指饼干-",
+  "title": "手指饼干",
   "subtitle": "",
   "cuisine": [],
   "prepMinutes": 10,
@@ -4372,7 +4372,7 @@
     "amount": "适量"
    },
    {
-    "name": "辣椒粉 各",
+    "name": "辣椒粉",
     "amount": "适量"
    },
    {
@@ -4450,8 +4450,8 @@
     "amount": "2–3 根"
    },
    {
-    "name": "整头大蒜",
-    "amount": "1 个（不去皮，只切去头部）"
+    "name": "大蒜",
+    "amount": "1 头（不去皮，只切去头部）"
    },
    {
     "name": "香菜",
@@ -4490,32 +4490,34 @@
     "amount": "适量"
    },
    {
-    "name": "可选 蚝油",
-    "amount": "适量"
+    "name": "蚝油",
+    "amount": "适量",
+    "optional": true
    },
    {
     "name": "牛肉粉",
-    "amount": "适量"
+    "amount": "适量",
+    "optional": true
    },
    {
     "name": "野苏子叶",
-    "amount": "适量"
+    "amount": "适量",
+    "optional": true
    },
    {
     "name": "香菜籽粉",
-    "amount": "适量"
+    "amount": "适量",
+    "optional": true
    },
    {
     "name": "味精",
-    "amount": "适量"
+    "amount": "适量",
+    "optional": true
    },
    {
     "name": "胡辣粉",
-    "amount": "适量"
-   },
-   {
-    "name": "牛肉汤",
-    "amount": "适量"
+    "amount": "适量",
+    "optional": true
    }
   ],
   "steps": [
@@ -4548,7 +4550,7 @@
  {
   "id": "r-mx45857q",
   "title": "半烫面生熟馅包子",
-  "subtitle": "特点： 蓬松暄软、酱香浓郁；可冷冻，随吃随蒸",
+  "subtitle": "蓬松暄软、酱香浓郁；可冷冻，随吃随蒸",
   "cuisine": [
    "asian"
   ],
@@ -4557,7 +4559,7 @@
   "servings": 2,
   "ingredients": [
    {
-    "name": "面团：中筋面粉",
+    "name": "中筋面粉",
     "amount": "500 g"
    },
    {
@@ -4642,7 +4644,7 @@
    },
    {
     "name": "葱花",
-    "amount": "70g"
+    "amount": "70 g"
    },
    {
     "name": "香油",
