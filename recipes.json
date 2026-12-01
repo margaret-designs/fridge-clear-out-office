@@ -435,8 +435,8 @@
    "Fold in the flour and salt, then the white chocolate. The batter should be thicker than the Brownies.",
    "Bake at 180°C / 356°F for 20–22 minutes and let it set as it cools."
   ],
-  "subtitle": "Mrs Yusaf’s · 白巧克力版",
-  "subtitle_en": "Mrs Yusaf’s · the white chocolate one",
+  "subtitle": "白巧克力版",
+  "subtitle_en": "The white chocolate one",
   "title": "Blondies",
   "title_en": "Blondies",
   "id": "blondies"
@@ -552,7 +552,7 @@
     "name": "黄油"
    },
    {
-    "amount": "400 g",
+    "amount": "330 g",
     "name": "糖"
    },
    {
@@ -601,8 +601,8 @@
    "Fold in the flour and salt; before it's fully mixed, add the chopped chocolate.",
    "Bake on the middle rack at 180°C / 356°F for 22–25 minutes; cool in the tin."
   ],
-  "subtitle": "Mrs Yusaf’s · 9×13 或 8×12 寸",
-  "subtitle_en": "Mrs Yusaf’s · 9×13 or 8×12 inch",
+  "subtitle": "9×13 或 8×12 寸",
+  "subtitle_en": "9×13 or 8×12 inch",
   "title": "Brownies",
   "title_en": "Brownies",
   "id": "brownies"
